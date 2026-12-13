@@ -19,7 +19,7 @@ test('collects figures from every data file that shows numbers', () => {
 test('the Methods page includes every pipeline share, its stage 1 inputs and the remaining gaps', () => {
   const pipeline = rows.filter((r) => r.file === 'pipeline.json');
   assert.equal(pipeline.length, 100);
-  assert.equal(pipeline.filter((r) => r.verified).length, 80);
+  assert.equal(pipeline.filter((r) => r.verified).length, 84);
   assert.ok(pipeline.filter((r) => !r.verified).every((r) => r.value === null));
   assert.equal(rows.filter((r) => r.file === 'school-access.json' && r.verified).length, 51);
 });
@@ -29,4 +29,15 @@ test('a verified row always has a value and a source', () => {
     assert.ok(r.value, JSON.stringify(r));
     assert.ok(r.source, JSON.stringify(r));
   }
+});
+
+test('seeded pipeline datapoints keep proxy and derived flags', async () => {
+  const { buildDatapoints, readDataDir } = await import('../lib/seed-data.js');
+  const docs = buildDatapoints(readDataDir((await import('node:url')).fileURLToPath(new URL('..', import.meta.url))));
+  const pell = docs.find((d) => d.recordId === 'college-share-2023-income-low-income');
+  assert.ok(pell, 'Pell record is seeded');
+  assert.match(pell.proxy, /Pell/);
+  assert.equal(pell.derived, true);
+  const plain = docs.find((d) => d.sourceFile === 'pipeline.json' && d.proxy === null);
+  assert.ok(plain, 'records without a proxy store null');
 });

@@ -522,6 +522,12 @@
       "apa": "National Center for Education Statistics. (2024). *IPEDS fall enrollment by sex, fall 2024* [Data set]. Urban Institute Education Data Portal.",
       "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/fall-enrollment/2024/1/?ftpt=99&degree_seeking=1&class_level=1&sex=1,2,99&race=99",
       "type": "primary"
+    },
+    {
+      "kind": "dataset",
+      "apa": "National Center for Education Statistics. (2025). *IPEDS student financial aid and net price, 2023–24 (SFA2324), provisional release* [Data set]. U.S. Department of Education.",
+      "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
+      "type": "primary"
     }
   ]
 }

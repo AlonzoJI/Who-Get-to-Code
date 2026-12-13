@@ -141,7 +141,7 @@
     "n": "00",
     "short": "All students",
     "title": "All public high school students",
-    "population": "Public high school students, grades 9–12 (race: fall 2023 count; sex: 2024 survey; income: 2024 report)",
+    "population": "Public high school students, grades 9–12 (race from the fall 2023 count; sex from a 2024 survey; income from the 2024 report)",
     "datasets": [
       "nces",
       "acs"
@@ -493,7 +493,7 @@
             "source": null,
             "url": null,
             "verified": false,
-            "notes": "No published access rate by sex was found."
+            "notes": "No published access rate by sex was found. Code.org’s 2024 report gives participation by gender but not access."
           },
           {
             "id": "offers-share-gender-male",
@@ -506,7 +506,7 @@
             "source": null,
             "url": null,
             "verified": false,
-            "notes": "No published access rate by sex was found."
+            "notes": "No published access rate by sex was found. Code.org’s 2024 report gives participation by gender but not access."
           },
           {
             "id": "offers-share-income-low-income",
@@ -519,7 +519,7 @@
             "source": null,
             "url": null,
             "verified": false,
-            "notes": "No verified student-level access rate by family income yet."
+            "notes": "Code.org’s 2024 report gives high school access by the school’s share of students on free or reduced lunch (65%, 67%, 60% and 50% of schools from the lowest to the highest band, 43 states, p. 46). It does not give the number of low-income students at schools that offer CS, so no share of students can be derived."
           },
           {
             "id": "offers-share-income-not-low-income",
@@ -532,7 +532,7 @@
             "source": null,
             "url": null,
             "verified": false,
-            "notes": "No verified student-level access rate by family income yet."
+            "notes": "Code.org’s 2024 report gives high school access by the school’s share of students on free or reduced lunch (65%, 67%, 60% and 50% of schools from the lowest to the highest band, 43 states, p. 46). It does not give the number of low-income students at schools that offer CS, so no share of students can be derived."
           }
         ]
       },
@@ -725,7 +725,13 @@
           "verified": false,
           "notes": "A verified student-level access rate is still needed. Course participation and the percentage of schools offering CS use different denominators."
         }
-      ]
+      ],
+      "gaps": {
+        "gender:female": "We found no published count of how many girls attend a high school that offers computer science, so this stage has no figure by gender.",
+        "gender:male": "We found no published count of how many boys attend a high school that offers computer science, so this stage has no figure by gender.",
+        "income:low-income": "Code.org reports how often schools offer computer science by the share of students on free or reduced lunch, but not how many low-income students attend those schools, so no share can be shown here.",
+        "income:not-low-income": "Code.org reports how often schools offer computer science by the share of students on free or reduced lunch, but not how many students who are not low-income attend those schools, so no share can be shown here."
+      }
     },
     {
       "id": "stage-2",
@@ -738,7 +744,7 @@
         "codeorg"
       ],
       "has_periods": false,
-      "population": "Students enrolled in a high school CS course during the 2023–24 school year (one-year CRDC snapshot of public schools; income: 2024 report)",
+      "population": "Students enrolled in a high school CS course during the 2023–24 school year (one-year CRDC snapshot of public schools; income from the 2024 report)",
       "metric": "Students enrolled in a high school CS course during the 2023–24 school year (one-year CRDC snapshot of public schools; income: 2024 report)",
       "values": {
         "current": [
@@ -943,8 +949,8 @@
         "collegeboard"
       ],
       "has_periods": false,
-      "population": "AP CS exams taken, A and Principles (race: the class of 2019’s exams across high school; gender: the 2024 exam administration)",
-      "metric": "AP CS exams taken, A and Principles (race: the class of 2019’s exams across high school; gender: the 2024 exam administration)",
+      "population": "AP CS exams taken, A and Principles (race and income for the class of 2019’s exams across high school; gender for the 2024 exam administration)",
+      "metric": "AP CS exams taken, A and Principles (race and income: the class of 2019’s exams across high school; gender: the 2024 exam administration)",
       "values": {
         "current": [
           {
@@ -1102,29 +1108,41 @@
           },
           {
             "id": "ap-share-income-low-income",
+            "group": "income:low-income",
             "stage": 3,
             "metric": "Share of AP Computer Science exams taken (A and Principles combined)",
-            "group": "income:low-income",
-            "value": null,
             "unit": "percent of stage population",
-            "year": null,
-            "source": null,
-            "url": null,
-            "verified": false,
-            "notes": "College Board does not publish AP CS exam takers by family income in the sources used here."
+            "data_year": "High school graduating class of 2019",
+            "year": 2020,
+            "source": "College Board, AP Computer Science Principles and the STEM and Computer Science Pipelines (2020), Table A-1",
+            "source_short": "College Board",
+            "url": "https://apcentral.collegeboard.org/media/pdf/ap-csp-and-stem-cs-pipelines.pdf?course=ap-computer-science-principles",
+            "verified": true,
+            "accessed": "2026-12-13",
+            "derived": true,
+            "value": 23.4,
+            "display": "23.4%",
+            "proxy": "First-generation students (no parent went past a high school diploma) stand in for low-income students, because College Board does not publish AP CS exam takers by family income.",
+            "notes": "Table A-1, Composition of Students Taking CSP and CSA, Graduating Class of 2019: First Generation Yes 19,042 (29.5%) of CSP takers and 10,965 (17.2%) of CSA takers; No 45,401 and 52,837. The report defines first-generation as \"students whose parents’ combined highest education completed was at most a high school diploma\" (p. 8). Arithmetic: (19,042 + 10,965) / (19,042 + 45,401 + 10,965 + 52,837) = 30,007 / 128,245 = 23.40%. A student who took both exams counts twice, as in the race line. Students with no parent education answer (1,196 CSP, 672 CSA) are left out. First-generation status is not the same measure as the free or reduced lunch share used for the baseline, so compare with care."
           },
           {
             "id": "ap-share-income-not-low-income",
+            "group": "income:not-low-income",
             "stage": 3,
             "metric": "Share of AP Computer Science exams taken (A and Principles combined)",
-            "group": "income:not-low-income",
-            "value": null,
             "unit": "percent of stage population",
-            "year": null,
-            "source": null,
-            "url": null,
-            "verified": false,
-            "notes": "College Board does not publish AP CS exam takers by family income in the sources used here."
+            "data_year": "High school graduating class of 2019",
+            "year": 2020,
+            "source": "College Board, AP Computer Science Principles and the STEM and Computer Science Pipelines (2020), Table A-1",
+            "source_short": "College Board",
+            "url": "https://apcentral.collegeboard.org/media/pdf/ap-csp-and-stem-cs-pipelines.pdf?course=ap-computer-science-principles",
+            "verified": true,
+            "accessed": "2026-12-13",
+            "derived": true,
+            "value": 76.6,
+            "display": "76.6%",
+            "proxy": "Students with at least one parent who went past a high school diploma stand in for students who are not low-income.",
+            "notes": "Table A-1, Composition of Students Taking CSP and CSA, Graduating Class of 2019: First Generation Yes 19,042 (29.5%) of CSP takers and 10,965 (17.2%) of CSA takers; No 45,401 and 52,837. The report defines first-generation as \"students whose parents’ combined highest education completed was at most a high school diploma\" (p. 8). Arithmetic: (45,401 + 52,837) / 128,245 = 98,238 / 128,245 = 76.60%. A student who took both exams counts twice."
           }
         ]
       }
@@ -1139,8 +1157,8 @@
         "ipeds"
       ],
       "has_periods": true,
-      "population": "First-time students at matched four-year colleges (fall 2023 before, fall 2024 after)",
-      "metric": "First-time students at matched four-year colleges (fall 2023 before, fall 2024 after)",
+      "population": "First-time students at matched four-year colleges (fall 2023 before, fall 2024 after; income for full-time first-time students at all four-year colleges, fall 2023 only)",
+      "metric": "First-time students at matched four-year colleges (fall 2023 before, fall 2024 after; income: full-time students, fall 2023 only)",
       "values": {
         "before": [
           {
@@ -1298,29 +1316,41 @@
           },
           {
             "id": "college-share-2023-income-low-income",
-            "stage": 4,
-            "metric": "Share of first-time undergraduates at matched four-year colleges",
             "group": "income:low-income",
-            "value": null,
+            "stage": 4,
+            "metric": "Share of full-time first-time undergraduates at four-year colleges awarded a Pell grant",
             "unit": "percent of stage population",
-            "year": null,
-            "source": null,
-            "url": null,
-            "verified": false,
-            "notes": "IPEDS fall enrollment has no family income breakdown."
+            "data_year": "Fall 2023",
+            "year": 2025,
+            "source": "NCES IPEDS Student Financial Aid, 2023–24 (SFA2324, provisional release), with the IPEDS 2023 institutional directory (HD2023)",
+            "source_short": "NCES IPEDS",
+            "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
+            "verified": true,
+            "accessed": "2026-12-13",
+            "derived": true,
+            "value": 36.78,
+            "display": "36.78%",
+            "proxy": "Students awarded a federal Pell grant stand in for low-income students; Pell goes to students with high financial need.",
+            "notes": "669,967 of 1,821,688 full-time first-time undergraduates were awarded a Pell grant in 2023–24 (36.78%). Summed over 2,180 four-year Title IV colleges in the 50 states and D.C. (HD2023 ICLEVEL 1, OPEFLAG 1) that reported full-time first-time students. Variables: PGRNT_N, \"Number of full-time first-time undergraduates awarded Pell grants\", and SCUGFFN, \"Total number of full-time first-time degree/certificate seeking undergraduates - financial aid cohort\". Full-time students only, unlike the race and sex lines, which count full- and part-time students. NCES imputes values for colleges that did not respond, and this is the provisional release."
           },
           {
             "id": "college-share-2023-income-not-low-income",
-            "stage": 4,
-            "metric": "Share of first-time undergraduates at matched four-year colleges",
             "group": "income:not-low-income",
-            "value": null,
+            "stage": 4,
+            "metric": "Share of full-time first-time undergraduates at four-year colleges awarded a Pell grant",
             "unit": "percent of stage population",
-            "year": null,
-            "source": null,
-            "url": null,
-            "verified": false,
-            "notes": "IPEDS fall enrollment has no family income breakdown."
+            "data_year": "Fall 2023",
+            "year": 2025,
+            "source": "NCES IPEDS Student Financial Aid, 2023–24 (SFA2324, provisional release), with the IPEDS 2023 institutional directory (HD2023)",
+            "source_short": "NCES IPEDS",
+            "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
+            "verified": true,
+            "accessed": "2026-12-13",
+            "derived": true,
+            "value": 63.22,
+            "display": "63.22%",
+            "proxy": "Students not awarded a federal Pell grant stand in for students who are not low-income.",
+            "notes": "1,151,721 of 1,821,688 full-time first-time undergraduates were not awarded a Pell grant in 2023–24 (100 minus 36.78%). Summed over 2,180 four-year Title IV colleges in the 50 states and D.C. (HD2023 ICLEVEL 1, OPEFLAG 1) that reported full-time first-time students. Variables: PGRNT_N, \"Number of full-time first-time undergraduates awarded Pell grants\", and SCUGFFN, \"Total number of full-time first-time degree/certificate seeking undergraduates - financial aid cohort\". Full-time students only, unlike the race and sex lines, which count full- and part-time students. NCES imputes values for colleges that did not respond, and this is the provisional release."
           }
         ],
         "after": [
@@ -1488,7 +1518,7 @@
             "source": null,
             "url": null,
             "verified": false,
-            "notes": "IPEDS fall enrollment has no family income breakdown."
+            "notes": "IPEDS has not yet published Pell grant counts for students who started in fall 2024 (the 2024–25 Student Financial Aid file). Fall enrollment itself has no family income breakdown."
           },
           {
             "id": "college-share-2024-income-not-low-income",
@@ -1501,9 +1531,13 @@
             "source": null,
             "url": null,
             "verified": false,
-            "notes": "IPEDS fall enrollment has no family income breakdown."
+            "notes": "IPEDS has not yet published Pell grant counts for students who started in fall 2024 (the 2024–25 Student Financial Aid file). Fall enrollment itself has no family income breakdown."
           }
         ]
+      },
+      "gaps": {
+        "income:low-income": "Pell grant counts for students who started college in fall 2024 are not published yet, so only fall 2023 is shown.",
+        "income:not-low-income": "Pell grant counts for students who started college in fall 2024 are not published yet, so only fall 2023 is shown."
       }
     },
     {
@@ -1700,6 +1734,10 @@
             "notes": "IPEDS completions have no family income breakdown."
           }
         ]
+      },
+      "gaps": {
+        "income:low-income": "Federal degree counts by major do not record whether graduates received Pell grants, so there is no low-income share for computer science degrees.",
+        "income:not-low-income": "Federal degree counts by major do not record whether graduates received Pell grants, so there is no share for computer science graduates who are not low-income."
       }
     },
     {
@@ -1888,6 +1926,12 @@
             "notes": "Workforce surveys report earnings, not the income of the family a worker grew up in."
           }
         ]
+      },
+      "gaps": {
+        "race:pacific-islander": "The 2021 federal survey used here groups Native Hawaiian and Pacific Islander workers with multiracial workers, so this group has no separate figure.",
+        "race:multiracial": "The 2021 federal survey used here groups multiracial workers with Native Hawaiian and Pacific Islander workers, so this group has no separate figure.",
+        "income:low-income": "Federal surveys of tech workers do not ask about the income of the family they grew up in, so there is no figure for this group.",
+        "income:not-low-income": "Federal surveys of tech workers do not ask about the income of the family they grew up in, so there is no figure for this group."
       }
     }
   ]

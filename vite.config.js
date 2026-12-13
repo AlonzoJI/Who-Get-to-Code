@@ -3,6 +3,8 @@ import { resolve, sep } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 import * as render from './lib/render.js';
 import { outreachForm } from './lib/outreach-form.js';
+import { walkthroughMarker } from './src/walkthrough/render.js';
+import { gapPanels } from './src/walkthrough/gap-panels.js';
 
 const root = import.meta.dirname;
 const readJson = (name) => JSON.parse(readFileSync(resolve(root, 'data', `${name}.json`), 'utf8'));
@@ -31,6 +33,7 @@ const pages = Object.fromEntries(
 //   <!-- @law-box <data-file> -->  <!-- @data-note <data-file> -->  <!-- @debate <data-file> -->  <!-- @cascade-intro <data-file> -->  <!-- @cascade-foot <data-file> -->
 //   <!-- @chart <data-file> <chart-id> -->  <!-- @chart-citations <data-file> -->  <!-- @fromclass <reading-id> -->
 //   <!-- @outreach-form -->  (lib/outreach-form.js, choices from lib/outreach-options.js)
+//   <!-- @walkthrough toc -->  <!-- @walkthrough intro <n> -->  <!-- @walkthrough step <n> -->  (src/walkthrough/render.js)
 function sitePartials() {
   return {
     name: 'site-partials',
@@ -80,6 +83,10 @@ function sitePartials() {
           .replace(/<!-- @study-notes ([\w-]+) -->/g, (_, file) => render.studyNotes(readJson(file)))
           .replace('<!-- @timeline -->', () => render.rollbackTimeline(readJson('rollback'), readJson('pipeline')))
           .replace('<!-- @outreach-form -->', () => outreachForm())
+          .replace(/<!-- @gap-panel (\d) -->/g, (_, n) => gapPanels(readJson('pipeline'), n))
+          .replace(/<!-- @walkthrough (toc|intro|step) ?(\d*) -->/g, (_, kind, n) =>
+            walkthroughMarker(kind, Number(n), { pages: readJson('pages'), walkthrough: readJson('next-steps').walkthrough })
+          )
           .replace(/<!-- @fromclass ([\w-]+) -->/g, (_, id) =>
             render.fromClassCard(readJson('readings').find((r) => r.id === id))
           );

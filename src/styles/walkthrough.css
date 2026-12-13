@@ -1,0 +1,109 @@
+/* ── guided path (walkthrough.html, src/walkthrough/) ─────
+   Without JS every step shows as one long page. With JS, .wt-js shows one
+   step at a time and the step list becomes the progress bar. */
+
+/* intro: the page's own spacing, not the .sec default */
+.wt .wt-start{padding-bottom:40px}
+.wt .wt-end{padding-bottom:64px}
+.wt-steps > .wt-step:first-child{border-top:0;margin-top:0;padding-top:48px}
+
+/* role picker */
+.wt-roles{border:1px solid var(--line);background:var(--fill);margin:32px 0 0;padding:18px 20px 20px;min-width:0;max-width:640px}
+.wt-roles legend{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--t2);padding:0 6px;margin-left:-6px}
+.wt-roles-hint{margin:2px 0 14px;font-size:14px;color:var(--t2)}
+.wt-role-options{display:flex;flex-wrap:wrap;gap:8px}
+.wt-role-opt{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);cursor:pointer;
+  font-size:15px;color:var(--t1);transition:border-color .13s,background-color .13s}
+.wt-role-opt:hover{background:var(--fill-2);border-color:var(--t4)}
+.wt-role-opt input{appearance:none;-webkit-appearance:none;width:14px;height:14px;margin:0;flex:0 0 14px;
+  border:1px solid var(--t2);border-radius:50%;display:grid;place-items:center}
+.wt-role-opt input::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--t0);transform:scale(0);transition:transform .12s}
+.wt-role-opt input:checked::before{transform:scale(1)}
+.wt-role-opt:has(input:checked){border-color:var(--t1);background:var(--fill-2);color:var(--t0)}
+.wt-role-opt input:focus-visible{outline:1px solid var(--focus);outline-offset:3px}
+
+/* step list: a table of contents without JS, the progress bar with it */
+.wt-toc-wrap{margin-top:28px}
+.wt-progress-label{margin:0 0 8px;font-family:var(--mono);font-size:11.5px;color:var(--t2)}
+.wt-progress-label:empty{display:none}
+.wt-toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.wt-toc a{display:flex;flex-direction:column;gap:6px;height:100%;padding:10px 10px 12px;border-top:3px solid var(--line);
+  font-size:13px;line-height:1.35;color:var(--t2);transition:color .13s,border-color .13s}
+.wt-toc a:hover{color:var(--t0);border-top-color:var(--t2)}
+.wt-toc-n{font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.wt-js .wt-toc a.done{border-top-color:var(--t2)}
+.wt-toc a[aria-current="step"]{border-top-color:var(--t0);color:var(--t0)}
+.wt-more{margin:22px 0 0;font-size:14px}
+.wt-more a,.wt-stage-link a,.wt-link a{color:var(--t1);border-bottom:1px solid var(--t4)}
+.wt-more a:hover,.wt-stage-link a:hover,.wt-link a:hover{color:var(--t0);border-color:var(--t1)}
+
+/* one step */
+.wt-step{padding:64px 0 8px;border-top:1px solid var(--line-soft);margin-top:64px}
+.wt-js .wt-step{margin-top:40px}
+.wt-eyebrow{scroll-margin-top:90px}
+.wt-q{font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.2;margin:8px 0 10px;max-width:30ch;scroll-margin-top:90px}
+.wt-q:focus,.wt-q:focus-visible{outline:none}
+.wt-stage-link{margin:0;font-size:14px}
+.wt-note{margin:28px 0 0;color:var(--t2);font-size:14px;max-width:70ch}
+.wt-note + .chart-grid{margin-top:16px}
+.wt-step > .bar-chart,.wt-step > figure{margin-top:40px}
+.wt-step > .more{margin-top:20px}
+
+.wt-meaning{margin-top:48px;max-width:70ch}
+.wt-meaning h3,.wt-do h3{font-size:18px;font-weight:400;margin:0 0 12px}
+.wt-meaning p{font-size:16px;line-height:1.65;color:var(--t1);margin:0 0 10px}
+.wt-src{font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--t2);margin:10px 0 0}
+.wt-src a{border-bottom:1px solid var(--t4)}
+.wt-src a:hover{color:var(--t0);border-color:var(--t2)}
+
+.wt-do{margin-top:40px}
+.wt-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wt-action{border:1px solid var(--line);background:var(--fill);padding:20px 22px 22px;display:flex;flex-direction:column;
+  transition:border-color .13s,background-color .13s}
+.wt-role{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--t2)}
+.wt-action h4{font-size:17px;font-weight:500;margin:0 0 8px}
+.wt-action p{margin:0 0 10px;font-size:15px;line-height:1.6;color:var(--t1)}
+.wt-action .wt-role{color:var(--t2)}
+.wt-action .wt-link{font-size:14px}
+.wt-action .wt-src{margin-top:auto;padding-top:8px}
+
+/* the reader's role: highlighted (without JS too, via :has) and moved first by JS */
+.wt:has(input[value="teach"]:checked) .wt-action[data-role="teach"],
+.wt:has(input[value="counsel"]:checked) .wt-action[data-role="counsel"],
+.wt-action.is-mine{border-color:var(--t1);background:var(--fill-2)}
+.wt-action.is-mine .wt-role::after{content:" · your role"}
+
+/* Next and Back */
+.wt-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.wt-nav[hidden]{display:none}
+.wt-nav .wt-nav-count{font-family:var(--mono);font-size:11.5px;color:var(--t2);margin:0 auto 0 0}
+.wt-nav .btn[disabled]{opacity:.35;cursor:default}
+.wt-all{margin-top:14px}
+
+.wt-end{margin-top:56px;padding-top:48px;border-top:1px solid var(--line-soft)}
+.wt-end h2{font-size:24px;font-weight:400;margin:0 0 12px}
+.wt-end p{color:var(--t1);max-width:66ch}
+.wt-end .btn-group{margin-top:20px}
+.wt-author{margin-top:32px;max-width:66ch}
+
+@media (max-width:840px){
+  .wt-toc{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wt-q{font-size:24px}
+  .wt-eyebrow{scroll-margin-top:116px}
+  .wt-actions{grid-template-columns:1fr}
+  .wt-step{padding-top:40px;margin-top:40px}
+}
+@media (max-width:480px){
+  .wt-toc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wt-roles{padding:14px 14px 16px}
+  .wt-action{padding:16px}
+}
+
+/* Stage gap panels (src/walkthrough/gap-panels.js) */
+.wt-gap { margin: 1.25rem 0; }
+.wt-gap-lead { color: var(--t2); margin: 0 0 .75rem; }
+.wt-gap .gv-legend { margin-bottom: .75rem; }
+.wt-gap-dim { margin-top: .5rem; }
+.wt-gap-dim > summary { cursor: pointer; font-weight: 600; padding: .5rem 0; }
+.wt-gap-dim > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.wt-gap-dim .gv-panel { margin-top: .25rem; }
