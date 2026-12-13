@@ -18,7 +18,7 @@ The site's main issues are race, class and gender. It looks at them in computer 
 | Gender | `stage-2-enrolls.html`, `stage-3-ap.html`, `stage-5-degree.html`, `stage-6-hired.html` | Enrollment, AP exams, degrees and the workforce by sex |
 | Intersection of race and gender | `who-gets-tracked-in.html` "From class" card on Runyan | Why the gaps are not simply added together |
 
-Not covered: sexuality and religion. Income is missing at most pipeline stages because few sources report it. The data and chart agents are adding real proxies, such as Pell grant data, and the site says plainly where no source exists.
+Not covered: sexuality and religion. Income is missing at most pipeline stages because few sources report it. Stages 3 and 4 now use proxies (first-generation AP exam takers and Pell grant recipients). Every other income gap says plainly why no figure exists.
 
 ## 2. Thoughtful, actionable next steps
 
@@ -39,7 +39,7 @@ Gap. The stage pages themselves still show data without saying what a reader can
 - **History.** *Brown v. Board* and "The Problem We All Live With" frame the pipeline and the college page. The rollback timeline (`rollback.html`, `data/rollback.json`) traces eight events from 2023 to 2026. Loewen frames who students see as computer scientists.
 - **Policy.** The rollback timeline covers *SFFA v. Harvard* (2023), Executive Order 14151 (2025), Ohio Senate Bill 1 (2025), the NSF grant terminations (2025) and company changes at Meta, Google, Amazon and Microsoft. Each event has a "What supporters argue" card with a cited source beside what the outcome data shows.
 - **Practice.** The tracking studies, the five practices, the self-check and the outreach directory.
-- **Philosophy.** Freire on banking education, hooks on engaged pedagogy and class, Mills on troubles and issues, and Friedman beside the Center on Education Policy on who education is for.
+- **Philosophy.** Freire on banking education. hooks on engaged pedagogy and class. Mills on troubles and issues. Friedman beside the Center on Education Policy on who education is for.
 
 ### Course readings used (from `data/readings.json`)
 
