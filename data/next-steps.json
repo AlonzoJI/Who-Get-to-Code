@@ -81,5 +81,199 @@
       "url": "https://doi.org/10.1080/17439884.2014.924966",
       "notes": "Citation confirmed in Crossref (published online 2014, volume 40 in 2015). The abstract reconceptualizes culturally responsive computing \"considering intersectionality, innovations, and technosocial activism.\" Role models are also one of the Kapor framework’s six components."
     }
-  ]
+  ],
+  "walkthrough": {
+    "_about": "Step text for walkthrough.html, one entry per pipeline stage. Questions come from data/pages.json. Every factual claim names its source; every URL is already in data/bibliography.json. No numbers appear here; the charts on each step carry them from their own data files. Written 2026-12-13.",
+    "roles": [
+      {
+        "id": "teach",
+        "label": "I teach",
+        "heading": "If you teach"
+      },
+      {
+        "id": "counsel",
+        "label": "I counsel",
+        "heading": "If you counsel"
+      }
+    ],
+    "steps": [
+      {
+        "stage": 1,
+        "meaning": [
+          "A class has to exist before a student can take it.",
+          "Whether it exists depends on which school a student happens to attend. A student at a school with no course never reaches the later stages."
+        ],
+        "sources": [],
+        "actions": {
+          "teach": {
+            "title": "Share your course with a school that has none",
+            "text": "Ask your department chair which middle and high schools in your district do not offer computer science. Offer one of them your syllabus, a lesson or an hour of co-planning."
+          },
+          "counsel": {
+            "title": "Make the course easy to find",
+            "text": "Check that your course guide lists the computer science class, says plainly who can take it and lists no prerequisite the course does not need. Fix the wording before the next scheduling season."
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "meaning": [
+          "Even when the class exists, who enrolls depends on who hears about it and who feels invited.",
+          "Margolis and colleagues found Black and Latino/a students kept out of computer science in Los Angeles high schools that offered it."
+        ],
+        "sources": [
+          {
+            "cite": "Margolis, Estrella, Goode, Holme and Nao, Stuck in the Shallow End (2017)",
+            "url": "https://mitpress.mit.edu/9780262533461/stuck-in-the-shallow-end/"
+          }
+        ],
+        "actions": {
+          "teach": {
+            "title": "Invite students by name",
+            "text": "Ask students in your other classes and clubs what they already do with technology at home or at work. Then invite them by name to take computer science next year. Moll and colleagues call this household knowledge funds of knowledge.",
+            "source": {
+              "cite": "Moll, Amanti, Neff and Gonzalez, “Funds of Knowledge for Teaching” (1992)",
+              "url": "https://doi.org/10.1080/00405849209543534"
+            }
+          },
+          "counsel": {
+            "title": "Ask every student, not only the ones who ask",
+            "text": "During course selection, ask every student you meet whether they want to try computer science. Keep a count of who you asked and who said yes so you can see which groups are missing."
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "meaning": [
+          "Who takes an AP exam depends on who gets recommended and who clears the course entry rules.",
+          "Studies found both steps can sort students by race even when their records are alike. Those studies looked at AP math and AP courses in general, not AP Computer Science."
+        ],
+        "sources": [
+          {
+            "cite": "Francis, de Oliveira and Dimmitt (2019)",
+            "url": "https://doi.org/10.1515/bejeap-2018-0189"
+          },
+          {
+            "cite": "Hirschl and Smith, “Advanced Placement Gatekeeping and Racialized Tracking” (2023)",
+            "url": "https://doi.org/10.1177/00380407231161334"
+          }
+        ],
+        "actions": {
+          "teach": {
+            "title": "Open AP CS to any student who wants it",
+            "text": "Drop grade and test-score cutoffs for AP Computer Science, or ask your department to. Hirschl and Smith found that AP cutoffs in Wisconsin left out Black and Hispanic students more than white students with similar prior achievement.",
+            "source": {
+              "cite": "Hirschl and Smith, “Advanced Placement Gatekeeping and Racialized Tracking” (2023)",
+              "url": "https://doi.org/10.1177/00380407231161334"
+            }
+          },
+          "counsel": {
+            "title": "Audit who you recommend",
+            "text": "Each spring, list who you recommended for AP Computer Science and compare it with who attends your school. The self-check on the Tracking page walks you through it.",
+            "source": {
+              "cite": "Francis, de Oliveira and Dimmitt (2019)",
+              "url": "https://doi.org/10.1515/bejeap-2018-0189"
+            },
+            "link": {
+              "href": "who-gets-tracked-in.html#self-check",
+              "text": "Open the self-check"
+            }
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "meaning": [
+          "In June 2023 the Supreme Court ended race-conscious admissions in SFFA v. Harvard.",
+          "Where a student applies and enrolls is shaped in high school too. A teacher’s letter and a counselor’s college list are two parts of an application that a school controls."
+        ],
+        "sources": [
+          {
+            "cite": "Students for Fair Admissions v. Harvard, U.S. Supreme Court (2023)",
+            "url": "https://www.supremecourt.gov/opinions/22pdf/20-1199_hgdj.pdf"
+          }
+        ],
+        "actions": {
+          "teach": {
+            "title": "Write letters that name the work",
+            "text": "Offer a recommendation letter to every student who finished your course, not only those who ask first. Name a specific project they built or a bug they fixed."
+          },
+          "counsel": {
+            "title": "Show each CS student where they could study it",
+            "text": "With each student who took computer science, find colleges near them that offer a computing degree, including two-year colleges with transfer paths. College Navigator, the federal college search tool built on IPEDS data, lists programs by college.",
+            "source": {
+              "cite": "National Center for Education Statistics, IPEDS",
+              "url": "https://nces.ed.gov/ipeds/"
+            }
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "meaning": [
+          "Starting a computer science major is not the same as finishing one.",
+          "Margolis and Fisher found that women at Carnegie Mellon left the major because its culture wore down their confidence, not because they were less interested or able."
+        ],
+        "sources": [
+          {
+            "cite": "Margolis and Fisher, Unlocking the Clubhouse (2002)",
+            "url": "https://mitpress.mit.edu/9780262632690/unlocking-the-clubhouse/"
+          }
+        ],
+        "actions": {
+          "teach": {
+            "title": "Tell students the first year is hard for everyone",
+            "text": "Before students graduate, tell them what an intro college computing course is like and that struggling in it is normal. Invite a former student back to say the same thing."
+          },
+          "counsel": {
+            "title": "Name one support on each campus",
+            "text": "With each student headed to a computing major, find one support on their college’s website, such as tutoring, a computing student group or an advising office. Have them write it down before they leave."
+          }
+        }
+      },
+      {
+        "stage": 6,
+        "meaning": [
+          "In early 2025 Meta and Google dropped diversity hiring goals, and Meta closed Meta University, its diversity-focused training program for college freshmen and sophomores.",
+          "High school still matters here. A Maryland study found that students whose high school began offering high-quality computer science earned more at age 24."
+        ],
+        "sources": [
+          {
+            "cite": "HR Dive, Jan. 14, 2025",
+            "url": "https://www.hrdive.com/news/meta-cuts-dei-roles-supplier-diversity-programs-wave-rollbacks-mcdonalds-amazon/737223"
+          },
+          {
+            "cite": "Fortune, Feb. 6, 2025",
+            "url": "https://fortune.com/2025/02/06/google-scraps-diversity-hiring-goals-trump-anti-dei-government-contractor-rules"
+          },
+          {
+            "cite": "Work Shift, Apr. 30, 2025",
+            "url": "https://workshift.org/with-meta-universitys-closure-a-sign-of-changing-times-in-tech/"
+          },
+          {
+            "cite": "Liu, Conrad and Blazar, Computer Science for All? (2024)",
+            "url": "https://doi.org/10.26300/k0w5-pg15"
+          }
+        ],
+        "actions": {
+          "teach": {
+            "title": "Bring people who work in computing into class",
+            "text": "Invite people from many backgrounds who work in computing to talk with your class, in person or by video. Ask them to tell students how they got their first job.",
+            "source": {
+              "cite": "Scott, Sheridan and Clark, “Culturally Responsive Computing” (2015)",
+              "url": "https://doi.org/10.1080/17439884.2014.924966"
+            }
+          },
+          "counsel": {
+            "title": "Connect students to a program before they graduate",
+            "text": "Use the STEM outreach directory on this site to find a mentorship, camp or club near your students. Pass one listing to each student who is interested.",
+            "link": {
+              "href": "outreach.html",
+              "text": "Open the outreach directory"
+            }
+          }
+        }
+      }
+    ]
+  }
 }
