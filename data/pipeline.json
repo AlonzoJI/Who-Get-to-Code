@@ -141,7 +141,7 @@
     "n": "00",
     "short": "All students",
     "title": "All public high school students",
-    "population": "Public high school students, grades 9–12 (race: fall 2023 count; sex: 2024 survey; income: 2024 report)",
+    "population": "Public high school students, grades 9–12 (race from the fall 2023 count; sex from a 2024 survey; income from the 2024 report)",
     "datasets": [
       "nces",
       "acs"
@@ -727,8 +727,8 @@
         }
       ],
       "gaps": {
-        "gender:female": "No one publishes how many girls attend a high school that offers computer science, so this stage has no figure by gender.",
-        "gender:male": "No one publishes how many boys attend a high school that offers computer science, so this stage has no figure by gender.",
+        "gender:female": "We found no published count of how many girls attend a high school that offers computer science, so this stage has no figure by gender.",
+        "gender:male": "We found no published count of how many boys attend a high school that offers computer science, so this stage has no figure by gender.",
         "income:low-income": "Code.org reports how often schools offer computer science by the share of students on free or reduced lunch, but not how many low-income students attend those schools, so no share can be shown here.",
         "income:not-low-income": "Code.org reports how often schools offer computer science by the share of students on free or reduced lunch, but not how many students who are not low-income attend those schools, so no share can be shown here."
       }
@@ -744,7 +744,7 @@
         "codeorg"
       ],
       "has_periods": false,
-      "population": "Students enrolled in a high school CS course during the 2023–24 school year (one-year CRDC snapshot of public schools; income: 2024 report)",
+      "population": "Students enrolled in a high school CS course during the 2023–24 school year (one-year CRDC snapshot of public schools; income from the 2024 report)",
       "metric": "Students enrolled in a high school CS course during the 2023–24 school year (one-year CRDC snapshot of public schools; income: 2024 report)",
       "values": {
         "current": [
@@ -949,7 +949,7 @@
         "collegeboard"
       ],
       "has_periods": false,
-      "population": "AP CS exams taken, A and Principles (race and income: the class of 2019’s exams across high school; gender: the 2024 exam administration)",
+      "population": "AP CS exams taken, A and Principles (race and income for the class of 2019’s exams across high school; gender for the 2024 exam administration)",
       "metric": "AP CS exams taken, A and Principles (race and income: the class of 2019’s exams across high school; gender: the 2024 exam administration)",
       "values": {
         "current": [
@@ -1157,7 +1157,7 @@
         "ipeds"
       ],
       "has_periods": true,
-      "population": "First-time students at matched four-year colleges (fall 2023 before, fall 2024 after; income: full-time students, fall 2023 only)",
+      "population": "First-time students at matched four-year colleges (fall 2023 before, fall 2024 after; income for full-time first-time students at all four-year colleges, fall 2023 only)",
       "metric": "First-time students at matched four-year colleges (fall 2023 before, fall 2024 after; income: full-time students, fall 2023 only)",
       "values": {
         "before": [
@@ -1321,7 +1321,7 @@
             "metric": "Share of full-time first-time undergraduates at four-year colleges awarded a Pell grant",
             "unit": "percent of stage population",
             "data_year": "Fall 2023",
-            "year": 2023,
+            "year": 2025,
             "source": "NCES IPEDS Student Financial Aid, 2023–24 (SFA2324, provisional release), with the IPEDS 2023 institutional directory (HD2023)",
             "source_short": "NCES IPEDS",
             "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
@@ -1340,7 +1340,7 @@
             "metric": "Share of full-time first-time undergraduates at four-year colleges awarded a Pell grant",
             "unit": "percent of stage population",
             "data_year": "Fall 2023",
-            "year": 2023,
+            "year": 2025,
             "source": "NCES IPEDS Student Financial Aid, 2023–24 (SFA2324, provisional release), with the IPEDS 2023 institutional directory (HD2023)",
             "source_short": "NCES IPEDS",
             "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
