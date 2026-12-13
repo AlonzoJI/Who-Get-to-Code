@@ -1,19 +1,23 @@
-// Representation chart data. Pure, so it runs under `node --test` and in the build.
+// Stage-by-stage gap view model. Pure, so it runs under `node --test`, in the
+// build and in the browser.
 //
-// Each point is one group's share of the people at one stage, read straight from
-// that stage's record in data/pipeline.json. Nothing is multiplied or carried
-// from one stage to the next. A record without a verified number is a gap.
+// Each stage stands alone. A group's share at a stage is read straight from that
+// stage's record in data/pipeline.json and set beside the same group's share of
+// all public high school students (the baseline). Nothing is multiplied or
+// carried from one stage to the next, and stages are never connected.
 
 export const groupKey = (dimensionId, groupId) => `${dimensionId}:${groupId}`;
 
 export const isUsable = (record) =>
   record != null && record.verified === true && typeof record.value === 'number';
 
-// The baseline column, then the six stages, in chart order.
+// The baseline column, then the six stages.
 export const columns = (pipeline) => [pipeline.baseline, ...pipeline.stages];
 
-// The record set a column uses. Stages with before and after data follow the
-// period toggle; every other column has a single "current" set.
+// Group types that can be compared (everything except "All students").
+export const comparableDimensions = (pipeline) => pipeline.dimensions.filter((d) => d.id !== 'all');
+
+// The record set a column uses for one period. Columns without periods use "current".
 export function recordsFor(column, period) {
   return column.has_periods ? column.values[period] : column.values.current;
 }
@@ -22,80 +26,114 @@ export function recordFor(column, key, period) {
   return recordsFor(column, period)?.find((r) => r.group === key) ?? null;
 }
 
-// One series per group in the dimension: the baseline share and a point per stage.
-export function seriesFor(pipeline, dimensionId, period) {
+// The periods a stage shows: before and after for stages that have both,
+// otherwise one unlabeled "current" period.
+export function stagePeriods(pipeline, stage) {
+  if (!stage.has_periods) return [{ id: 'current', label: null }];
+  return pipeline.periods.map((p) => ({ id: p.id, label: p.label }));
+}
+
+// The plain sentence a stage gives for a group with no comparable figure, if any.
+export const gapSentence = (stage, key) => stage.gaps?.[key] ?? null;
+
+// Rounded difference in percentage points: two decimals under 1 point, else one.
+export function pointsDiff(value, baseValue) {
+  if (typeof value !== 'number' || typeof baseValue !== 'number') return null;
+  const diff = value - baseValue;
+  const digits = Math.abs(diff) < 1 ? 2 : 1;
+  return Number(diff.toFixed(digits));
+}
+
+// "2.3 points below its high school share of 15.1%."
+export function compareText(diff, baseDisplay) {
+  if (diff === null || baseDisplay == null) return 'No high school share to compare with.';
+  const of = `its high school share of ${baseDisplay}`;
+  if (diff === 0) return `Same as ${of}.`;
+  const size = Math.abs(diff);
+  return `${size} ${size === 1 ? 'point' : 'points'} ${diff < 0 ? 'below' : 'above'} ${of}.`;
+}
+
+// One row per group for one period of one stage.
+export function stageRows(pipeline, stage, dimensionId, period) {
   const dimension = pipeline.dimensions.find((d) => d.id === dimensionId);
   if (!dimension || dimensionId === 'all') return [];
-  const cols = columns(pipeline);
   return dimension.groups.map((group) => {
     const key = groupKey(dimensionId, group.id);
-    const base = recordFor(pipeline.baseline, key, period);
-    const baseValue = isUsable(base) ? base.value : null;
-    const points = cols.map((column, col) => {
-      const record = recordFor(column, key, period);
-      const usable = isUsable(record);
-      return {
-        col,
-        column,
-        record,
-        value: usable ? record.value : null,
-        index: usable && baseValue ? record.value / baseValue : null,
-      };
-    });
-    return { group, key, base, baseValue, points };
+    const base = recordFor(pipeline.baseline, key, 'current');
+    const record = recordFor(stage, key, period);
+    const usable = isUsable(record);
+    const baseUsable = isUsable(base);
+    const value = usable ? record.value : null;
+    const baseValue = baseUsable ? base.value : null;
+    const diff = pointsDiff(value, baseValue);
+    return {
+      group,
+      key,
+      record,
+      base,
+      value,
+      baseValue,
+      display: usable ? (record.display ?? `${record.value}%`) : null,
+      baseDisplay: baseUsable ? (base.display ?? `${base.value}%`) : null,
+      diff,
+      direction: diff === null ? null : diff < 0 ? 'below' : diff > 0 ? 'above' : 'same',
+      compare: usable ? compareText(diff, baseUsable ? (base.display ?? `${base.value}%`) : null) : null,
+      derived: usable && record.derived === true,
+      proxy: usable && typeof record.proxy === 'string' ? record.proxy : null,
+      missing: !usable,
+      gap: usable ? null : gapSentence(stage, key),
+    };
   });
 }
 
-// Split a series into runs of consecutive points with values, so gaps break the line.
-export function segments(points, field = 'value') {
-  const runs = [];
-  let run = [];
-  for (const p of points) {
-    if (p[field] === null) {
-      if (run.length) runs.push(run);
-      run = [];
-    } else run.push(p);
-  }
-  if (run.length) runs.push(run);
-  return runs;
+// Records of one dimension in a list of records.
+const ofDimension = (records, dimensionId) =>
+  (records ?? []).filter((r) => r.group.startsWith(`${dimensionId}:`));
+
+// Verified sources a stage uses for one dimension, unique by url and year.
+export function stageSources(stage, dimensionId) {
+  const records = Object.values(stage.values).flatMap((set) => ofDimension(set, dimensionId)).filter(isUsable);
+  return [...new Map(records.map((r) => [`${r.url}|${r.data_year ?? r.year}`, r])).values()];
 }
 
-// Sources used by one column for one dimension, unique by url.
-export function columnSources(column, dimensionId, period) {
-  const sets = column.has_periods ? [column.values[period]] : Object.values(column.values);
-  const records = sets.flat().filter((r) =>
-    isUsable(r) && (dimensionId === 'all' || r.group.startsWith(`${dimensionId}:`)));
-  return [...new Map(records.map((r) => [r.url, r])).values()];
+// Everything one stage's panel needs for one dimension.
+export function stageModel(pipeline, stage, dimensionId) {
+  const periods = stagePeriods(pipeline, stage).map((p) => {
+    const rows = stageRows(pipeline, stage, dimensionId, p.id);
+    const years = [...new Set(rows.filter((r) => !r.missing).map((r) => r.record.data_year ?? r.record.year))];
+    return { ...p, rows, years };
+  });
+  const rows = periods.flatMap((p) => p.rows);
+  return {
+    stage,
+    dimensionId,
+    periods,
+    years: [...new Set(periods.flatMap((p) => p.years))],
+    sources: stageSources(stage, dimensionId),
+    hasMissing: rows.some((r) => r.missing),
+    hasDerived: rows.some((r) => r.derived),
+    hasProxy: rows.some((r) => r.proxy),
+  };
 }
 
-// Whether a column has a gap for any group in the dimension.
-export function columnHasGap(column, dimensionId, period) {
-  const records = (recordsFor(column, period) ?? []).filter((r) =>
-    dimensionId === 'all' || r.group.startsWith(`${dimensionId}:`));
-  return records.some((r) => !isUsable(r));
+// Verified baseline records for one dimension (the high school comparison).
+export const baselineRecords = (pipeline, dimensionId) =>
+  ofDimension(pipeline.baseline.values.current, dimensionId).filter(isUsable);
+
+// Upper bound for the share scale of one dimension, shared by every stage panel
+// so the panels can be compared by eye.
+export function scaleMax(pipeline, dimensionId) {
+  const values = columns(pipeline).flatMap((c) =>
+    Object.values(c.values).flatMap((set) => ofDimension(set, dimensionId)).filter(isUsable).map((r) => r.value));
+  return niceMax(values);
 }
 
-export const columnDerived = (column, dimensionId, period) =>
-  (recordsFor(column, period) ?? []).some((r) => r.derived && r.group.startsWith(`${dimensionId}:`));
-
-// "2023–24" or "Fall 2023 before, fall 2024 after".
-export function periodNote(column, pipeline, dimensionId = 'all') {
-  if (!column.has_periods) {
-    const years = [...new Set(Object.values(column.values).flat()
-      .filter((r) => isUsable(r) && (dimensionId === 'all' || r.group.startsWith(`${dimensionId}:`)))
-      .map((r) => r.data_year ?? r.year))];
-    if (!years.length) return 'One period only. No verified figure for this group type yet.';
-    return `One period only: ${years.join('; ')}`;
-  }
-  return pipeline.periods.map((p) => {
-    const year = column.values[p.id].find(isUsable)?.data_year;
-    return `${p.label.replace(' the rollback', '')}: ${year}`;
-  }).join(' · ');
+// Round a maximum share up to the next 10 (or 20 above 70), at least 10.
+export function niceMax(values) {
+  const max = Math.max(0, ...values.filter((v) => typeof v === 'number'));
+  const step = max > 70 ? 20 : 10;
+  return Math.min(100, Math.max(step, Math.ceil((max * 1.05) / step) * step));
 }
 
-// Nice upper bound for the y axis.
-export function niceMax(values, view) {
-  const max = Math.max(...values.filter((v) => v !== null), view === 'index' ? 1 : 0);
-  const step = view === 'index' ? (max > 4 ? 1 : 0.5) : max > 70 ? 20 : 10;
-  return Math.max(step, Math.ceil((max * 1.05) / step) * step);
-}
+// Position of a share on a 0..max track, in percent of the track width.
+export const trackPos = (value, max) => Math.min(100, Math.max(0, (value / max) * 100));

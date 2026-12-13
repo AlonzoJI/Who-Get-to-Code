@@ -2,50 +2,129 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  groupKey, recordFor, seriesFor, segments, columns, columnHasGap, isUsable, niceMax,
+  groupKey, recordFor, columns, isUsable, niceMax, stageRows, stageModel, stagePeriods, scaleMax,
+  pointsDiff, compareText, stageSources, trackPos,
 } from '../src/pipeline/representation.js';
+import { renderStagePanel } from '../src/pipeline/stage-panel.js';
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
 
 // Test fixture only. These shares are made up to exercise the logic and never ship.
-const rec = (group, value, verified = true) => ({ group, value, verified });
-const fixture = {
-  periods: [{ id: 'before', label: 'Before' }, { id: 'after', label: 'After' }],
-  dimensions: [{ id: 'all', groups: [{ id: 'all' }] }, { id: 'sex', groups: [{ id: 'a' }, { id: 'b' }] }],
+const rec = (group, value, extra = {}) => ({
+  id: `${group}-${value}`, group, value, verified: value !== null, display: value === null ? null : `${value}%`,
+  source: 'Fixture source', source_short: 'Fixture', url: 'https://example.org/fixture', year: 2024, data_year: '2024', ...extra,
+});
+const fixture = () => ({
+  periods: [{ id: 'before', label: 'Before the rollback' }, { id: 'after', label: 'After the rollback' }],
+  dimensions: [
+    { id: 'all', groups: [{ id: 'all', label: 'All' }] },
+    { id: 'sex', short: 'Sex', groups: [{ id: 'a', label: 'Group A' }, { id: 'b', label: 'Group B' }] },
+  ],
   baseline: { n: '00', values: { current: [rec('sex:a', 50), rec('sex:b', 50)] } },
   stages: [
-    { n: '01', values: { current: [rec('sex:a', 40), rec('sex:b', 60)] } },
-    { n: '02', values: { current: [rec('sex:a', null, false), rec('sex:b', null, false)] } },
-    { n: '03', has_periods: true, values: { before: [rec('sex:a', 25), rec('sex:b', 75)], after: [rec('sex:a', 20), rec('sex:b', 80)] } },
+    { id: 'stage-1', n: '01', title: 'One', population: 'People at one', values: { current: [rec('sex:a', 40, { derived: true }), rec('sex:b', 60, { derived: true })] } },
+    {
+      id: 'stage-2', n: '02', title: 'Two', population: 'People at two',
+      gaps: { 'sex:a': 'No source reports this group here.' },
+      values: { current: [rec('sex:a', null), rec('sex:b', 55, { proxy: 'Counts something close instead.' })] },
+    },
+    {
+      id: 'stage-3', n: '03', title: 'Three', population: 'People at three', has_periods: true,
+      values: { before: [rec('sex:a', 25, { data_year: 'Fall 2023' }), rec('sex:b', 75, { data_year: 'Fall 2023' })],
+        after: [rec('sex:a', 50.004, { data_year: 'Fall 2024' }), rec('sex:b', 49.996, { data_year: 'Fall 2024' })] },
+    },
   ],
-};
+});
 
-test('each point is the stage record itself, and the index divides by the baseline share', () => {
-  const [a] = seriesFor(fixture, 'sex', 'before');
-  assert.deepEqual(a.points.map((p) => p.value), [50, 40, null, 25]);
-  assert.deepEqual(a.points.map((p) => p.index), [1, 0.8, null, 0.5]);
+test('each row pairs the stage share with the baseline share and the gap in points', () => {
+  const p = fixture();
+  const [a, b] = stageRows(p, p.stages[0], 'sex', 'current');
+  assert.equal(a.value, 40);
   assert.equal(a.baseValue, 50);
+  assert.equal(a.diff, -10);
+  assert.equal(a.direction, 'below');
+  assert.equal(a.compare, '10 points below its high school share of 50%.');
+  assert.equal(b.direction, 'above');
+  assert.equal(a.derived, true);
+  assert.deepEqual(stageRows(p, p.stages[0], 'all', 'current'), []);
 });
 
-test('an unverified record is a gap that splits the line', () => {
-  const [a] = seriesFor(fixture, 'sex', 'after');
-  assert.deepEqual(segments(a.points).map((run) => run.map((p) => p.col)), [[0, 1], [3]]);
-  assert.equal(columnHasGap(fixture.stages[1], 'sex', 'after'), true);
-  assert.equal(isUsable(rec('x', 10, false)), false);
+test('points differences round to two decimals under one point and one decimal above', () => {
+  assert.equal(pointsDiff(14.54, 14.82), -0.28);
+  assert.equal(pointsDiff(25.88, 29.65), -3.8);
+  assert.equal(pointsDiff(50.004, 50), 0);
+  assert.equal(pointsDiff(null, 50), null);
+  assert.equal(compareText(0, '50%'), 'Same as its high school share of 50%.');
+  assert.equal(compareText(1, '50%'), '1 point above its high school share of 50%.');
+  assert.equal(compareText(null, null), 'No high school share to compare with.');
 });
 
-test('the period toggle only changes columns that have both periods', () => {
-  const [before] = seriesFor(fixture, 'sex', 'before');
-  const [after] = seriesFor(fixture, 'sex', 'after');
-  assert.equal(before.points[1].value, after.points[1].value);
-  assert.notEqual(before.points[3].value, after.points[3].value);
-  assert.deepEqual(seriesFor(fixture, 'all', 'after'), []);
+test('a missing group shows the stage gap sentence and a proxy record keeps its note', () => {
+  const p = fixture();
+  const [a, b] = stageRows(p, p.stages[1], 'sex', 'current');
+  assert.equal(a.missing, true);
+  assert.equal(a.value, null);
+  assert.equal(a.gap, 'No source reports this group here.');
+  assert.equal(b.missing, false);
+  assert.equal(b.proxy, 'Counts something close instead.');
+  assert.equal(b.gap, null);
+  const m = stageModel(p, p.stages[1], 'sex');
+  assert.equal(m.hasMissing, true);
+  assert.equal(m.hasProxy, true);
+  assert.equal(isUsable(rec('x', null)), false);
 });
 
-test('the y axis rounds up and always shows parity in the index view', () => {
-  assert.equal(niceMax([12, 44.3], 'share'), 50);
-  assert.equal(niceMax([0.4, 0.8], 'index'), 1.5);
-  assert.equal(niceMax([5.03], 'index'), 6);
+test('a stage with periods keeps before and after apart, each with its own year', () => {
+  const p = fixture();
+  assert.deepEqual(stagePeriods(p, p.stages[0]).map((x) => x.id), ['current']);
+  const m = stageModel(p, p.stages[2], 'sex');
+  assert.deepEqual(m.periods.map((x) => x.id), ['before', 'after']);
+  assert.deepEqual(m.periods.map((x) => x.years), [['Fall 2023'], ['Fall 2024']]);
+  assert.deepEqual(m.periods.map((x) => x.rows[0].value), [25, 50.004]);
+  assert.deepEqual(m.years, ['Fall 2023', 'Fall 2024']);
+  assert.equal(stageSources(p.stages[2], 'sex').length, 2);
+});
+
+test('the scale is shared by every stage of a group type and rounds up', () => {
+  const p = fixture();
+  assert.equal(scaleMax(p, 'sex'), 80);
+  assert.equal(niceMax([12, 44.3]), 50);
+  assert.equal(niceMax([76.53]), 100);
+  assert.equal(niceMax([]), 10);
+  assert.equal(trackPos(40, 80), 50);
+  assert.equal(trackPos(120, 80), 100);
+});
+
+test('one stage panel renders shares, gaps, proxies, periods and no connecting line', () => {
+  const p = fixture();
+  const html = renderStagePanel(p, 'stage-2', 'sex');
+  assert.match(html, /People at two/);
+  assert.match(html, /No source reports this group here\./);
+  assert.match(html, /Placeholder data/);
+  assert.match(html, /Proxy<\/span> Counts something close instead\./);
+  assert.match(html, /<b>55%<\/b>/);
+  assert.match(html, /5 points above its high school share of 50%\./);
+  assert.doesNotMatch(html, /<path|<line|<polyline/);
+
+  const periods = renderStagePanel(p, '03', 'sex', { headingLevel: 2, idPrefix: 'walk' });
+  assert.match(periods, /<h2 class="gv-title" id="walk-stage-3-sex-title">Three<\/h2>/);
+  assert.match(periods, /<h3 class="gv-period">Before the rollback <span>Fall 2023<\/span>/);
+  assert.match(periods, /After the rollback <span>Fall 2024<\/span>/);
+  assert.doesNotMatch(periods, /Placeholder data/);
+
+  assert.match(renderStagePanel(p, p.stages[0], 'sex'), /gv-dot is-derived/);
+  assert.equal(renderStagePanel(p, 'stage-9', 'sex'), '');
+});
+
+test('the shipped stages each render a panel with their population', () => {
+  const data = load('pipeline');
+  for (const stage of data.stages) {
+    for (const dim of ['race', 'gender', 'income']) {
+      const html = renderStagePanel(data, stage, dim);
+      assert.ok(html.includes(stage.population.replace(/&/g, '&amp;').replace(/'/g, '&#39;')), `${stage.n} ${dim} population`);
+      assert.doesNotMatch(html, /undefined|NaN/, `${stage.n} ${dim}`);
+    }
+  }
 });
 
 test('the shipped pipeline.json has a record for every group at every column with source fields', () => {
@@ -111,4 +190,14 @@ test('the headline fills from verified records and falls back to the placeholder
   assert.doesNotMatch(html, /Placeholder/);
   data.stages[4].values.current.find((r) => r.id === 'degree-share-gender-female').verified = false;
   assert.match(pipelineHeadline(data), /Placeholder/);
+});
+
+test('the table version shows proxy notes and gap sentences', async () => {
+  const { representationTable } = await import('../lib/render.js');
+  const p = fixture();
+  p.dimensions[1].label = 'Sex';
+  const html = representationTable(p);
+  assert.match(html, /55%†/);
+  assert.match(html, /Proxy\. Counts something close instead\./);
+  assert.match(html, /No figure<span class="pl-src">No source reports this group here\.<\/span>/);
 });
