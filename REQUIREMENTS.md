@@ -28,9 +28,9 @@ Not covered: sexuality and religion. Income is missing at most pipeline stages b
 | `who-gets-tracked-in.html` self-check | Five private questions for counselors and teachers about how they recommend students. Answers stay in the browser and are shown next to the matching study. |
 | `outreach.html` | STEM outreach directory. Filter programs by state, grade, format and cost, then connect students to them. Program leaders can list their own programs. |
 | `share.html` and `from-the-classroom.html` | Educators share what they see in their own schools. Approved answers appear as summary charts. |
-| `walkthrough.html` (in progress, another agent) | A guided path for teachers and counselors with actions at each pipeline stage. The nav's "For your school" link will point to it. |
+| `walkthrough.html` | A guided path with one step per pipeline stage. Each step shows that stage's gap panel and charts, what it means for a classroom, one action for a teacher, one for a counselor and a From class card. The reader picks "I teach" or "I counsel" at the start. The nav's "For your school" link points here. |
 
-Gap. Until the walkthrough ships, the next steps sit at the end of the site on one page. The stage pages show data but do not yet say what a reader can do at that stage.
+Gap. The stage pages themselves still show data without saying what a reader can do. A reader has to reach the walkthrough to find the actions.
 
 ## 3. Quality research
 
@@ -92,7 +92,7 @@ Vite multi-page site deployed on Vercel. Pages in nav order:
 - `for-schools.html` Next steps, with links to `outreach.html`, `share.html` and `from-the-classroom.html`
 - `sources.html` Methods, privacy, every figure and the full APA 7 bibliography
 - `about.html` ColorStack and the author's reason for the project
-- `walkthrough.html` Guided path for teachers and counselors (in progress)
+- `walkthrough.html` Guided path for teachers and counselors
 
 Checks. `corepack pnpm build` builds the site. `corepack pnpm test:unit` runs the tests that need no database. `corepack pnpm placeholders` lists every placeholder still on the site.
 
@@ -103,5 +103,5 @@ Checks. `corepack pnpm build` builds the site. `corepack pnpm test:unit` runs th
 - Add one sentence from Pugach, Chapter 7, to the `next-paris` card in `data/readings.json`.
 - Decide whether to add more peer-reviewed sources, for example a study of AP CS placement or a policy analysis of Senate Bill 1.
 - Decide whether to pair Darder with a section, or leave it out.
-- Review and merge the walkthrough page, then check that each stage page links to its actions.
+- Read the meaning and action copy for each walkthrough step, then decide whether each stage page should link to its step.
 - Fill or drop the remaining data placeholders listed by `corepack pnpm placeholders`.

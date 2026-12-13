@@ -1,6 +1,7 @@
 // Guided path on walkthrough.html. The page is complete without this script
 // (every step on one long page). This adds one-step-at-a-time navigation driven
 // by the URL hash (#step-3), and remembers "I teach" or "I counsel" in localStorage.
+import '../styles/pipeline.css';
 import '../styles/walkthrough.css';
 import { ROLE_KEY, normalizeRole, orderRoles, parseStep, stepHash, progressLabel, neighbors } from './model.js';
 

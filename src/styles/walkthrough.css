@@ -98,3 +98,12 @@
   .wt-roles{padding:14px 14px 16px}
   .wt-action{padding:16px}
 }
+
+/* Stage gap panels (src/walkthrough/gap-panels.js) */
+.wt-gap { margin: 1.25rem 0; }
+.wt-gap-lead { color: var(--t2); margin: 0 0 .75rem; }
+.wt-gap .gv-legend { margin-bottom: .75rem; }
+.wt-gap-dim { margin-top: .5rem; }
+.wt-gap-dim > summary { cursor: pointer; font-weight: 600; padding: .5rem 0; }
+.wt-gap-dim > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.wt-gap-dim .gv-panel { margin-top: .25rem; }

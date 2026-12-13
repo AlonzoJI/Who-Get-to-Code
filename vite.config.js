@@ -4,6 +4,7 @@ import { defineConfig, loadEnv } from 'vite';
 import * as render from './lib/render.js';
 import { outreachForm } from './lib/outreach-form.js';
 import { walkthroughMarker } from './src/walkthrough/render.js';
+import { gapPanels } from './src/walkthrough/gap-panels.js';
 
 const root = import.meta.dirname;
 const readJson = (name) => JSON.parse(readFileSync(resolve(root, 'data', `${name}.json`), 'utf8'));
@@ -82,6 +83,7 @@ function sitePartials() {
           .replace(/<!-- @study-notes ([\w-]+) -->/g, (_, file) => render.studyNotes(readJson(file)))
           .replace('<!-- @timeline -->', () => render.rollbackTimeline(readJson('rollback'), readJson('pipeline')))
           .replace('<!-- @outreach-form -->', () => outreachForm())
+          .replace(/<!-- @gap-panel (\d) -->/g, (_, n) => gapPanels(readJson('pipeline'), n))
           .replace(/<!-- @walkthrough (toc|intro|step) ?(\d*) -->/g, (_, kind, n) =>
             walkthroughMarker(kind, Number(n), { pages: readJson('pages'), walkthrough: readJson('next-steps').walkthrough })
           )

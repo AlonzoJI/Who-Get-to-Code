@@ -61,7 +61,7 @@ test('rendered step has one h3 pair and an h4 per role, escaped', () => {
   assert.equal((walkthroughToc(pages).match(/<li>/g) ?? []).length, pages.length);
 });
 
-test('the page has every step, its markers and a gap panel slot', () => {
+test('the page has every step, its markers and its gap panel marker', () => {
   for (let n = 1; n <= pages.length; n++) {
     const start = html.indexOf(`id="step-${n}"`);
     const end = n < pages.length ? html.indexOf(`id="step-${n + 1}"`) : html.length;
@@ -69,9 +69,24 @@ test('the page has every step, its markers and a gap panel slot', () => {
     assert.ok(start > 0, `step ${n}`);
     assert.match(section, new RegExp(`<!-- @walkthrough intro ${n} -->`));
     assert.match(section, new RegExp(`<!-- @walkthrough step ${n} -->`));
-    assert.match(section, /<!-- walkthrough: stage gap panel goes here -->/);
+    assert.match(section, new RegExp(`<!-- @gap-panel ${n} -->`));
     assert.match(section, /<!-- @fromclass [\w-]+ -->/);
   }
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
   assert.match(html, /href="for-schools\.html"/);
+});
+
+import { readFileSync as readGapData } from 'node:fs';
+import { gapPanels } from '../src/walkthrough/gap-panels.js';
+
+test('gap panels render every group type for each stage with a baseline source', () => {
+  const pipeline = JSON.parse(readGapData(new URL('../data/pipeline.json', import.meta.url), 'utf8'));
+  for (const n of [1, 2, 3, 4, 5, 6]) {
+    const html = gapPanels(pipeline, n);
+    assert.equal((html.match(/class="gv-panel"/g) ?? []).length, 3, `stage ${n}`);
+    assert.equal((html.match(/<details class="wt-gap-dim" open>/g) ?? []).length, 1);
+    assert.match(html, /High school share: <a href="https?:/);
+    assert.doesNotMatch(html, /class="gv-line-connector|<polyline|<path/);
+  }
+  assert.equal(gapPanels(pipeline, 9), '');
 });
