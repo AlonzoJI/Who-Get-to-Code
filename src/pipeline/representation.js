@@ -53,6 +53,13 @@ export function compareText(diff, baseDisplay) {
   return `${size} ${size === 1 ? 'point' : 'points'} ${diff < 0 ? 'below' : 'above'} ${of}.`;
 }
 
+// A proxy row says why it is not set against the high school share.
+export function proxyCompareText(baseDisplay) {
+  return baseDisplay == null
+    ? 'Not compared with a high school share, because this figure measures something close instead.'
+    : `Not compared with the high school share of ${baseDisplay}, because that counts something different. No gap is shown.`;
+}
+
 // One row per group for one period of one stage.
 export function stageRows(pipeline, stage, dimensionId, period) {
   const dimension = pipeline.dimensions.find((d) => d.id === dimensionId);
@@ -64,8 +71,11 @@ export function stageRows(pipeline, stage, dimensionId, period) {
     const usable = isUsable(record);
     const baseUsable = isUsable(base);
     const value = usable ? record.value : null;
-    const baseValue = baseUsable ? base.value : null;
+    const proxy = usable && typeof record.proxy === 'string' ? record.proxy : null;
+    // A proxy measures something other than the baseline, so no gap is computed.
+    const baseValue = baseUsable && !proxy ? base.value : null;
     const diff = pointsDiff(value, baseValue);
+    const baseDisplay = baseUsable ? (base.display ?? `${base.value}%`) : null;
     return {
       group,
       key,
@@ -74,12 +84,12 @@ export function stageRows(pipeline, stage, dimensionId, period) {
       value,
       baseValue,
       display: usable ? (record.display ?? `${record.value}%`) : null,
-      baseDisplay: baseUsable ? (base.display ?? `${base.value}%`) : null,
+      baseDisplay,
       diff,
       direction: diff === null ? null : diff < 0 ? 'below' : diff > 0 ? 'above' : 'same',
-      compare: usable ? compareText(diff, baseUsable ? (base.display ?? `${base.value}%`) : null) : null,
+      compare: !usable ? null : proxy ? proxyCompareText(baseDisplay) : compareText(diff, baseDisplay),
       derived: usable && record.derived === true,
-      proxy: usable && typeof record.proxy === 'string' ? record.proxy : null,
+      proxy,
       missing: !usable,
       gap: usable ? null : gapSentence(stage, key),
     };

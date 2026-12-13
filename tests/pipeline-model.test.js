@@ -68,6 +68,12 @@ test('a missing group shows the stage gap sentence and a proxy record keeps its 
   assert.equal(b.missing, false);
   assert.equal(b.proxy, 'Counts something close instead.');
   assert.equal(b.gap, null);
+  // A proxy measures something other than the baseline, so no gap is drawn or stated.
+  assert.equal(b.baseValue, null);
+  assert.equal(b.diff, null);
+  assert.equal(b.direction, null);
+  assert.match(b.compare, /^Not compared with the high school share of 50%/);
+  assert.doesNotMatch(b.compare, /points? (below|above)/);
   const m = stageModel(p, p.stages[1], 'sex');
   assert.equal(m.hasMissing, true);
   assert.equal(m.hasProxy, true);
@@ -103,7 +109,7 @@ test('one stage panel renders shares, gaps, proxies, periods and no connecting l
   assert.match(html, /Placeholder data/);
   assert.match(html, /Proxy<\/span> Counts something close instead\./);
   assert.match(html, /<b>55%<\/b>/);
-  assert.match(html, /5 points above its high school share of 50%\./);
+  assert.match(html, /Not compared with the high school share of 50%/);
   assert.doesNotMatch(html, /<path|<line|<polyline/);
 
   const periods = renderStagePanel(p, '03', 'sex', { headingLevel: 2, idPrefix: 'walk' });
