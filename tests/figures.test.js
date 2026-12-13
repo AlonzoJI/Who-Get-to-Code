@@ -30,3 +30,14 @@ test('a verified row always has a value and a source', () => {
     assert.ok(r.source, JSON.stringify(r));
   }
 });
+
+test('seeded pipeline datapoints keep proxy and derived flags', async () => {
+  const { buildDatapoints, readDataDir } = await import('../lib/seed-data.js');
+  const docs = buildDatapoints(readDataDir((await import('node:url')).fileURLToPath(new URL('..', import.meta.url))));
+  const pell = docs.find((d) => d.recordId === 'college-share-2023-income-low-income');
+  assert.ok(pell, 'Pell record is seeded');
+  assert.match(pell.proxy, /Pell/);
+  assert.equal(pell.derived, true);
+  const plain = docs.find((d) => d.sourceFile === 'pipeline.json' && d.proxy === null);
+  assert.ok(plain, 'records without a proxy store null');
+});
