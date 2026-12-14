@@ -126,10 +126,22 @@
       }
     },
     "outcome": {
-      "label": "What still needs chapter records",
-      "text": "Changes in membership, sponsorship and university support before and after SB 1 need to be checked against chapter records.",
+      "label": "What the public record shows",
+      "text": "Ohio State's compliance report, one of three WVXU obtained, claims full compliance with SB 1. Before the deadline, Ohio's public universities confirmed closing 24 identity centers and DEI offices, including Ohio State's Center for Belonging and Social Change. How SB 1 changed this chapter's membership, sponsors and university support is not in any public record, so this site does not report it.",
       "records": [],
-      "verified": false
+      "sources": [
+        {
+          "cite": "Kendall Crawford (The Ohio Newsroom), \"SB1 took effect last week. Here's how Ohio universities have responded,\" WOSU, July 2",
+          "year": 2025,
+          "url": "https://www.wosu.org/2025-07-02/sb1-took-effect-last-week-heres-how-ohio-universities-have-responded"
+        },
+        {
+          "cite": "Zack Carreon (WVXU), \"Ohio colleges' compliance with DEI ban is called into question,\" WYSO, Mar. 31",
+          "year": 2026,
+          "url": "https://www.wyso.org/2026-03-31/ohio-colleges-compliance-dei-ban-question"
+        }
+      ],
+      "verified": true
     }
   }
 }

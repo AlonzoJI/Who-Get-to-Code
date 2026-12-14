@@ -23,7 +23,7 @@ More high schools offer Computer Science than ever before but the students who t
   (b) Proxy. A published number that measures something close, with a `proxy` note saying what it measures instead.
   (c) Estimate. A number calculated from published inputs using a stated assumption. It gets a visible "Estimate" badge, an `estimate` field with the method and assumption in one plain sentence, its inputs cited with URLs (`inputs`), and `verified: false`. It is never shown as verified data, and the Methods page explains every estimate.
   A proxy or estimate is never compared with the baseline as if it were the same measure.
-  No record may be left null with a "Placeholder data" badge. The only exception is the four ColorStack chapter numbers in `data/about.json`, which stay hidden (not shown as placeholders) until the author supplies them. Never make up a number about the author's chapter.
+  No record may be left null with a "Placeholder data" badge. The only exception is the four ColorStack chapter numbers in `data/about.json`: a tile shows a number only when the chapter's own public site states it (with that URL and date), and any other tile stays hidden (`hidden: true`, not shown as a placeholder) until the author supplies it. Never make up a number about the author's chapter.
 - Curated data starts in /data as JSON or CSV, which is the seed data a script loads into MongoDB. Every record, in a file or in the database, has source, year, url and a verified true/false flag
 - An estimate renders with a visible "Estimate" badge; a proxy renders with its "Proxy" note (see the data rule above)
 - Every chart shows its source and year directly under it

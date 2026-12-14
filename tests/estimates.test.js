@@ -255,3 +255,16 @@ test('placeholders lists only real gaps, hidden records apart and estimates for 
   assert.match(report, /## Estimates, each with an Estimate badge \(2\)/);
   assert.match(report, /## Proxies, each with a Proxy note \(1\)/);
 });
+
+test('a debate outcome can cite its own sources, and an unverified one is a placeholder', async () => {
+  const { debateCard } = await import('../lib/render.js');
+  const supporters = { label: 'S', quote: 'q', who: 'w', source: { cite: 'c', year: 2025, url: 'https://s.example' } };
+  const sourced = debateCard({ debate: { supporters, outcome: { label: 'O', text: 'Plain fact.', records: [], verified: true,
+    sources: [{ cite: 'News story', year: 2025, url: 'https://news.example' }] } } });
+  assert.match(sourced, /Sources: <a href="https:\/\/news.example"[^>]*>News story<\/a>, 2025/);
+  assert.doesNotMatch(sourced, /badge-ph|Source: pending/);
+
+  const pending = { debate: { supporters, outcome: { label: 'Open', text: 't', records: [], verified: false } } };
+  const { placeholders } = classifyData([['x.json', pending]]);
+  assert.match(placeholders.map((s) => s.lines.join('\n')).join('\n'), /Outcome side "Open"/);
+});

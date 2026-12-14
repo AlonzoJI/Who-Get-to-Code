@@ -1,0 +1,74 @@
+# Decisions log
+
+Calls made while running the "no placeholders + guided tour" job on Dec 13, 2026, without stopping to ask the author. Each entry says what was decided and why. The author can reverse any of them.
+
+## Setup
+
+1. **PR #1 was already merged on GitHub.** `main` already held `educator-walkthrough`, so no merge was needed. The four agent worktrees, their branches and `educator-walkthrough-backup` were removed after checking that none held uncommitted work or commits missing from `main`.
+2. **`.claude/` added to `.gitignore`.** It only holds local agent worktrees.
+
+## Data rule
+
+3. **The new three-kind rule (verified, proxy, estimate) is written into `CLAUDE.md` hard rules** and into the conventions lines that described the old "Placeholder data" badge. The shared agent brief lives outside the repo, so its copy was updated in place and not committed.
+4. **Estimate record shape.** An estimate keeps the normal record shape and adds `estimate` (one plain sentence with the method and assumption), `estimate_inputs` (each published input with `label`, `value`, `source`, `url` and `year`) and `verified: false`. The name `estimate_inputs` avoids a clash with the existing stage-level `inputs` list in `data/pipeline.json`.
+5. **Estimates and proxies are never compared with the baseline.** Their rows show the value and a sentence saying why no gap is drawn, as proxies already did.
+
+## Before the classroom, rollback, readings and About
+
+6. **2015 Google and Gallup figure shown as "About 1 in 4".** The report says three in four principals do not offer CS with programming, so the site shows the complement, 25%, and says so in notes. The survey of 9,693 principals is not representative, which the notes also say.
+7. **2025 Code.org figure is 60% of public high schools offering foundational CS**, from the report PDF (the old advocacy URL now redirects). The chart says the 2015 and 2025 numbers are two different measures, not growth over time.
+8. **SB 1 compliance outcome.** Filled from WOSU (24 identity centers and DEI offices closed) and WYSO (Cincinnati, Ohio State and Miami self-reported full compliance). No state summary or count of filed reports was found, and the outcome text says so. The follow-up bill HB 698 sits in committee.
+9. **Pugach Chapter 7 card.** A short paraphrase replaces the placeholder. It is based only on the chapter's section headings in Wiley's published table of contents, not the chapter text, and the entry carries `paraphrase_by: "Claude, to be replaced by the author"`. The author should swap in their own sentence.
+10. **ColorStack tiles.** The chapter's own site states "250+ Registered Members" and "10+ Industry Partners", so those two tiles show those numbers with that source. No public page states the e-board size or events held, so those two tiles are hidden (`hidden: true`) until the author supplies them. The "corporate sponsors" tile is relabeled "industry partners" to match the chapter site's wording.
+
+## Guided tour
+
+11. **The tour is a native `<dialog>` opened with `showModal()`**, styled as a full-page takeover. The browser makes the page behind inert and handles Escape, which is sturdier than a hand-built focus trap. Escape counts as Skip.
+12. **Screens are built at build time inside `<template>`**, so without JS nothing shows and no hidden headings or duplicate ids enter the page.
+13. **Eleven screens, not ten.** The closing "the site is open to explore" screen was asked for on its own, so it is screen 11.
+14. **The tour starts only on the home page with no hash, or with `#tour` / `?tour`.** A deep link such as `index.html#pipeline` goes straight to that section. Following any link out of the tour counts as skipping it.
+15. **Rollback screen shows one event per arena**, the earliest with a supporters' quote, picked by rule so it follows edits to `rollback.json`.
+16. **"Take the tour again" sits in the footer**, because the nav is full. It is hidden until JS runs.
+17. **Stage pages link to their walkthrough step** ("Follow this stage in the guided path"), since the walkthrough is the role-based detail behind the tour.
+
+## Stage 6 and the workforce page
+
+18. **Stage 6 now uses NSF 25-322 Table 2-1 (2023)**, so Pacific Islander (0.04%) and multiracial (2.67%) have figures. Shares divide each count by the published total of 4,573,000. The population label now says "younger than 76", which is what the survey covers. The workforce page chart moved to the same table, so the two match.
+19. **Stage 6 income is an estimate, not a proxy.** NSF has no family-income or usable first-generation figure for computing workers. The estimate uses the Pell share of computing majors in the CRA Taulbee Survey 2024 (27,591 of 109,290, 25.25%) and assumes workers grew up low-income at the same rate. Pell was chosen over Taulbee's first-generation share (20.2%) because the dimension is family income.
+
+## Stages 1, 4 and 5
+
+20. **No published or proxy figure exists for stage 1 gender, stage 1 income, stage 4 fall 2024 income or stage 5 income**, so all are estimates.
+21. **Stage 1 gender assumes girls and boys attend CS-offering schools at the same rate**, using the grade 9 to 12 sex split from ACS 2024 (48.52% girls). It shows no gap by construction, and its estimate sentence says so.
+22. **Stage 1 income weights Code.org's four school offering rates by free or reduced lunch band** by NCES enrollment in each band, with each band's low-income share set at its midpoint (12.5, 37.5, 62.5, 87.5). Result: 46.69% low-income. The matching access-rate inputs rescale the band rates so all students average the published 81.57%, assuming the school-to-student gap is the same in every band.
+23. **Stage 4 fall 2024 income carries fall 2023 forward (36.78% Pell).** The 2024–25 IPEDS aid file (SFA2425) is not published, so the estimate assumes the share held steady and cannot show change. Replace it when SFA2425 is out.
+24. **Stage 5 income starts from B&B:16/20 (50.9% of 2015–16 graduates ever had Pell)** and scales it by how much more often CS graduates with federal aid had Pell than all graduates with federal aid in College Scorecard (ratio 1.033). Result: 52.58%. The College Scorecard share itself (67%) was not used as a proxy because it covers only graduates with federal aid and overstates Pell receipt.
+25. **Pell-based estimates carry no `proxy` field.** Pell is named in the estimate sentence instead, so a record is one kind, not two.
+
+## How estimates look on the site
+
+26. **One module decides a figure's kind** (`lib/figure-kind.js`: verified, proxy, estimate, placeholder or hidden), so every renderer, the Methods page and the placeholders script agree.
+27. **The Estimate badge is a dashed teal outline** and estimate marks are dashed or hatched, so they never look like verified data or like the old yellow placeholder badge. Each estimate links to its entry in the Methods page's new Estimates section, which lists the method, the assumption and every input with a link.
+28. **The pipeline headline uses verified figures only**, never an estimate.
+29. **If the database disagrees with the build about whether a figure is an estimate, live updates keep the build version.** The build reads `/data` directly, which is the source of truth.
+30. **The Methods table has a Kind column** (Verified, Proxy, Estimate) in place of Verified Yes/No, in both the build and live versions.
+31. **The Pugach paraphrase is not listed by `pnpm placeholders`** because it renders as a normal card. It is tracked here (decision 9) instead.
+
+## Research, Darder and REQUIREMENTS
+
+32. **Darder is paired with stage 2 (who enrolls)** using *Culture and Power in the Classroom* (2nd ed., 2012), since no Darder text was named in the repo. Stage 2 is where classroom culture decides who stays. The new section on `stage-2-enrolls.html` is "Whose class is it built for?".
+33. **The research section lives on `before-the-classroom.html#research`**, with a link from stage 2, because the nav is full. It holds eight sources: seven peer-reviewed articles and one dissertation (Vakil 2016, UC Berkeley). Each DOI was resolved, and each finding was written from the abstract.
+34. **Sexuality and religion note.** LGBTQ+ research in computing is thin and almost all about college; two sources are cited. No peer-reviewed study of LGBTQ+ students in high school CS, and none on religion in CS education at any level, was found. The note says so plainly instead of reaching.
+35. **Left out on purpose.** Bruno and Lewis (2022) is about trade-offs, not equity. A dissertation on Muslim women in CS could not be verified at a real URL.
+
+## Fixes from the final review
+
+36. **The two debate cards that still said "Source: pending" are filled.** The workforce card's outcome side now uses the verified 2023 NSF records and says plainly that no federal workforce survey from after the changes was found. The About card's outcome side now uses the verified SB 1 facts already in `rollback.json` (Ohio State's report claims full compliance; 24 offices closed statewide) and says this chapter's own changes are not in any public record. A text-only outcome can now cite its own `sources`.
+37. **`pnpm placeholders` now also checks debate outcomes**, which it had missed. Only the styleguide's two sample badges remain on the site, on purpose.
+38. **The home page's technical note no longer says "Nothing is filled in."** It now explains estimates and why proxies and estimates get no gap bar, and links to the Methods page list.
+39. **The ColorStack line in `CLAUDE.md` now matches decision 10.** A tile shows a number only when the chapter's own public site states it. Any other tile stays hidden until the author supplies it.
+40. **NSF 23-315 removed from the bibliography.** Stage 6 and the workforce page now use NSF 25-322, and nothing cites the old report.
+41. **Goode, RunningHawk Johnson and Sundstrom (2020)**: the second author's surname is "RunningHawk Johnson", per the publisher's metadata.
+42. **Kept: the stage 6 income panel's year reads "2023–24 academic year".** That is the year of the Taulbee input the estimate rests on. Race and sex on the same stage use the 2023 survey, as the population label says.
+43. **Kept: From class cards show no on-page "written by" line.** Every From class card is site copy that paraphrases a reading, not the author's personal writing. The Pugach paraphrase is tracked in decision 9 for the author to swap.
+44. **Kept: the fall 2023 Pell share (36.78%).** The reviewer's own filter came within 0.03 points (36.75% to 36.82%), and an earlier review reproduced 36.78% and 2,180 colleges exactly from the same IPEDS files.

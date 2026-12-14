@@ -332,12 +332,6 @@
       "type": "primary"
     },
     {
-      "kind": "dataset",
-      "apa": "National Center for Science and Engineering Statistics. (2023). *Diversity and STEM: Women, minorities, and persons with disabilities 2023* (NSF 23-315). National Science Foundation.",
-      "url": "https://ncses.nsf.gov/pubs/nsf23315/assets/nsf23315-report.pdf",
-      "type": "primary"
-    },
-    {
       "kind": "source",
       "apa": "National Science Foundation. (2025, April 18). *Statement of NSF priorities*.",
       "url": "https://www.nsf.gov/updates-on-priorities",
@@ -615,7 +609,7 @@
     },
     {
       "kind": "source",
-      "apa": "Goode, J., Johnson, S. R., & Sundstrom, K. (2020). Disrupting colorblind teacher education in computer science. *Professional Development in Education, 46*(2), 354–367.",
+      "apa": "Goode, J., RunningHawk Johnson, S., & Sundstrom, K. (2020). Disrupting colorblind teacher education in computer science. *Professional Development in Education, 46*(2), 354–367.",
       "url": "https://doi.org/10.1080/19415257.2018.1550102",
       "type": "primary"
     },

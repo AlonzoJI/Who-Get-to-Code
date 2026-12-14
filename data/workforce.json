@@ -516,9 +516,13 @@
     },
     "outcome": {
       "label": "What the outcome data shows",
-      "text": "Who gets hired in tech, at what level and for what pay, by race and gender, since these changes. Not yet collected, and harder to find now that the largest companies have stopped publishing diversity reports.",
-      "records": [],
-      "verified": false
+      "text": "The newest federal survey of the tech workforce is from 2023, before most of these changes. In it, women held {tech-wf-women} of college-educated computer and mathematical scientist jobs, Black workers {tech-wf-black} and Hispanic workers {tech-wf-hispanic}. As of Dec. 13, 2026, this site found no federal workforce survey from after the changes, so their effect on who gets hired cannot be measured yet.",
+      "records": [
+        "tech-wf-women",
+        "tech-wf-black",
+        "tech-wf-hispanic"
+      ],
+      "verified": true
     }
   },
   "companies": [
