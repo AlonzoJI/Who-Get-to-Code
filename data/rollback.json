@@ -422,12 +422,28 @@
         }
       },
       "outcome": {
-        "verified": false,
-        "text": "IPEDS has not released fall 2025 enrollment, so there is no federal count yet of who enrolled at Ohio public colleges after the compliance reports. Ohio State’s own autumn 2025 figures are in the Senate Bill 1 event above, and the fall 2023 and 2024 IPEDS baseline for three Ohio universities is on the College placements page.",
-        "source": null
+        "verified": true,
+        "text": "As of Dec. 13, 2026, this site found no published copy of all the reports and no state summary of them. The three reports WVXU obtained, from UC, Ohio State and Miami, claim full compliance. Before the deadline, Ohio’s public universities had already confirmed closing 24 identity centers and DEI offices, including Ohio State’s Center for Belonging and Social Change. House Bill 698, which would withhold state funding from colleges found out of compliance, was sent to the House Workforce and Higher Education Committee on Feb. 18, 2026, and has had no recorded action since.",
+        "source": {
+          "cite": "Kendall Crawford (The Ohio Newsroom), \"SB1 took effect last week. Here's how Ohio universities have responded,\" WOSU, July 2, 2025",
+          "year": 2025,
+          "url": "https://www.wosu.org/2025-07-02/sb1-took-effect-last-week-heres-how-ohio-universities-have-responded"
+        },
+        "more_sources": [
+          {
+            "cite": "Zack Carreon (WVXU), \"Ohio colleges' compliance with DEI ban is called into question,\" WYSO, Mar. 31, 2026",
+            "year": 2026,
+            "url": "https://www.wyso.org/2026-03-31/ohio-colleges-compliance-dei-ban-question"
+          },
+          {
+            "cite": "Ohio General Assembly, H.B. 698 (136th General Assembly) status",
+            "year": 2026,
+            "url": "https://www.legislature.ohio.gov/legislation/136/hb698/status"
+          }
+        ]
       },
       "verified": true,
-      "notes": "WYSO gives 'Feb. 1' without a year; 2026 is inferred from the article date and the law's June 27, 2025 effective date. The article names only UC, OSU and Miami."
+      "notes": "WYSO gives 'Feb. 1' without a year; 2026 is inferred from the article date and the law's June 27, 2025 effective date. The article names only UC, OSU and Miami and does not say how many colleges filed. WYSO (checked 2026-12-13): 'Documents shared with WVXU show that UC, OSU and Miami are self-reporting full compliance with the new state law.' WOSU, July 2, 2025 (checked 2026-12-13): 'Universities across the state have confirmed the closure of 24 so-called identity centers and DEI offices across the state.' The same article names OSU's Center for Belonging and Social Change, the University of Cincinnati's Women's Center and Kent State's LGBTQ Center. The 24 closures were counted before the reports were due, so they are what the colleges did to comply, not what the reports said. HB 698 status page (checked 2026-12-13) lists only 'Introduced' on 2-12-2026 and 'Referred to committee' (Workforce and Higher Education) on 2-18-2026. Searches on 2026-12-13 found no Ohio Department of Higher Education page or news story that publishes all the reports or a count of filers. Sen. Cirino's June 24, 2026 release gives no figures from the reports."
     }
   ]
 }

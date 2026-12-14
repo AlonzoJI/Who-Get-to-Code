@@ -20,7 +20,12 @@ test('the Methods page includes every pipeline share, its stage 1 inputs and the
   const pipeline = rows.filter((r) => r.file === 'pipeline.json');
   assert.equal(pipeline.length, 100);
   assert.equal(pipeline.filter((r) => r.verified).length, 84);
-  assert.ok(pipeline.filter((r) => !r.verified).every((r) => r.value === null));
+  assert.ok(pipeline.filter((r) => r.kind === 'placeholder').every((r) => r.value === null));
+  // An estimate shows its value and is never counted as verified.
+  for (const r of pipeline.filter((x) => x.kind === 'estimate')) {
+    assert.equal(r.verified, false, r.id);
+    assert.ok(r.value && r.estimate && r.estimate_inputs.length, r.id);
+  }
   assert.equal(rows.filter((r) => r.file === 'school-access.json' && r.verified).length, 51);
 });
 

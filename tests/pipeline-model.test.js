@@ -148,6 +148,10 @@ test('the shipped pipeline.json has a record for every group at every column wit
           assert.equal(typeof r.value, 'number', r.id);
           assert.ok(r.source && r.url && typeof r.year === 'number', `${r.id} is sourced`);
           assert.equal(r.unit, 'percent of stage population', r.id);
+        } else if (typeof r.estimate === 'string') {
+          // An estimate: a computed number with its published inputs, never marked verified.
+          assert.equal(typeof r.value, 'number', r.id);
+          assert.ok(r.estimate_inputs?.length && r.estimate_inputs.every((i) => i.url && i.source && typeof i.value === 'number'), `${r.id} cites its inputs`);
         } else assert.equal(r.value, null, r.id);
       }
     }
@@ -161,7 +165,7 @@ test('every fully verified column is a set of shares of one population, never a 
     for (const records of Object.values(column.values)) {
       for (const dim of ['race', 'gender', 'income']) {
         const set = records.filter((r) => r.group.startsWith(`${dim}:`));
-        if (!set.every(isUsable)) continue;
+        if (!set.every((r) => isUsable(r) && r.verified === true)) continue;
         const total = set.reduce((sum, r) => sum + r.value, 0);
         assert.ok(Math.abs(total - 100) < 0.1, `${column.n} ${dim} sums to ${total}`);
       }

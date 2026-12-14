@@ -528,6 +528,126 @@
       "apa": "National Center for Education Statistics. (2025). *IPEDS student financial aid and net price, 2023–24 (SFA2324), provisional release* [Data set]. U.S. Department of Education.",
       "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
       "type": "primary"
+    },
+    {
+      "kind": "dataset",
+      "apa": "Code.org, CSTA, & ECEP Alliance. (2025). *2025 state of AI + CS education* [Report].",
+      "url": "https://contentful-assets.code.org/90t6bu6vlf76/76TfyFCd87vZLGbUp7c7hM/10aa3f6074ecf29bcd0dc63e134a7a04/state-of-ai-cs-education-2025.pdf",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Crawford, K. (2025, July 2). SB1 took effect last week. Here’s how Ohio universities have responded. *WOSU Public Media* (The Ohio Newsroom).",
+      "url": "https://www.wosu.org/2025-07-02/sb1-took-effect-last-week-heres-how-ohio-universities-have-responded",
+      "type": "secondary"
+    },
+    {
+      "kind": "source",
+      "apa": "Ohio General Assembly. (2026). *House Bill 698, 136th General Assembly: Status*. Retrieved December 13, 2026.",
+      "url": "https://www.legislature.ohio.gov/legislation/136/hb698/status",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "ColorStack at Ohio State. (n.d.). *ColorStack at Ohio State* [Chapter website]. Retrieved December 13, 2026.",
+      "url": "https://www.colorstackosu.org/",
+      "type": "primary"
+    },
+    {
+      "kind": "dataset",
+      "apa": "National Center for Science and Engineering Statistics. (2025). *Employed college graduates, by level of highest degree, major occupation, sex, ethnicity, race, and disability status: 2023* (Table 2-1, National Survey of College Graduates 2023, NSF 25-322). National Science Foundation.",
+      "url": "https://ncses.nsf.gov/pubs/nsf25322/assets/data-tables/tables/nsf25322-tab002-001.pdf",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Siek, K., & Batten, J. (2025). *Taulbee Survey 2024: Annual report*. Computing Research Association.",
+      "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html",
+      "type": "primary"
+    },
+    {
+      "kind": "dataset",
+      "apa": "National Center for Education Statistics. (2023). Table 216.60. Number and percentage distribution of public school students, by percentage of students in school who are eligible for free or reduced-price lunch, school level, locale, and student race/ethnicity: Fall 2022. In *Digest of education statistics: 2023*. U.S. Department of Education.",
+      "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Henderson, M., Drummond, M., Thomsen, E., Yates, S., & Cooney, J. (2022). *Baccalaureate and Beyond (B&B:16/20): A first look at the 2020 employment and education experiences of 2015–16 college graduates* (NCES 2022-241). U.S. Department of Education, National Center for Education Statistics.",
+      "url": "https://nces.ed.gov/pubs2022/2022241.pdf",
+      "type": "primary"
+    },
+    {
+      "kind": "dataset",
+      "apa": "U.S. Department of Education. (2026). *College Scorecard: Most recent cohorts field of study data* (October 2026 release) [Data set].",
+      "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Kim, H. (2025). Who takes computer science in high school? Intersectional and longitudinal evidence. *Policy Futures in Education, 23*(7), 1382–1408.",
+      "url": "https://doi.org/10.1177/14782103251341396",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Ryoo, J. J., Margolis, J., Lee, C. H., Sandoval, C. D. M., & Goode, J. (2013). Democratizing computer science knowledge: Transforming the face of computer science through public high school education. *Learning, Media and Technology, 38*(2), 161–181.",
+      "url": "https://doi.org/10.1080/17439884.2013.756514",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Master, A., Cheryan, S., & Meltzoff, A. N. (2016). Computing whether she belongs: Stereotypes undermine girls’ interest and sense of belonging in computer science. *Journal of Educational Psychology, 108*(3), 424–437.",
+      "url": "https://doi.org/10.1037/edu0000061",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Weston, T. J., Dubow, W. M., & Kaminsky, A. (2019). Predicting women’s persistence in computer science- and technology-related majors from high school to college. *ACM Transactions on Computing Education, 20*(1), 1–16.",
+      "url": "https://doi.org/10.1145/3343195",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Ryoo, J. J. (2019). Pedagogy that supports computer science for all. *ACM Transactions on Computing Education, 19*(4), 1–23.",
+      "url": "https://doi.org/10.1145/3322210",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Goode, J., Johnson, S. R., & Sundstrom, K. (2020). Disrupting colorblind teacher education in computer science. *Professional Development in Education, 46*(2), 354–367.",
+      "url": "https://doi.org/10.1080/19415257.2018.1550102",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Vakil, S. (2018). Ethics, identity, and political vision: Toward a justice-centered approach to equity in computer science education. *Harvard Educational Review, 88*(1), 26–52.",
+      "url": "https://doi.org/10.17763/1943-5045-88.1.26",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Vakil, S. (2016). *Learning, identity, and power: Tensions and possibilities in equity-oriented computer science education* [Doctoral dissertation, University of California, Berkeley]. eScholarship.",
+      "url": "https://escholarship.org/uc/item/7vr7v9db",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Stout, J. G., & Wright, H. M. (2016). Lesbian, gay, bisexual, transgender, and queer students’ sense of belonging in computing: An intersectional approach. *Computing in Science & Engineering, 18*(3), 24–30.",
+      "url": "https://doi.org/10.1109/MCSE.2016.45",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "de Souza Santos, R., Stuart-Verner, B., & de Magalhães, C. V. C. (2023). LGBTQIA+ (in)visibility in computer science and software engineering education. In *2023 IEEE/ACM 16th International Conference on Cooperative and Human Aspects of Software Engineering (CHASE)* (pp. 167–172). IEEE.",
+      "url": "https://doi.org/10.1109/CHASE58964.2023.00026",
+      "type": "primary"
+    },
+    {
+      "kind": "reading",
+      "apa": "Darder, A. (2012). *Culture and power in the classroom: Educational foundations for the schooling of bicultural students* (2nd ed.). Routledge.",
+      "url": "https://www.routledge.com/Culture-and-Power-in-the-Classroom-Educational-Foundations-for-the-Schooling-of-Bicultural-Students/Darder/p/book/9781612050706",
+      "type": "primary"
     }
   ]
 }

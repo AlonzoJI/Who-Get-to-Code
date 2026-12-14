@@ -272,9 +272,11 @@
     "idea": "Sustaining what students bring instead of replacing it",
     "tie": [
       "Paris argues that “relevant” and “responsive” teaching may not go far enough, and proposes culturally sustaining pedagogy, which “seeks to perpetuate and foster—to sustain—linguistic, literate, and cultural pluralism as part of the democratic project of schooling.”",
+      "Pugach’s Chapter 7, “Teaching in a Changing World,” treats student diversity as an asset, not a deficit. It moves from learning about students’ lives and their funds of knowledge to culturally sustaining pedagogy, and it argues that celebrating difference is not enough.",
       "Actions 01, 02 and 05 apply that stance to computer science: start from what students’ families and communities already know, and treat it as something the CS class should build on, not something students leave at the door."
     ],
-    "placeholder": "Add one sentence from Pugach, Chapter 7."
+    "paraphrase_by": "Claude, to be replaced by the author",
+    "notes": "The Pugach sentence is a paraphrase, not a quote, written from the book’s published table of contents only (Wiley excerpt https://media.wiley.com/product_data/excerpt/13/11198996/1119899613-14.pdf, checked 2026-12-13). Chapter 7 sits under Commitment #3, Practicing Equity-Minded Teaching. Its section headings include ‘Understanding Diversity as an Asset, Not a Deficit’, ‘How Knowing about Your Students’ Lives Helps You Teach’, ‘Using Funds of Knowledge as a Resource for Student Learning’, ‘Culturally Sustaining Pedagogy’ and ‘Why “Celebrating Difference” Is Not Enough’. The chapter text itself was not read."
   },
   {
     "id": "next-freire",

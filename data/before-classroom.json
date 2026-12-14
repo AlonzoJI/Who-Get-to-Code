@@ -1,5 +1,5 @@
 {
-  "_about": "Charts for the Before the classroom page. Each chart lists its records; a record with verified false or value null renders as pending with the placeholder badge. Checked 2026-11-21.",
+  "_about": "Charts for the Before the classroom page. Each record is verified at its URL. Low-income chart checked 2026-11-21; access chart checked 2026-12-13.",
   "charts": [
     {
       "id": "low-income-share",
@@ -45,46 +45,48 @@
     },
     {
       "id": "cs-access-2015-2025",
-      "title": "Access to computer science at school, 2015 and 2025",
-      "measure": "Two different measures, not compared",
+      "title": "Two snapshots of computer science access, 2015 and 2025",
+      "measure": "Two different measures. Not a change over time",
       "records": [
         {
           "id": "cs-access-2015",
           "stage": 1,
-          "metric": "Share of schools offering computer science",
-          "group": "2015",
-          "value": null,
+          "metric": "Share of K-12 principals surveyed who say their school offers computer science with programming or coding",
+          "group": "2015 · K-12 principals, CS with coding",
+          "value": 25,
           "unit": "percent",
-          "display": null,
-          "data_year": "2014-15 survey of U.S. K-12 principals, students and parents",
+          "display": "About 1 in 4",
+          "data_year": "Principal web survey, Nov. 11 to Dec. 10, 2014",
           "year": 2015,
           "source": "Google and Gallup, Searching for Computer Science: Access and Barriers in U.S. K-12 Education, 2015",
           "source_short": "Google & Gallup",
           "url": "https://services.google.com/fh/files/misc/searching-for-computer-science_report.pdf",
-          "verified": false,
-          "accessed": "2026-11-24",
-          "notes": "Not filled: the survey does not measure the same thing as the 2025 figure. Report p. 3 (checked 2026-11-24): ‘Of all principals surveyed, three in four report that they do not offer computer science with programming/coding.’ Gallup surveyed 9,693 K-12 principals at every grade level (p. 4), and ‘approximately 25% of seventh- to 12th-grade students report having no access to a computer science class or club at school.’ Both are self-reported survey answers, not a count of public high schools."
+          "verified": true,
+          "accessed": "2026-12-13",
+          "notes": "Report p. 3 (Executive Summary): ‘Of all principals surveyed, three in four report that they do not offer computer science with programming/coding.’ Repeated on p. 10: ‘Overall, of all principals surveyed, three in four say their school does not offer any opportunities to learn computer programming/coding.’ The report gives no exact percentage, so the value 25 is the complement of ‘three in four’ and is shown as ‘About 1 in 4’. Gallup surveyed 9,693 principals at the elementary, middle and high school levels (p. 4 and p. 21), and the report says these samples are ‘comprehensive but not representative of all principals’. Not comparable with the 2025 record. The 2015 figure is a survey of K-12 principals about CS with coding; the 2025 figure counts public high schools offering foundational CS from state data. Page numbers are the report's printed page numbers. Checked 2026-12-13.",
+          "caption": "About one in four K-12 principals surveyed said their school offered computer science with programming or coding. It covers every grade level and is not a representative sample."
         },
         {
           "id": "cs-access-2025",
           "stage": 1,
           "metric": "Share of U.S. public high schools offering foundational CS",
-          "group": "2025",
-          "value": null,
+          "group": "2025 · Public high schools, foundational CS",
+          "value": 60,
           "unit": "percent",
-          "display": null,
+          "display": "60%",
           "data_year": "2024-25 school year",
           "year": 2025,
           "source": "Code.org, CSTA and ECEP Alliance, 2025 State of AI + Computer Science Education",
           "source_short": "Code.org",
-          "url": "https://advocacy.code.org/stateofcs/",
-          "verified": false,
-          "accessed": "2026-11-24",
-          "notes": "Not filled: it measures something different from the 2015 survey. Code.org release, Dec. 10, 2025 (checked 2026-11-24): ‘60% of U.S. public high schools now offer foundational CS.’ This counts public high schools from state course data; the 2015 figure is principals’ survey answers about CS with programming at any K-12 grade. The 60% is shown on the home page. A fair comparison needs one series measured the same way in both years.",
-          "url_alt": "https://www.prnewswire.com/news-releases/new-report-ai--computer-science-are-the-foundation-for-us-k12-readiness-but-state-policies-lag-behind-302637515.html"
+          "url": "https://contentful-assets.code.org/90t6bu6vlf76/76TfyFCd87vZLGbUp7c7hM/10aa3f6074ecf29bcd0dc63e134a7a04/state-of-ai-cs-education-2025.pdf",
+          "verified": true,
+          "accessed": "2026-12-13",
+          "notes": "Report PDF page 3 (‘A Call to Action’): ‘Currently, 60% of high schools offer foundational CS courses.’ PDF page 2 charts high school access by year, ending at 60% for 2024-25. The state pages label this measure ‘Percentage of Public High Schools Offering Foundational Computer Science’ (PDF page 4). The Dec. 10, 2025 press release (url_alt) says ‘60% of U.S. public high schools now offer foundational CS.’ Not comparable with the 2015 record, which surveyed K-12 principals about CS with programming or coding at any grade level. The report's own 2019 high school access figure (47%, PDF page 2) is the same-measure baseline if a change over time is needed. Code.org now calls itself CodeAI and advocacy.code.org/stateofcs redirects to its State of Digital Fluency page, which links this PDF. Checked 2026-12-13.",
+          "url_alt": "https://www.prnewswire.com/news-releases/new-report-ai--computer-science-are-the-foundation-for-us-k12-readiness-but-state-policies-lag-behind-302637515.html",
+          "caption": "60% of U.S. public high schools offer foundational CS, counted from state data for the 2024-25 school year. High schools only."
         }
       ],
-      "note": "Not compared. 2015: three in four K–12 principals surveyed said their school did not offer CS with programming or coding (Google and Gallup). 2025: 60% of U.S. public high schools offer foundational CS (Code.org). The schools, the definition of CS and the method all differ, so the bars stay empty."
+      "note": "Do not read these bars as growth. The 2015 bar is a survey of K-12 principals at every grade level about CS with programming or coding. The 2025 bar counts U.S. public high schools offering foundational CS from state data. The schools, the definition of CS and the method all differ."
     }
   ]
 }

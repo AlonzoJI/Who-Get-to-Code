@@ -1,5 +1,5 @@
 {
-  "_about": "About page (ColorStack and why I built this). Stats are placeholders for the author to fill in. Law quotes are verbatim from Sub. S.B. 1 as enrolled, checked 2026-11-21.",
+  "_about": "About page (ColorStack and why I built this). Members and industry partners are the chapter website’s own published numbers, checked 2026-12-13. E-board and events tiles are hidden until the author supplies them. Law quotes are verbatim from Sub. S.B. 1 as enrolled, checked 2026-11-21.",
   "colorstack": {
     "mission": "to increase the number of Black and Latinx Computer Science graduates that go on to launch rewarding technical careers",
     "url": "https://www.colorstack.org/about",
@@ -11,20 +11,20 @@
     {
       "id": "chapter-members",
       "stage": null,
-      "metric": "Chapter members",
+      "metric": "Registered members",
       "group": "Ohio State ColorStack chapter",
-      "value": null,
+      "value": 250,
       "unit": "count",
-      "display": null,
-      "caption": "chapter members.",
-      "data_year": "Pending",
-      "year": null,
-      "source": "Ohio State ColorStack chapter records, to be filled in by the author",
-      "source_short": "Chapter records",
-      "url": null,
-      "verified": false,
-      "accessed": null,
-      "notes": "Placeholder. Add the number, the year it describes and where it comes from."
+      "display": "250+",
+      "caption": "registered members, as the chapter’s website states.",
+      "data_year": "Chapter website, checked Dec. 13, 2026",
+      "year": 2026,
+      "source": "ColorStack at Ohio State, chapter website home page, “Our impact in numbers”",
+      "source_short": "ColorStack@OSU site",
+      "url": "https://www.colorstackosu.org/",
+      "verified": true,
+      "accessed": "2026-12-13",
+      "notes": "Home page, ‘Our impact in numbers’ (checked 2026-12-13): ‘250+ Registered Members’. The Sponsors page (https://www.colorstackosu.org/sponsors) also says ‘Access to 250+ talented students’. The chapter’s own claim, with no date or method given. Registered is not the same as active."
     },
     {
       "id": "eboard",
@@ -42,25 +42,26 @@
       "url": null,
       "verified": false,
       "accessed": null,
-      "notes": "Placeholder. Add the number, the year it describes and where it comes from."
+      "notes": "Hidden until the author supplies it. Checked 2026-12-13: the chapter website states no count. Its Executive Board page (https://www.colorstackosu.org/execboard) lists the 2026-2027 board, not the founding e-board, and the Events page gives no total. Add the number, the year it describes and where it comes from, then remove hidden.",
+      "hidden": true
     },
     {
       "id": "sponsors",
       "stage": null,
-      "metric": "Corporate sponsors",
+      "metric": "Industry partners",
       "group": "Ohio State ColorStack chapter",
-      "value": null,
+      "value": 10,
       "unit": "count",
-      "display": null,
-      "caption": "corporate sponsors.",
-      "data_year": "Pending",
-      "year": null,
-      "source": "Ohio State ColorStack chapter records, to be filled in by the author",
-      "source_short": "Chapter records",
-      "url": null,
-      "verified": false,
-      "accessed": null,
-      "notes": "Placeholder. Add the number, the year it describes and where it comes from."
+      "display": "10+",
+      "caption": "industry partners, as the chapter’s website states.",
+      "data_year": "Chapter website, checked Dec. 13, 2026",
+      "year": 2026,
+      "source": "ColorStack at Ohio State, chapter website home page, “Our impact in numbers”",
+      "source_short": "ColorStack@OSU site",
+      "url": "https://www.colorstackosu.org/",
+      "verified": true,
+      "accessed": "2026-12-13",
+      "notes": "Home page, ‘Our impact in numbers’ (checked 2026-12-13): ‘10+ Industry Partners’. The chapter’s own claim, with no date or method given. Its Sponsors page names six paying sponsors by tier (Fifth Third Bank, Adobe, GoDaddy, PwC, Progressive, TELUSDigital), so ‘industry partners’ is a wider group than corporate sponsors. The tile was relabeled from ‘corporate sponsors’ to match the published wording."
     },
     {
       "id": "events",
@@ -78,7 +79,8 @@
       "url": null,
       "verified": false,
       "accessed": null,
-      "notes": "Placeholder. Add the number, the year it describes and where it comes from."
+      "notes": "Hidden until the author supplies it. Checked 2026-12-13: the chapter website states no count. Its Executive Board page (https://www.colorstackosu.org/execboard) lists the 2026-2027 board, not the founding e-board, and the Events page gives no total. Add the number, the year it describes and where it comes from, then remove hidden.",
+      "hidden": true
     }
   ],
   "sb1": {
