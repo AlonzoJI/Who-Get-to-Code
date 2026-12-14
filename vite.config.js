@@ -5,6 +5,7 @@ import * as render from './lib/render.js';
 import { outreachForm } from './lib/outreach-form.js';
 import { walkthroughMarker } from './src/walkthrough/render.js';
 import { gapPanels } from './src/walkthrough/gap-panels.js';
+import { pipelineView } from './src/pipeline/stage-card.js';
 import { tourTemplate, guidedPathLink } from './src/tour/render.js';
 import { buildDatapoints } from './lib/seed-data.js';
 import { expectedFingerprints } from './lib/seed-match.js';
@@ -16,6 +17,8 @@ const readAllData = () =>
   readdirSync(resolve(root, 'data'))
     .filter((f) => f.endsWith('.json'))
     .map((f) => [f, JSON.parse(readFileSync(resolve(root, 'data', f), 'utf8'))]);
+// data/barriers.json is optional; without it the stage cards show no barriers.
+const readOptionalJson = (name) => (existsSync(resolve(root, 'data', `${name}.json`)) ? readJson(name) : null);
 const readPartial = (name) => readFileSync(resolve(root, 'partials', `${name}.html`), 'utf8');
 
 // Every .html file in the project root is its own page.
@@ -28,10 +31,10 @@ const pages = Object.fromEntries(
 // Markers a page can use:
 //   <!-- @head -->  <!-- @nav -->  <!-- @foot -->
 //   <!-- @stats <data-file> -->  <!-- @citations <data-file> -->
-//   <!-- @pipeline -->  <!-- @pipeline-source -->  <!-- @pipeline-table -->  <!-- @pipeline-headline -->  <!-- @datasets -->  <!-- @timeline -->
+//   <!-- @pipeline -->  <!-- @pipeline-source -->  <!-- @pipeline-table -->  <!-- @pipeline-headline -->  <!-- @pipeline-cards -->  <!-- @datasets -->  <!-- @timeline -->
 //   <!-- @studies <data-file> -->  <!-- @study-notes <data-file> -->
 //   <!-- @other-side <data-file> -->  <!-- @other-side-notes <data-file> -->
-//   <!-- @cards <data-file> <key> -->  <!-- @card-notes <data-file> <key> -->  <!-- @programs <data-file> -->
+//   <!-- @cards <data-file> <key> -->  <!-- @card-deck <data-file> <key> <label-prefix> -->  (same cards as slides, lib/slides.js)  <!-- @card-notes <data-file> <key> -->  <!-- @programs <data-file> -->
 //   <!-- @figure-summary -->  <!-- @figure-table -->  <!-- @estimates -->  <!-- @bibliography -->
 //   <!-- @law-box <data-file> -->  <!-- @data-note <data-file> -->  <!-- @debate <data-file> -->  <!-- @cascade-intro <data-file> -->  <!-- @cascade-foot <data-file> -->
 //   <!-- @chart <data-file> <chart-id> -->  <!-- @chart-citations <data-file> -->  <!-- @fromclass <reading-id> -->
@@ -61,6 +64,7 @@ function sitePartials() {
           .replace('<!-- @pipeline -->', () => render.pipelineCards(readJson('pages')))
           .replace('<!-- @pipeline-source -->', () => render.pipelineSource(readJson('pipeline')))
           .replace('<!-- @pipeline-table -->', () => render.representationTable(readJson('pipeline')))
+          .replace('<!-- @pipeline-cards -->', () => pipelineView(readJson('pipeline'), readOptionalJson('barriers')))
           .replace('<!-- @pipeline-headline -->', () => render.pipelineHeadline(readJson('pipeline')))
           .replace('<!-- @datasets -->', () => render.datasetsByStage(readJson('pipeline')))
           .replace('<!-- @student-access -->', () => render.studentAccessChart(readJson('pipeline')))
@@ -74,6 +78,12 @@ function sitePartials() {
           .replace(/<!-- @data-note ([\w-]+) -->/g, (_, file) => render.dataNote(readJson(file)))
           .replace(/<!-- @cards ([\w-]+) ([\w-]+) -->/g, (_, file, key) =>
             render.studyCards({ studies: readJson(file)[key] }, readJson('pipeline'))
+          )
+          .replace(/<!-- @card-deck ([\w-]+) ([\w-]+) ([\w-]+) -->/g, (_, file, key, prefix) =>
+            render.studyDeck({ studies: readJson(file)[key] }, readJson('pipeline'), {
+              label: { actions: 'Practices for teachers and counselors', companies: 'Changes at tech companies' }[key] ?? key,
+              labelPrefix: prefix.replaceAll('-', ' '),
+            })
           )
           .replace(/<!-- @card-notes ([\w-]+) ([\w-]+) -->/g, (_, file, key) => render.studyNotes({ studies: readJson(file)[key] }))
           .replace(/<!-- @programs ([\w-]+) -->/g, (_, file) => render.programList(readJson(file)))

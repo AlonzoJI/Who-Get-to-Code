@@ -1,69 +1,67 @@
-// Stage-by-stage gap view for the outcomes pipeline. Each stage is its own panel
-// with its own population and year. In each panel a group's share at that stage
-// sits beside its share of all high school students. Stages are never connected,
-// because each one counts different people in a different year.
-// Model in representation.js, one panel's markup in stage-panel.js.
+// Home page pipeline: one slide card per stage (src/pipeline/stage-card.js).
+// The build renders the cards for the default group, so the page reads without
+// JS. This script shows the category switch and group picker, remembers the
+// choice in localStorage and redraws the cards in place as it changes. Each
+// stage stands alone; nothing connects one card to the next.
 import '../styles/pipeline.css';
+import '../slides/slides.js';
 import pipeline from '../../data/pipeline.json';
-import { columns, comparableDimensions, baselineRecords, scaleMax, isUsable } from './representation.js';
-import { renderStagePanel, estimateLegendItem } from './stage-panel.js';
+import { columns, isUsable } from './representation.js';
+import { normalizeSelection } from './cards.js';
+import { renderStageCard, groupOptions } from './stage-card.js';
 import { isUnsourcedPlaceholder, loadDatapoints } from '../data-client.js';
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
-  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+// data/barriers.json is optional. When it is absent the cards show no barriers.
+const barrierFiles = import.meta.glob('../../data/barriers.json', { eager: true, import: 'default' });
+const barriers = Object.values(barrierFiles)[0] ?? null;
+
+export const VIEW_KEY = 'wgc-pipeline-view';
 
 export function mountPipeline(root) {
-  const dims = comparableDimensions(pipeline);
-  const state = { dimension: dims.some((d) => d.id === 'race') ? 'race' : dims[0].id };
+  const controls = root.querySelector('[data-pc-controls]');
+  const slots = [...root.querySelectorAll('.pc-slot[data-stage]')];
+  if (!controls || !slots.length) return null;
+  const select = controls.querySelector('#pc-group');
+  const radios = [...controls.querySelectorAll('input[name="pc-dim"]')];
 
-  root.replaceChildren();
-  root.classList.add('engine', 'gv');
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(VIEW_KEY) ?? 'null'); } catch (e) {}
+  let state = normalizeSelection(pipeline, saved);
 
-  // group type switcher
-  const bar = document.createElement('div');
-  bar.className = 'eng-bar';
-  bar.innerHTML = `<fieldset class="seg">
-      <legend class="label">Compare by</legend>
-      ${dims.map((d) => `<input type="radio" name="gv-dim" id="gv-dim-${esc(d.id)}" value="${esc(d.id)}"${d.id === state.dimension ? ' checked' : ''}><label for="gv-dim-${esc(d.id)}">${esc(d.short)}</label>`).join('')}
-    </fieldset>`;
+  controls.hidden = false;
+  root.querySelector('.pc-nojs')?.remove();
 
-  const key = document.createElement('div');
-  key.className = 'gv-key';
-  const grid = document.createElement('div');
-  grid.className = 'gv-grid';
-  root.append(bar, key, grid);
-
-  function renderKey() {
-    const base = [...new Map(baselineRecords(pipeline, state.dimension).map((r) => [`${r.url}|${r.data_year}`, r])).values()];
-    const baseSrc = base.map((r) =>
-      `<a href="${esc(r.url)}" rel="noopener" target="_blank">${esc(r.source_short ?? r.source)}, ${esc(r.data_year ?? r.year)}</a>`).join('; ');
-    key.innerHTML = `<ul class="gv-legend" aria-label="How to read each stage">
-        <li><i class="k-dot" aria-hidden="true"></i>Share of the people at this stage</li>
-        <li><i class="k-base" aria-hidden="true"></i><span>Share of all public high school students${baseSrc ? ` (${baseSrc})` : ''}</span></li>
-        <li><i class="k-dot k-below" aria-hidden="true"></i>Below its high school share</li>
-        <li><i class="k-dot k-hollow" aria-hidden="true"></i>Derived from more than one published figure</li>
-        <li><span class="gv-flag gv-flag-proxy">Proxy</span><span>Measures something close instead. The note says what.</span></li>
-        ${estimateLegendItem}
-      </ul>`;
+  function save() {
+    try { localStorage.setItem(VIEW_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
   function draw() {
-    renderKey();
-    const max = scaleMax(pipeline, state.dimension);
-    grid.innerHTML = pipeline.stages.map((s) => renderStagePanel(pipeline, s, state.dimension, { max })).join('');
+    for (const slot of slots) {
+      const stage = pipeline.stages.find((s) => s.id === slot.dataset.stage);
+      if (stage) slot.innerHTML = renderStageCard(pipeline, stage, state, barriers);
+    }
   }
 
-  bar.addEventListener('change', (e) => {
-    if (e.target.name !== 'gv-dim') return;
-    state.dimension = e.target.value;
+  function syncControls() {
+    for (const r of radios) r.checked = r.value === state.dimension;
+    const dim = pipeline.dimensions.find((d) => d.id === state.dimension);
+    select.innerHTML = groupOptions(dim, state.group);
+  }
+
+  controls.addEventListener('change', (e) => {
+    if (e.target.name === 'pc-dim') {
+      state = normalizeSelection(pipeline, { dimension: e.target.value });
+      syncControls();
+    } else if (e.target === select) {
+      state = normalizeSelection(pipeline, { dimension: state.dimension, group: select.value });
+    } else return;
+    save();
     draw();
   });
-  // Colors come from CSS tokens, so the theme toggle restyles the marks; redraw
-  // anyway so any future theme-dependent markup stays in step.
-  window.addEventListener('themechange', () => draw());
 
+  syncControls();
   draw();
-  return { redraw: () => draw() };
+  return { redraw: draw, get state() { return state; } };
 }
 
 // The bundled pipeline.json is the fallback. If the API has newer values for the
@@ -94,10 +92,14 @@ export function mergeApiRates(byId) {
   return changed;
 }
 
-const mount = document.getElementById('pipeline-diagram');
+const mount = document.getElementById('pipeline-view');
 if (mount) {
   const widget = mountPipeline(mount);
-  loadDatapoints().then((byId) => {
-    if (byId && mergeApiRates(byId)) widget.redraw();
-  });
+  // loadDatapoints refuses a database seeded before this build, so live values
+  // only replace the build's when they match it (lib/seed-match.js).
+  if (widget) {
+    loadDatapoints().then((byId) => {
+      if (byId && mergeApiRates(byId)) widget.redraw();
+    });
+  }
 }

@@ -79,12 +79,13 @@ test('the page has every step, its markers and its gap panel marker', () => {
 import { readFileSync as readGapData } from 'node:fs';
 import { gapPanels } from '../src/walkthrough/gap-panels.js';
 
-test('gap panels render every group type for each stage with a baseline source', () => {
+test('gap panels render every group type for each stage as one slide each, with a baseline source', () => {
   const pipeline = JSON.parse(readGapData(new URL('../data/pipeline.json', import.meta.url), 'utf8'));
   for (const n of [1, 2, 3, 4, 5, 6]) {
     const html = gapPanels(pipeline, n);
     assert.equal((html.match(/class="gv-panel"/g) ?? []).length, 3, `stage ${n}`);
-    assert.equal((html.match(/<details class="wt-gap-dim" open>/g) ?? []).length, 1);
+    assert.equal((html.match(/data-slides aria-roledescription="carousel"/g) ?? []).length, 1, 'one deck');
+    assert.equal((html.match(/aria-roledescription="slide"/g) ?? []).length, 3, 'one slide per group type');
     assert.match(html, /High school share: <a href="https?:/);
     assert.doesNotMatch(html, /class="gv-line-connector|<polyline|<path/);
   }

@@ -4,6 +4,7 @@
 // from data/pipeline.json. Each group type carries its own baseline source, since the
 // panel itself only cites the stage's source.
 import { esc } from '../../lib/render.js';
+import { slideDeck } from '../../lib/slides.js';
 import { comparableDimensions, baselineRecords, scaleMax } from '../pipeline/representation.js';
 import { renderStagePanel, findStage, estimateLegendItem } from '../pipeline/stage-panel.js';
 
@@ -23,26 +24,26 @@ const legend = `<ul class="gv-legend" aria-label="How to read each panel">
     ${estimateLegendItem}
   </ul>`;
 
+// One slide per group type (race, gender, income), so each card holds one idea.
 // options.idPrefix keeps element ids unique when a page holds the same stage twice (the guided tour).
-export function gapPanels(pipeline, n, { idPrefix = `wt${n}` } = {}) {
+export function gapPanels(pipeline, n, { idPrefix = `wt${n}`, headingLevel = 3 } = {}) {
   const stage = findStage(pipeline, n);
   if (!stage) return '';
-  const parts = comparableDimensions(pipeline).map((d, i) => {
+  const dims = comparableDimensions(pipeline);
+  const slides = dims.map((d) => {
     const panel = renderStagePanel(pipeline, stage, d.id, {
       max: scaleMax(pipeline, d.id),
-      headingLevel: 3,
+      headingLevel,
       idPrefix,
+      title: `By ${d.label.toLowerCase()}`,
     });
     const base = baselineSource(pipeline, d.id);
-    return `<details class="wt-gap-dim"${i === 0 ? ' open' : ''}>
-      <summary>By ${esc(d.label.toLowerCase())}</summary>
-      ${panel}
-      <p class="chart-src wt-gap-base"><span>High school share: ${base || 'no verified source yet'}</span></p>
-    </details>`;
+    return `${panel}
+      <p class="chart-src wt-gap-base"><span>High school share: ${base || 'no verified source yet'}</span></p>`;
   });
   return `<div class="wt-gap">
-    <p class="wt-gap-lead">Who is at this stage, compared with all public high school students. Each stage is its own group of people and its own year.</p>
+    <p class="wt-gap-lead">Who is at stage ${esc(stage.n)}, compared with all public high school students. This stage counts its own group of people in its own year.</p>
     ${legend}
-    ${parts.join('')}
+    ${slideDeck({ label: `Stage ${stage.n} by group type`, slides, className: 'wt-gap-deck', labelPrefix: 'Group type' })}
   </div>`;
 }

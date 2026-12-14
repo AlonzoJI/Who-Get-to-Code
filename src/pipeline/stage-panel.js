@@ -8,6 +8,7 @@
 //     options.max           top of the share scale (default: scaleMax for the dimension)
 //     options.headingLevel  heading level for the stage title (default 3)
 //     options.idPrefix      prefix for element ids (default "gv")
+//     options.title         heading text in place of the stage title (a slide per group type)
 //
 // Styles live in src/styles/pipeline.css (.gv-*). Every number comes from a record.
 import { stageModel, scaleMax, trackPos } from './representation.js';
@@ -60,7 +61,7 @@ function rowHtml(row, max) {
 export function renderStagePanel(pipeline, stageRef, dimensionId, options = {}) {
   const stage = findStage(pipeline, stageRef);
   if (!stage) return '';
-  const { max = scaleMax(pipeline, dimensionId), headingLevel = 3, idPrefix = 'gv' } = options;
+  const { max = scaleMax(pipeline, dimensionId), headingLevel = 3, idPrefix = 'gv', title = stage.title } = options;
   const h = Math.min(6, Math.max(2, headingLevel));
   const model = stageModel(pipeline, stage, dimensionId);
   const id = `${idPrefix}-${esc(stage.id)}-${esc(dimensionId)}`;
@@ -75,7 +76,7 @@ export function renderStagePanel(pipeline, stageRef, dimensionId, options = {}) 
   return `<article class="gv-panel" id="${id}" aria-labelledby="${id}-title">
     <header class="gv-head">
       <span class="gv-n">${esc(stage.n)}</span>
-      <h${h} class="gv-title" id="${id}-title">${esc(stage.title)}</h${h}>
+      <h${h} class="gv-title" id="${id}-title">${esc(title)}</h${h}>
       <p class="gv-pop">${esc(stage.population)}</p>
       <p class="gv-year"><span class="label">Year</span> ${model.years.length ? esc(model.years.join(' and ')) : 'No verified figure yet'}</p>
     </header>

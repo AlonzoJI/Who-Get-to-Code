@@ -1,0 +1,53 @@
+/* ── slide decks (src/slides/slides.js, markup from lib/slides.js) ── */
+/* Without JS: a plain list of cards, one after another. */
+.slides{margin-top:28px}
+.slides-track{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.slide{border:1px solid var(--line);background:var(--bg);padding:24px 22px;min-width:0}
+.slide > :first-child{margin-top:0}
+.slide > :last-child{margin-bottom:0}
+
+/* With JS: one card at a time. All cards share one grid cell, so the deck is as
+   tall as its tallest card and the controls never jump. */
+.slides.is-enhanced .slides-track{grid-template-columns:minmax(0,1fr);gap:0;touch-action:pan-y}
+.slides.is-enhanced .slide{grid-area:1/1}
+.slides.is-enhanced .slide.is-off{visibility:hidden}
+.slides.is-enhanced.fit-each .slide.is-off{display:none}
+.slide.is-entering{animation:slide-in .22s ease-out}
+@keyframes slide-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .slide.is-entering{animation:none} }
+
+.slide [tabindex="-1"]:focus{outline:none}
+.slide [tabindex="-1"]:focus-visible{outline:1px solid var(--focus);outline-offset:4px}
+
+.slides-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.slides-controls[hidden]{display:none}
+.slides > .slides-controls:first-child{margin:0 0 14px}
+.slides-controls .btn{min-height:40px;min-width:88px;justify-content:center}
+.slides-controls .btn:disabled{opacity:.4;cursor:default;background:none}
+.slides-controls .btn.primary:disabled{background:var(--t0)}
+.slides-mid{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.slides-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:0}
+.slides-dot{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:inline-grid;place-items:center}
+.slides-dot::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--t2);box-sizing:border-box}
+.slides-dot[aria-current="true"]::before{background:var(--t0);border-color:var(--t0)}
+.slides-dot:hover::before{border-color:var(--t0)}
+.slides-dot:focus-visible{outline:1px solid var(--focus);outline-offset:0}
+.slides-count{margin:0;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--t2)}
+
+/* Big type, one idea per card */
+.slide-big{font-size:clamp(20px,2.4vw,26px);line-height:1.35;color:var(--t0);font-weight:400;margin:0 0 12px}
+.slide .eyebrow{display:block;margin-bottom:10px}
+.slide h2,.slide h3{margin-top:0}
+
+@media (max-width:640px){
+  .slide{padding:18px 16px}
+  .slides-controls .btn{min-width:72px;padding-left:10px;padding-right:10px}
+}
+
+/* Cards that bring their own frame */
+.slides.tl-cards .slide,.slides.study-deck .slide{border:0;padding:0;background:none}
+.study-deck .study-slide{border:1px solid var(--line);background:var(--fill);padding:26px 24px 22px}
+.study-slide-title{font-size:clamp(20px,2.2vw,24px);font-weight:500;line-height:1.3;margin:0 0 12px;color:var(--t0)}
+.study-slide .apa{font-size:13px;color:var(--t2);margin-top:14px;overflow-wrap:anywhere}
+.study-slide .stage-chips{margin-top:14px}
+@media (max-width:640px){ .study-deck .study-slide{padding:20px 16px 18px} }
