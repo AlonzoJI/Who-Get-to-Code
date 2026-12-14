@@ -14,9 +14,9 @@
         <h1 id="methods-title" class="page-h2">How the numbers on this site were gathered and checked</h1>
         <p class="lede">Every figure on this site comes from a named source, with a date and a link. Before a
           number was marked verified, its wording was checked against the source itself, and the exact
-          sentence was saved in the data files under <code>/data</code>. Where no source publishes the number
-          the site needs, the site shows an estimate worked out from published numbers. Every estimate carries
-          an Estimate badge and is explained <a href="#estimates">below</a>.</p>
+          sentence was saved in the data files under <code>/data</code>. Where no source reports a group at a
+          stage, the site leaves that group off the stage and says so in one line. It does not fill the spot
+          with a number copied from somewhere else. See <a href="#estimates">below</a>.</p>
 
         <div class="mt-40" id="figure-summary">
           <!-- @figure-summary -->
@@ -29,11 +29,14 @@
             <p>Figures are shown as each source reported them. The site does not merge datasets into new
               statistics, with two exceptions, and a note always says so. Some pages show simple arithmetic
               on published numbers, such as the 15-point gap between 53% and 38%. A few shares in the
-              pipeline chart are computed from more than one published figure, and the chart marks them.
-              Pipeline stages are never multiplied or chained together.</p>
-            <p>The six pipeline stages draw on different datasets: Code.org and the Civil Rights Data
-              Collection for access and enrollment, College Board for AP exams, IPEDS for college enrollment
-              and degrees, NSF NCSES and the American Community Survey for jobs and earnings.</p>
+              pipeline chart are computed from more than one published figure or counted from public data
+              files, and the chart marks them. Each one's notes show every step. Pipeline stages are never
+              multiplied or chained together.</p>
+            <p>The six pipeline stages draw on different datasets. Code.org and the Civil Rights Data
+              Collection cover access and enrollment, with NCES school lunch counts for income at stage 1.
+              College Board covers AP exams and IPEDS covers college enrollment and degrees. NSF NCSES,
+              including its public survey data file, and the American Community Survey cover jobs and
+              earnings.</p>
           </section>
           <section>
             <h2 class="sub-h">What the data can't tell you</h2>
@@ -139,10 +142,11 @@
 
       <section class="sec" id="estimates" aria-labelledby="estimates-title">
         <span class="eyebrow">Estimates</span>
-        <h2 id="estimates-title">Every estimate on the site and how it was worked out</h2>
-        <p class="lede">Some numbers the site needs are not published anywhere. For example, a report may give the
-          share of all students in a group but not the share of computer science students. In those spots the site
-          works out an estimate from numbers that are published, using one stated assumption.</p>
+        <h2 id="estimates-title">Estimates, and the groups no source reports</h2>
+        <p class="lede">Some numbers the site needs are not published anywhere. Earlier versions filled a few of
+          those spots with estimates, and some of those could only repeat another figure. Those are gone. Where a
+          public data file could answer the question, the site now counts it from that file and shows every step.
+          Where nothing can, the group is left off that stage.</p>
         <ul class="limits">
           <li><b>How to spot one.</b> Every estimate carries an <span class="badge-est">Estimate</span> badge
             wherever it appears, with a sentence saying how it was worked out.</li>
@@ -150,10 +154,9 @@
             the source. Anyone can redo the math.</li>
           <li><b>How to use one.</b> Treat an estimate as a rough size, not a count. It is never set against the
             high school share or used for a headline. Quote the published inputs when you need an exact figure.</li>
-          <li><b>No difference assumed.</b> For girls and boys at stage 1 no published figure exists at all. The
-            site assumes both attend schools offering computer science at the same rate. Those cards say
-            "No difference assumed" instead of a number, because any number there would only repeat the
-            assumption.</li>
+          <li><b>Where no source reports a group.</b> The stage card, its group panel and the pipeline table
+            show one short line instead of a number or dots. Right now that is one spot, family income for
+            fall 2024 at stage 4. No source reports Pell grants for students who started in fall 2024 yet. IPEDS has not published its 2024–25 aid file.</li>
         </ul>
         <!-- @estimates -->
       </section>

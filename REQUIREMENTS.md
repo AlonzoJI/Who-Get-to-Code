@@ -23,7 +23,7 @@ The site's main issues are race, class and gender. It looks at them in computer 
 
 Sexuality and religion are covered only by an honest note. Research on LGBTQ+ students in computing is thin and almost all of it is about college (Stout and Wright, 2016; de Souza Santos et al., 2023). The site found no peer-reviewed study of LGBTQ+ students in high school CS and none on religion in CS education at any level, and it says so.
 
-Income is reported at fewer stages than race and gender because few sources report it. Under the data rule (below) every figure is verified, a proxy or an estimate. Stage 3 and fall 2023 at stage 4 use proxies (first-generation AP exam takers and Pell grant recipients). Stage 1, fall 2024 at stage 4, stage 5 and stage 6 use estimates, each with its method and assumption on the Methods page. A proxy or estimate is never compared with the baseline.
+Few sources report income, so every income figure is a proxy. Stage 1 counts students on free or reduced-price lunch at high schools that offer CS (2023–24 Civil Rights Data Collection joined to NCES school lunch counts). Stage 3 uses first-generation AP exam takers, stage 4 and stage 5 use Pell grant recipients and stage 6 uses first-generation workers from the 2023 National Survey of College Graduates data file. No source yet reports Pell grants for fall 2024, so stage 4 shows income for fall 2023 only and says so in one line. Stage 1 sex now comes from CRDC counts too, so no figure on the site is an estimate or repeats another figure by assumption. A proxy is never compared with the baseline.
 
 ## 2. Thoughtful, actionable next steps
 
@@ -86,7 +86,7 @@ Working papers and research reports
 - Wyatt, Feng and Ewing (2020), College Board. AP CS Principles and the STEM pipeline.
 - Kapor Center (2021). Culturally responsive-sustaining CS framework.
 
-Federal and other data. NCES (IPEDS, Digest Table 203.60), the Civil Rights Data Collection, College Board AP results, NSF NCSES, the American Community Survey and Code.org state data. Every figure has a source, year, link and verified flag, and `sources.html` lists them all.
+Federal and other data. NCES (IPEDS, Digest Table 203.60, Common Core of Data), the Civil Rights Data Collection, College Board AP results, NSF NCSES (including the National Survey of College Graduates public data file), the American Community Survey and Code.org state data. Every figure has a source, year, link and verified flag, and `sources.html` lists them all.
 
 ### Built for the audience
 
@@ -117,9 +117,11 @@ Vite multi-page site deployed on Vercel. Pages in nav order:
 
 Data rule (Dec 13, 2026). Every figure is one of three kinds. Verified is a published number confirmed at its link. Proxy is a published number that measures something close, with a note naming what it measures instead. Estimate is calculated from published inputs with one stated assumption, shows an "Estimate" badge and lists its inputs. Proxies and estimates are never compared with the baseline. The only hidden figures are two ColorStack chapter tiles (e-board members and events) that wait for the author.
 
+Real differences only (Dec 14, 2026). A figure that could only repeat the baseline, an earlier period or another stage is not shown. Where a public data file answers the question, the share is counted from it with every step in the notes. Where nothing does, that group type is left off the stage, and the card, the group panel, the pipeline table and the Methods page say in one line that no source reports it. Today that is only family income for fall 2024 at stage 4. The site has no estimates right now.
+
 Guided tour. A first visit to `index.html` opens the tour. "Skip tour" closes it, and "Take the tour again" in every page footer restarts it.
 
-Checks. `corepack pnpm build` builds the site. `corepack pnpm test:unit` runs the tests that need no database. `corepack pnpm placeholders` lists every placeholder still on the site. It now lists only the author's writing spots and the two hidden ColorStack tiles. It also lists every estimate and proxy for information.
+Checks. `corepack pnpm build` builds the site. `corepack pnpm test:unit` runs the tests that need no database. `corepack pnpm placeholders` lists every placeholder still on the site. It now lists only the author's writing spots and the two hidden ColorStack tiles. With `-- --all` it also lists every estimate and proxy, and every group left off a stage because no source reports it.
 
 ## Author still needs to
 
