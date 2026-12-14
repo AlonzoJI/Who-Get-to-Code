@@ -17,8 +17,13 @@ The site's main issues are race, class and gender. It looks at them in computer 
 | Class | `before-the-classroom.html`, `data/before-classroom.json` | How family income shapes exposure to CS before Intro or AP CS |
 | Gender | `stage-2-enrolls.html`, `stage-3-ap.html`, `stage-5-degree.html`, `stage-6-hired.html` | Enrollment, AP exams, degrees and the workforce by sex |
 | Intersection of race and gender | `who-gets-tracked-in.html` "From class" card on Runyan | Why the gaps are not simply added together |
+| Race, gender and class in K-12 CS | `before-the-classroom.html#research`, `data/k12-research.json` | Seven peer-reviewed articles and one dissertation on who takes high school CS and why, as numbered cards |
+| Culture and race in the classroom | `stage-2-enrolls.html` "Whose class is it built for?" with the Darder "From class" card | Whose culture a CS class is built around |
+| Sexuality and religion | `before-the-classroom.html#research`, "Sexuality and religion" note | What little research exists, and where none does |
 
-Not covered: sexuality and religion. Income is missing at most pipeline stages because few sources report it. Stages 3 and 4 now use proxies (first-generation AP exam takers and Pell grant recipients). Every other income gap says plainly why no figure exists.
+Sexuality and religion are covered only by an honest note. Research on LGBTQ+ students in computing is thin and almost all of it is about college (Stout and Wright, 2016; de Souza Santos et al., 2023). The site found no peer-reviewed study of LGBTQ+ students in high school CS and none on religion in CS education at any level, and it says so.
+
+Income is reported at fewer stages than race and gender because few sources report it. Under the data rule (below) every figure is verified, a proxy or an estimate. Stage 3 and fall 2023 at stage 4 use proxies (first-generation AP exam takers and Pell grant recipients). Stage 1, fall 2024 at stage 4, stage 5 and stage 6 use estimates, each with its method and assumption on the Methods page. A proxy or estimate is never compared with the baseline.
 
 ## 2. Thoughtful, actionable next steps
 
@@ -28,9 +33,11 @@ Not covered: sexuality and religion. Income is missing at most pipeline stages b
 | `who-gets-tracked-in.html` self-check | Five private questions for counselors and teachers about how they recommend students. Answers stay in the browser and are shown next to the matching study. |
 | `outreach.html` | STEM outreach directory. Filter programs by state, grade, format and cost, then connect students to them. Program leaders can list their own programs. |
 | `share.html` and `from-the-classroom.html` | Educators share what they see in their own schools. Approved answers appear as summary charts. |
+| `index.html` guided tour | On a first visit the home page opens a short guided tour of the six stages that ends in free exploration. Readers can Skip tour at any point, and "Take the tour again" in the footer restarts it. |
+| Stage pages | Each stage page links to its own step in the guided path ("Follow this stage in the guided path"). |
 | `walkthrough.html` | A guided path with one step per pipeline stage. Each step shows that stage's gap panel and charts, what it means for a classroom, one action for a teacher, one for a counselor and a From class card. The reader picks "I teach" or "I counsel" at the start. The nav's "For your school" link points here. |
 
-Gap. The stage pages themselves still show data without saying what a reader can do. A reader has to reach the walkthrough to find the actions.
+Still thin. The actions themselves live in the walkthrough. Stage pages link to them but do not repeat them.
 
 ## 3. Quality research
 
@@ -43,9 +50,9 @@ Gap. The stage pages themselves still show data without saying what a reader can
 
 ### Course readings used (from `data/readings.json`)
 
-Mills, Brown v. Board with "The Problem We All Live With", Love, Rothstein, hooks (two chapters), Banaji and Greenwald, Eisner, Runyan, Loewen, Takacs, Freire, Delpit, Pugach, Friedman, the Center on Education Policy, Paris and the course syllabus itself on Senate Bill 1. Every section ends with a "From class" card.
+Mills, Brown v. Board with "The Problem We All Live With", Love, Rothstein, hooks (two chapters), Banaji and Greenwald, Eisner, Runyan, Loewen, Takacs, Freire, Delpit, Pugach, Friedman, the Center on Education Policy, Paris, Darder and the course syllabus itself on Senate Bill 1. Every section ends with a "From class" card.
 
-Not paired anywhere yet: Darder.
+Darder is paired with stage 2 (`enrolls-darder`). Nothing in the repo named which Darder text the course assigns, so the card uses *Culture and Power in the Classroom* (2nd ed., 2012). It is a paraphrase with no quotes or page numbers.
 
 ### Academic sources outside the readings
 
@@ -56,6 +63,18 @@ Peer-reviewed journal articles
 - Paris (2012), *Educational Researcher*. Culturally sustaining pedagogy.
 - Moll, Amanti, Neff and Gonzalez (1992), *Theory Into Practice*. Funds of knowledge.
 - Barros-Bustos and Chicas-Mosier (2026), *Frontiers in Education*. Federal STEM award terminations.
+- Kim (2025), *Policy Futures in Education*. Intersectional gaps in North Carolina high school CS enrollment.
+- Ryoo, Margolis, Lee, Sandoval and Goode (2013), *Learning, Media and Technology*. Exploring Computer Science and low-income students of color.
+- Master, Cheryan and Meltzoff (2016), *Journal of Educational Psychology*. Classroom stereotypes and girls' interest in CS.
+- Weston, Dubow and Kaminsky (2019), *ACM Transactions on Computing Education*. What predicts young women staying in computing majors.
+- Ryoo (2019), *ACM Transactions on Computing Education*. Teaching practices that engage underrepresented students.
+- Goode, Johnson and Sundstrom (2020), *Professional Development in Education*. Colorblind talk in CS teacher training.
+- Vakil (2018), *Harvard Educational Review*. A justice-centered approach to equity in CS.
+- Stout and Wright (2016), *Computing in Science & Engineering*. LGBTQ students' belonging in computing (college).
+- de Souza Santos, Stuart-Verner and de Magalhães (2023), CHASE, IEEE/ACM (peer-reviewed proceedings). Mapping study of LGBTQIA+ research in CS education.
+
+Dissertation
+- Vakil (2016), University of California, Berkeley. Learning, identity and power in an equity-oriented high school CS program.
 
 Books
 - Margolis, Estrella, Goode, Holme and Nao (2017), *Stuck in the Shallow End*.
@@ -75,7 +94,9 @@ Every page is written for teachers and counselors. Charts are plain tables first
 
 ### Research gaps
 
-- Only six peer-reviewed journal articles and two research books outside the course readings. No dissertations.
+- Most K-12 studies are from a few places (Los Angeles, the Bay Area, North Carolina). Kim (2025) is the only large statewide study of who enrolls.
+- Several sources are qualitative or conceptual (Ryoo 2013 and 2019, Vakil 2016 and 2018). They show how gaps happen, not how large they are.
+- Sexuality has two college-level sources and no K-12 study. Religion has none. The site says so instead of filling the gap.
 - The two AP tracking studies (Francis et al. and Hirschl and Smith) are about AP math, not AP CS. The site says so.
 - Much of the rollback and workforce evidence comes from news coverage of reports, not the reports themselves. The figure table says which source was read.
 - The policy section describes events and early outcomes. It does not yet cite peer-reviewed policy analysis of Senate Bill 1 or Executive Order 14151.
@@ -94,14 +115,18 @@ Vite multi-page site deployed on Vercel. Pages in nav order:
 - `about.html` ColorStack and the author's reason for the project
 - `walkthrough.html` Guided path for teachers and counselors
 
-Checks. `corepack pnpm build` builds the site. `corepack pnpm test:unit` runs the tests that need no database. `corepack pnpm placeholders` lists every placeholder still on the site.
+Data rule (Dec 13, 2026). Every figure is one of three kinds. Verified is a published number confirmed at its link. Proxy is a published number that measures something close, with a note naming what it measures instead. Estimate is calculated from published inputs with one stated assumption, shows an "Estimate" badge and lists its inputs. Proxies and estimates are never compared with the baseline. The only hidden figures are two ColorStack chapter tiles (e-board members and events) that wait for the author.
+
+Guided tour. A first visit to `index.html` opens the tour. "Skip tour" closes it, and "Take the tour again" in every page footer restarts it.
+
+Checks. `corepack pnpm build` builds the site. `corepack pnpm test:unit` runs the tests that need no database. `corepack pnpm placeholders` lists every placeholder still on the site. It now lists only the author's writing spots and the two hidden ColorStack tiles. It also lists every estimate and proxy for information.
 
 ## Author still needs to
 
+These are writing tasks only the author can do. Nothing below asks for new research.
+
 - Write the personal story on `index.html` ("Why this project").
-- Write the three ColorStack sections on `about.html` and fill in the four chapter numbers in `data/about.json`.
-- Add one sentence from Pugach, Chapter 7, to the `next-paris` card in `data/readings.json`.
-- Decide whether to add more peer-reviewed sources, for example a study of AP CS placement or a policy analysis of Senate Bill 1.
-- Decide whether to pair Darder with a section, or leave it out.
-- Read the meaning and action copy for each walkthrough step, then decide whether each stage page should link to its step.
-- Fill or drop the remaining data placeholders listed by `corepack pnpm placeholders`.
+- Write the three ColorStack sections on `about.html`.
+- Supply the two hidden ColorStack chapter numbers in `data/about.json` (e-board members and events held). Members and industry partners now come from the chapter website.
+- Write the author's note to teachers and counselors on `walkthrough.html`.
+- Swap the Pugach paraphrase on the `next-paris` card in `data/readings.json` for a sentence from Chapter 7 in your own reading.

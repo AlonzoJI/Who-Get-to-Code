@@ -1,0 +1,131 @@
+{
+  "_about": "Peer-reviewed research and one dissertation on race, gender and class gaps in K-12 computer science, for the 'What research says' section of before-the-classroom.html. 'finding' is one sentence written from the source's own abstract; 'apa' is an APA 7 reference where *text* marks italics. Each DOI was resolved and its metadata checked in Crossref or OpenAlex; each abstract was read on 2026-12-13. 'identity_notes' holds the sources behind the short note on sexuality and religion. These are not figures, so this file is not in FIGURE_PAGES.",
+  "studies": [
+    {
+      "n": "01",
+      "id": "kim-2025",
+      "title": "Who takes CS in North Carolina",
+      "finding": "Fourteen years of North Carolina student records show CS enrollment growth driven by some groups more than others, gaps that come from both which school a student attends and what happens inside it, and overlapping gaps for girls who are also in certain racial groups, have a disability or are learning English.",
+      "stages": [2],
+      "apa": "Kim, H. (2025). Who takes computer science in high school? Intersectional and longitudinal evidence. *Policy Futures in Education, 23*(7), 1382–1408.",
+      "url": "https://doi.org/10.1177/14782103251341396",
+      "year": 2025,
+      "source": "Policy Futures in Education",
+      "verified": true,
+      "notes": "Abstract: 'overall CS enrollment increases seem to be disproportionately driven by particular student groups; both between-school differences and within-school factors appear to explain CS enrollment gaps between student groups; and students who are both female and a member of specific racial groups or being identified as having a disability or LEP status are likely to face overlapping inequities.' Data run from 2005–2006 to 2018–2019. A Duke Center for Child and Family Policy summary names the groups driving growth as male, Asian, non-disabled, economically advantaged and non-LEP students. North Carolina only. Published online May 2025, in the October 2025 issue."
+    },
+    {
+      "n": "02",
+      "id": "ryoo-2013",
+      "title": "Exploring Computer Science in Los Angeles",
+      "finding": "Describing the Exploring Computer Science program, the authors argue that high school CS too often leaves out the concerns of low-income students of color, and that an inquiry-based, culturally relevant course counters the myth that girls and students of color are not interested in rigorous CS.",
+      "stages": [1, 2],
+      "apa": "Ryoo, J. J., Margolis, J., Lee, C. H., Sandoval, C. D. M., & Goode, J. (2013). Democratizing computer science knowledge: Transforming the face of computer science through public high school education. *Learning, Media and Technology, 38*(2), 161–181.",
+      "url": "https://doi.org/10.1080/17439884.2013.756514",
+      "year": 2013,
+      "source": "Learning, Media and Technology",
+      "verified": true,
+      "notes": "Abstract: 'high school CS too commonly fails to incorporate the perspectives and concerns of low-income students of color' and the work offers 'a debunking of the too widespread myth within our educational system that females and students of color are inherently uninterested in rigorous CS learning.' The program ran in 'our nation's second largest school district'. A program description and argument, not a controlled study."
+    },
+    {
+      "n": "03",
+      "id": "master-2016",
+      "title": "What the classroom looks like",
+      "finding": "In two experiments with 269 high school students, a CS classroom that did not look stereotypical raised girls' interest in taking CS with no change for boys, and the gap traced to girls' lower sense of belonging.",
+      "stages": [2],
+      "apa": "Master, A., Cheryan, S., & Meltzoff, A. N. (2016). Computing whether she belongs: Stereotypes undermine girls’ interest and sense of belonging in computer science. *Journal of Educational Psychology, 108*(3), 424–437.",
+      "url": "https://doi.org/10.1037/edu0000061",
+      "year": 2016,
+      "source": "Journal of Educational Psychology",
+      "verified": true,
+      "notes": "Abstract: 'a computer science classroom that did not project current computer science stereotypes caused girls, but not boys, to express more interest in taking computer science than a classroom that made these stereotypes salient. The gender difference was mediated by girls' lower sense of belonging in the course.' The experiments measured interest in a course, not later enrollment."
+    },
+    {
+      "n": "04",
+      "id": "weston-2019",
+      "title": "What keeps young women in computing",
+      "finding": "Among young women surveyed in high school, programming, taking the AP CS exam and taking part in an awards program best predicted that they were still in a computing or tech major three years later.",
+      "stages": [3, 5],
+      "apa": "Weston, T. J., Dubow, W. M., & Kaminsky, A. (2019). Predicting women’s persistence in computer science- and technology-related majors from high school to college. *ACM Transactions on Computing Education, 20*(1), 1–16.",
+      "url": "https://doi.org/10.1145/3343195",
+      "year": 2019,
+      "source": "ACM Transactions on Computing Education",
+      "verified": true,
+      "notes": "Abstract: 'Programming during high school, taking the CS Advanced Placement exam, and participation in the Aspirations awards program were the best predictors of persistence three years after the high school survey.' Also: 'Participation in tech-related work, internships, or after-school programs was negatively associated with persistence.' The Aspirations in Computing award is an NCWIT program. The sample is young women who engaged with that program, so it does not represent all girls."
+    },
+    {
+      "n": "05",
+      "id": "ryoo-2019",
+      "title": "Teaching that engages students",
+      "finding": "Following three urban Exploring Computer Science classrooms for a school year, Ryoo found students engaged most when teachers connected CS to everyday life, took up social issues in CS and in students' communities and valued students' voices.",
+      "stages": [2],
+      "apa": "Ryoo, J. J. (2019). Pedagogy that supports computer science for all. *ACM Transactions on Computing Education, 19*(4), 1–23.",
+      "url": "https://doi.org/10.1145/3322210",
+      "year": 2019,
+      "source": "ACM Transactions on Computing Education",
+      "verified": true,
+      "notes": "Abstract lists three practices: '(1) demystifying CS by showing its connections to everyday life; (2) addressing social issues impacting both CS and students' communities; and (3) valuing students' voices and perspectives.' Qualitative study, 70 students and 3 teachers, more than 105 hours of observation and more than 50 interviews."
+    },
+    {
+      "n": "06",
+      "id": "goode-2020",
+      "title": "Teachers talking about race",
+      "finding": "Watching CS teachers in a week-long professional development workshop evade, deflect, center and reflect on talk about race, the authors found that long-term preparation can surface colorblind ideas and move teachers toward culturally responsive teaching.",
+      "stages": [2],
+      "apa": "Goode, J., Johnson, S. R., & Sundstrom, K. (2020). Disrupting colorblind teacher education in computer science. *Professional Development in Education, 46*(2), 354–367.",
+      "url": "https://doi.org/10.1080/19415257.2018.1550102",
+      "year": 2020,
+      "source": "Professional Development in Education",
+      "verified": true,
+      "notes": "Abstract: the study 'describes how teachers evade, deflect, center, and reflect on racially explicit discourse around teaching computer science' and its 'findings demonstrate features of long-term professional preparation that can surface colorblind ideologies and help teachers move toward a culturally responsive pedagogy.' Ethnographic study in the United States. Published online November 2018."
+    },
+    {
+      "n": "07",
+      "id": "vakil-2018",
+      "title": "Beyond access",
+      "finding": "Vakil argues that equity work in K-12 CS has focused on access and rarely questioned the politics of the field, and calls for attention to ethics in the curriculum, identity in the classroom and a clear political vision for CS reform.",
+      "stages": [1, 2],
+      "apa": "Vakil, S. (2018). Ethics, identity, and political vision: Toward a justice-centered approach to equity in computer science education. *Harvard Educational Review, 88*(1), 26–52.",
+      "url": "https://doi.org/10.17763/1943-5045-88.1.26",
+      "year": 2018,
+      "source": "Harvard Educational Review",
+      "verified": true,
+      "notes": "Abstract: 'equity-oriented CS research has largely failed to interrogate the sociopolitical context of CS education' and the essay focuses on 'the role of ethics in the curriculum, the role of identity in CS learning environments, and the significance of a clear political vision for CS education.' A conceptual essay, not an empirical study."
+    },
+    {
+      "n": "08",
+      "id": "vakil-2016",
+      "title": "A dissertation from one high school",
+      "finding": "At a large, racially diverse high school in the San Francisco Bay Area, Vakil found that the kinds of learning opportunities in CS classrooms shaped how students came to see their own social identities and futures in the field.",
+      "stages": [2],
+      "apa": "Vakil, S. (2016). *Learning, identity, and power: Tensions and possibilities in equity-oriented computer science education* [Doctoral dissertation, University of California, Berkeley]. eScholarship.",
+      "url": "https://escholarship.org/uc/item/7vr7v9db",
+      "year": 2016,
+      "source": "University of California, Berkeley",
+      "verified": true,
+      "notes": "Abstract: 'the kinds of learning opportunities provided in computer science classrooms have significant implications for how students come to view their own social identities and futures within the discipline.' Mixed methods, ethnography and a social design experiment at one high school academy. Ph.D. in Education, chair Na'ilah Nasir. Read from the eScholarship PDF title page and abstract."
+    }
+  ],
+  "identity_notes": [
+    {
+      "id": "stout-wright-2016",
+      "topic": "sexuality",
+      "finding": "Among undergraduate and graduate computing students, LGBTQ students who felt a low sense of belonging were more likely to think about leaving, and LGBTQ women reported the lowest belonging of any group.",
+      "apa": "Stout, J. G., & Wright, H. M. (2016). Lesbian, gay, bisexual, transgender, and queer students’ sense of belonging in computing: An intersectional approach. *Computing in Science & Engineering, 18*(3), 24–30.",
+      "url": "https://doi.org/10.1109/MCSE.2016.45",
+      "year": 2016,
+      "verified": true,
+      "notes": "Abstract: 'thoughts about leaving a computing program were associated with feeling a low sense of belonging in the computing community. Importantly, women LGBTQ students reported the lowest sense of belonging among all student groups in the samples.' College and graduate students, not K-12."
+    },
+    {
+      "id": "souza-santos-2023",
+      "topic": "sexuality",
+      "finding": "A mapping study found only eight studies in six years on including LGBTQIA+ students in computer science and software engineering education.",
+      "apa": "de Souza Santos, R., Stuart-Verner, B., & de Magalhães, C. V. C. (2023). LGBTQIA+ (in)visibility in computer science and software engineering education. In *2023 IEEE/ACM 16th International Conference on Cooperative and Human Aspects of Software Engineering (CHASE)* (pp. 167–172). IEEE.",
+      "url": "https://doi.org/10.1109/CHASE58964.2023.00026",
+      "year": 2023,
+      "verified": true,
+      "notes": "Abstract: 'Using a mapping study, we identified eight studies published in the past six years that focused on this public.' The abstract frames the problem around university students. Peer-reviewed conference paper."
+    }
+  ]
+}

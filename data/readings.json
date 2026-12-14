@@ -344,5 +344,22 @@
       "CEP argues that public schools serve public purposes, not only private ones, and that keeping them strong is a responsibility the whole community shares.",
       "Libraries, colleges, nonprofits and companies that run computing programs take on part of that responsibility outside the school building. This directory lists them so teachers and counselors can point students toward the ones nearby."
     ]
+  },
+  {
+    "id": "enrolls-darder",
+    "section": "Who enrolls",
+    "heading": "Antonia Darder, Culture and Power in the Classroom",
+    "works": [
+      {
+        "cite": "Antonia Darder, Culture and Power in the Classroom: Educational Foundations for the Schooling of Bicultural Students, 2nd ed. Routledge, 2012.",
+        "url": "https://www.routledge.com/Culture-and-Power-in-the-Classroom-Educational-Foundations-for-the-Schooling-of-Bicultural-Students/Darder/p/book/9781612050706"
+      }
+    ],
+    "idea": "Schools treat one culture as normal and call it neutral",
+    "tie": [
+      "Darder argues that American schooling takes the values of the dominant culture as the standard. Students who live between their home culture and that standard, whom she calls bicultural, are then read as lacking something. She asks teachers to build a classroom where students' languages, histories and ways of knowing are part of the learning, not obstacles to it.",
+      "A computer science class sends the same kind of signal. The posters on the wall, the example projects and who already seems at home there tell students whether the class is meant for them. The counts on this page show who signed up. Darder asks a teacher to look at whose culture the class was built around before asking why some students stayed away."
+    ],
+    "notes": "Nothing in the repo named which Darder text the course assigns, so this card uses Culture and Power in the Classroom (2nd ed., 2012). Paraphrased, no quotes or page numbers. Swap the work if the course used a different Darder reading."
   }
 ]
