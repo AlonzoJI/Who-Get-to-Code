@@ -347,3 +347,8 @@
 /* inline links inside body copy (research section, stage 2) */
 .inline-links a{border-bottom:1px solid var(--t4)}
 .inline-links a:hover{color:var(--t0);border-color:var(--t1)}
+
+/* The author's own writing (home story, About chapter sections). */
+.author-writing{max-width:66ch;color:var(--t1);font-size:16px;line-height:1.65}
+.author-writing+.author-writing{margin-top:28px}
+.author-writing+.fromclass,.author-writing+section,.author-writing+aside{margin-top:32px}

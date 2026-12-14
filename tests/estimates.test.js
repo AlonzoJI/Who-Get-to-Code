@@ -275,15 +275,16 @@ test('author writing spots are hidden comments, listed apart and never counted a
   assert.match(report, /## Author writing spots \(hidden from visitors\) \(2\)/);
 });
 
-test('the real pages show no visible placeholder and hide every author writing spot', async () => {
+test('the real pages show no visible placeholder and every author writing spot is filled in', async () => {
   const { readFileSync, readdirSync } = await import('node:fs');
   const root = new URL('../', import.meta.url);
   const pages = readdirSync(root).filter((f) => f.endsWith('.html')).map((f) => [f, readFileSync(new URL(f, root), 'utf8')]);
   const visible = pages.filter(([f]) => f !== 'styleguide.html');
   assert.deepEqual(pagePlaceholders(visible, JSON.parse(readFileSync(new URL('data/readings.json', root), 'utf8'))), []);
   for (const [f, html] of visible) assert.doesNotMatch(html, /coming soon|class="ph-copy"|badge-ph/i, f);
-  const ids = authorWritingSpots(pages).map((l) => l.split(': ')[1]);
-  assert.deepEqual(ids.sort(), ['about-eboard', 'about-missing', 'about-sponsors', 'home-story', 'walkthrough-note']);
+  assert.deepEqual(authorWritingSpots(pages), []);
+  const all = pages.map(([, html]) => html).join('\n');
+  for (const id of ['about-eboard', 'about-missing', 'about-sponsors', 'home-story', 'walkthrough-note']) assert.match(all, new RegExp(`id="${id}"`), id);
 });
 
 test('a debate outcome can cite its own sources, and an unverified one is a placeholder', async () => {
@@ -310,4 +311,23 @@ test('live updates are refused when the database lags behind the build', async (
   assert.equal(isStaleSeed(old, expected), true, 'an older stage 6 seed is stale');
   assert.equal(isStaleSeed([{ sourceFile: 'x.json', recordId: 'unknown', value: 1 }], expected), false, 'unknown records are ignored');
   assert.equal(isStaleSeed(old, null), false, 'no expectations outside the build');
+});
+
+test('the ColorStack tiles show the author chapter records, never as verified', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { statTile } = await import('../lib/render.js');
+  const { figureKind, isShownNumber } = await import('../lib/figure-kind.js');
+  const about = JSON.parse(readFileSync(new URL('../data/about.json', import.meta.url), 'utf8'));
+  const tiles = about.stats.filter((r) => r.id === 'eboard' || r.id === 'events');
+  assert.equal(tiles.length, 2);
+  for (const r of tiles) {
+    assert.equal(r.verified, false);
+    assert.ok(!r.hidden);
+    assert.equal(figureKind(r), 'author');
+    assert.equal(isShownNumber(r), false, 'chapter records never feed charts or comparisons');
+    const html = statTile(r);
+    assert.match(html, /Chapter records/);
+    assert.doesNotMatch(html, /badge-ph|year pending/);
+  }
+  assert.match(statTile(tiles.find((r) => r.id === 'events')), /12 per semester[\s\S]*since 2023/);
 });
