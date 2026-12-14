@@ -76,3 +76,11 @@ Calls made while running the "no placeholders + guided tour" job on Dec 13, 2026
 ## After the deploy
 
 45. **Live updates now apply only when the database matches the deployed build.** After the push, the live API still served the November seed (for example stage 6 Hispanic at 6.05% from 2021), and the browser would have painted those over the build's 2023 figures. Reseeding is the author's call, so instead the build records each figure's value, year and verified flag (`lib/seed-match.js`). If the API disagrees on any record, every chart keeps the build version. Once the author reseeds from this `/data`, live updates resume on their own.
+
+# Barriers, slide cards and cleanup (Dec 13, 2026, second run)
+
+## Setup
+
+46. **Four agents with one shared contract.** The readings agent (1) works only in `~/Documents/ESPHE-3206-readings` and changes nothing in the repo. The barriers agent (2) starts after it. The slide card agent (3) and the cleanup agent (4) start at once. The contract fixes the slide card markup, the `data/barriers.json` shape, a `no_difference_assumed` flag and how hidden writing spots are marked, so agents 2 and 3 can build against each other without waiting.
+47. **The readings agent never signs in.** If Carmen asks for a login it stops and reports, and the author is asked to sign in. Course reading files stay outside the repo and are never committed or uploaded.
+48. **Author writing spots become HTML comments** (`<!-- AUTHOR-WRITING id="..." : ... -->`). Visitors see nothing, and `pnpm placeholders` still lists them for the author.
