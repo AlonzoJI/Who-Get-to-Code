@@ -13,6 +13,18 @@
         <span class="eyebrow">ESPHE 3206 · School &amp; Society · Applied project</span>
         <h1 id="hero-title">Who gets to be a computer scientist?
           <span class="dim">The programs built to widen it are being rolled back.</span></h1>
+        <p class="hero-replay" data-tour-replay-wrap hidden>
+          <button type="button" class="btn primary lg" data-tour-replay>Replay the intro</button>
+        </p>
+        <script>
+          // Shown only to readers who have finished or skipped the tour, before first paint,
+          // so the hero does not jump. Same key and states as src/tour/model.js.
+          try {
+            if (typeof HTMLDialogElement === 'function' && ['finished', 'skipped'].includes(localStorage.getItem('wgc-tour'))) {
+              document.querySelector('[data-tour-replay-wrap]').hidden = false;
+            }
+          } catch (e) {}
+        </script>
         <p class="lede">For high school computer science teachers and counselors. This site follows
           students from the first CS class a school offers to their first job in tech. Every number is
           cited and dated.</p>

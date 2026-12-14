@@ -25,6 +25,10 @@ export const SCREENS = [
 
 export const normalizeTourState = (value) => (TOUR_STATES.includes(value) ? value : null);
 
+// The hero's "Replay the intro" button is for readers who have finished or skipped
+// the tour. On a first visit the tour opens on its own, so the button stays hidden.
+export const showReplay = (state) => normalizeTourState(state) !== null;
+
 // "#tour" or "?tour" restarts the tour, even after it was finished or skipped.
 export function wantsRestart(hash, search) {
   if (hash === '#tour') return true;

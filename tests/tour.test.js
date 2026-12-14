@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  TOUR_KEY, SCREENS, normalizeTourState, wantsRestart, shouldStartTour,
+  TOUR_KEY, TOUR_STATES, SCREENS, normalizeTourState, wantsRestart, shouldStartTour, showReplay,
   progressLabel, tourNeighbors, clampScreen, keyRollbackEvents,
 } from '../src/tour/model.js';
 import { tourTemplate, guidedPathLink } from '../src/tour/render.js';
@@ -58,6 +58,31 @@ test('the tour starts on a first visit only, and #tour or ?tour restarts it', ()
   assert.equal(shouldStartTour({ state: 'skipped', search: '?tour' }), true);
   assert.equal(wantsRestart('', '?a=1&tour'), true);
   assert.equal(wantsRestart('#main', ''), false);
+});
+
+test('the hero replay button shows only after the tour was finished or skipped', () => {
+  assert.equal(showReplay(null), false);
+  assert.equal(showReplay('true'), false);
+  assert.equal(showReplay('finished'), true);
+  assert.equal(showReplay('skipped'), true);
+});
+
+test('the hero holds a hidden "Replay the intro" button right under the h1', () => {
+  const html = read('../index.html');
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('</section>'));
+  const h1End = hero.indexOf('</h1>');
+  const wrap = hero.indexOf('data-tour-replay-wrap');
+  assert.ok(h1End > 0 && wrap > h1End, 'replay sits after the h1');
+  assert.ok(wrap < hero.indexOf('class="lede"'), 'and before the lede');
+  // nothing focusable between the h1 and the button, so it is the first stop in <main>
+  assert.doesNotMatch(hero.slice(0, wrap), /<(a|button|input|select|textarea)\b/);
+  assert.match(hero, /<p class="hero-replay" data-tour-replay-wrap hidden>/);
+  assert.match(hero, /<button type="button" class="btn primary lg" data-tour-replay>Replay the intro<\/button>/);
+  // the inline reveal uses the same key and states as the model
+  const inline = hero.slice(hero.indexOf('<script>'), hero.indexOf('</script>'));
+  assert.ok(inline.includes(`'${TOUR_KEY}'`));
+  for (const state of TOUR_STATES) assert.ok(inline.includes(`'${state}'`), state);
+  assert.match(read('../src/tour/tour.js'), /data-tour-replay/);
 });
 
 test('rollback screen: one event per arena, each with a supporters quote', () => {

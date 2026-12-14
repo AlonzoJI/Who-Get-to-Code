@@ -6,7 +6,7 @@
 import '../styles/pipeline.css';
 import '../styles/walkthrough.css';
 import '../styles/tour.css';
-import { TOUR_KEY, normalizeTourState, shouldStartTour, wantsRestart, progressLabel, tourNeighbors, clampScreen } from './model.js';
+import { TOUR_KEY, normalizeTourState, shouldStartTour, showReplay, wantsRestart, progressLabel, tourNeighbors, clampScreen } from './model.js';
 import { ROLE_KEY, normalizeRole } from '../walkthrough/model.js';
 
 const template = document.getElementById('tour-template');
@@ -16,8 +16,18 @@ const store = {
 };
 
 let dialog = null;
+// Where focus goes when the tour closes: the control that opened it, or the h1
+// when the tour opened on its own.
+let opener = null;
+const replayWrap = document.querySelector('[data-tour-replay-wrap]');
+const replayButton = document.querySelector('[data-tour-replay]');
+const syncReplay = () => {
+  if (replayWrap) replayWrap.hidden = !showReplay(store.get(TOUR_KEY));
+};
 
 if (template && typeof HTMLDialogElement === 'function') {
+  syncReplay();
+  replayButton?.addEventListener('click', () => open(replayButton));
   if (shouldStartTour({ state: normalizeTourState(store.get(TOUR_KEY)), hash: location.hash, search: location.search })) open();
   // "Take the tour again" from the footer of the home page itself only changes the hash.
   window.addEventListener('hashchange', () => {
@@ -47,7 +57,8 @@ function build() {
   return el;
 }
 
-function open() {
+function open(from = null) {
+  opener = from;
   dialog ??= init(build());
   dialog.showTour(1);
 }
@@ -106,6 +117,13 @@ function init(el) {
       history.replaceState(null, '', location.pathname);
     }
     window.scrollTo(0, 0);
+    syncReplay();
+    if (opener?.isConnected && !opener.closest('[hidden]')) {
+      opener.focus({ preventScroll: true });
+      opener = null;
+      return;
+    }
+    opener = null;
     const h1 = document.querySelector('main h1');
     if (h1) {
       if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');

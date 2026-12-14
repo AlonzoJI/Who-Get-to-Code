@@ -58,10 +58,15 @@
 .hero h1 .dim{display:block;color:var(--t-dim)}
 .hero .lede{margin:0 auto 36px;max-width:58ch}
 .hero .btn-group{justify-content:center}
+/* "Replay the intro": returning visitors only (index.html, src/tour/tour.js) */
+.hero-replay{margin:0 0 32px}
+.hero-replay[hidden]{display:none}
+.hero-replay .btn{padding:14px 30px;font-size:15px}
 @media (max-width:840px){ .hero{padding:72px 0 60px} }
 @media (max-width:430px){
   .hero .btn-group{flex-direction:column;align-items:stretch}
   .hero .btn-group .btn{justify-content:center}
+  .hero-replay .btn{display:flex;width:100%;justify-content:center}
 }
 
 /* ── hairline grid of cells ────────────────────────────── */
