@@ -51,9 +51,7 @@
 .gv-name{font-size:13.5px;color:var(--t1)}
 .gv-val{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
 .gv-val b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--t0)}
-.gv-none{font-family:var(--mono);font-size:11.5px;color:var(--t2)}
 .gv-cmp{margin:2px 0 0;font-size:12px;line-height:1.45;color:var(--t2)}
-.gv-row .badge-ph{margin-top:6px}
 .gv-proxy{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--t1)}
 .gv-flag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
   padding:1px 5px;border:1px solid var(--t3);color:var(--t1);line-height:1.4}
@@ -155,8 +153,6 @@
 .pc-gap,.pc-why,.pc-none{margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--t1)}
 .pc-gap.is-below{color:var(--t0)}
 .pc-why{color:var(--t2);font-size:14px}
-.pc-nodiff .pc-big-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 0}
-.pc-big-word{font-size:clamp(24px,3.2vw,34px);color:var(--t0);line-height:1.2}
 .pc-card .gv-est,.pc-card .gv-proxy{font-size:13px;margin-top:8px}
 
 /* 100 dots, 10 by 10 */
