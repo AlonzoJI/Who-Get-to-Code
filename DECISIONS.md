@@ -143,3 +143,12 @@ Calls made while running the "no placeholders + guided tour" job on Dec 13, 2026
 87. **Agents do not edit DECISIONS.md or CLAUDE.md.** Each writes its calls to a log in the session scratchpad and the lead copies them here, so the merge has no conflicts in the log.
 88. **Raw data files (CRDC, CCD, IPEDS) are downloaded only to the session scratchpad.** Only the derived figures, their arithmetic and their sources go into the repo.
 89. **CLAUDE.md said every group-stage needs a record.** The author has now asked to remove groups that no source can show a difference for. The lead updates that line after the merge so the project rules match.
+
+## Replay the intro (Agent D)
+
+90. **The home hero has a large "Replay the intro" button right under the h1**, above the lede. Nothing was added to the nav. The footer link "Take the tour again" stays as a backup.
+91. **The button shows only after the tour has been finished or skipped** (`wgc-tour` is `finished` or `skipped`). On a first visit the tour opens on its own as before and the button stays hidden behind it. When that tour closes, the button appears.
+92. **The button starts `hidden`, so readers without JS never see it.** A small inline script right after it reveals it before first paint for returning readers, so the hero does not jump. It repeats the key and states from `src/tour/model.js`, and a test fails if they drift apart.
+93. **Clicking it opens the tour on screen 1, and focus returns to the button when the tour closes.** When the tour opened on its own, focus still lands on the h1.
+94. **The button is the first focusable element in `<main>`, not the first on the page.** Skip link, Enter, then Tab lands on it. Moving it ahead of the nav in the DOM would take it out of `<main>` and put it before the site name for screen reader users, which breaks reading order.
+95. **Checked at desktop and 375px in dark and light, with the tour closed and open.** Axe reported 0 violations in all eight runs. The first light-mode run caught the 0.18s color fade mid-transition; the rerun after it settled was clean.
