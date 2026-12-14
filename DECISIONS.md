@@ -95,3 +95,14 @@ Calls made while running the "no placeholders + guided tour" job on Dec 13, 2026
 54. **Stage 1 gender shows "No difference assumed".** No published access figure by sex exists, so both shares and both access-rate inputs carry `no_difference_assumed: true`, and the Methods page explains it.
 55. **`pnpm placeholders` lists estimates and proxies only with `-- --all`**, so its default output is just what still needs the author. `CLAUDE.md` was updated to match.
 56. **The Takacs card's tie line now ends "including the students the chapter never reached"** instead of saying the page leaves room for them.
+
+## Slide cards and the home pipeline
+
+57. **One slide card component everywhere.** Pure logic lives in `src/slides/model.js`, markup comes from `slideDeck()` in `lib/slides.js`, and `src/slides/slides.js` enhances every `[data-slides]`, including decks added later (so the tour's decks work with no tour change). A link into a card opens that card. Without JS every card shows as a normal list.
+58. **Where the decks are.** Gap panels on the walkthrough steps, the tour and a new "Who is at this stage" section on each stage page; the rollback events (the timeline dots still open a card); the five practices on For schools and the company cards on stage 6 (new `@card-deck` marker). Stage 3 and stage 4 charts were left as they were, so stage 4's period switch keeps working.
+59. **The home pipeline is one card per stage.** Each card shows the stage, its population and year, "N of every 100" for the selected group beside the high school number, a 100-dot grid, its barriers and the source line. The full table is behind "Show the table".
+60. **The high school comparison appears only for verified figures.** Proxy and estimate cards show their badge and note and say why they are not compared, following the data rule.
+61. **Headline numbers equal dot counts.** Both use the same largest-remainder rounding, so "6 of every 100" always matches six dots. A real share under 0.5% reads "Fewer than 1".
+62. **A dot grid is drawn only when every group at that stage has a figure and none is "no difference assumed".** Estimate dots are dashed.
+63. **The category and group choice is saved in localStorage (`wgc-pipeline-view`)**, not the URL hash, because the hash already serves `#pipeline` and the tour. Defaults are Black, female and low-income. Without JS the cards show Black students, the page says so, and the table lists every group.
+64. **Stage 4 shows one figure and one dot grid per period** (fall 2023 and fall 2024), side by side on its card.
