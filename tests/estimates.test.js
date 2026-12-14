@@ -268,3 +268,16 @@ test('a debate outcome can cite its own sources, and an unverified one is a plac
   const { placeholders } = classifyData([['x.json', pending]]);
   assert.match(placeholders.map((s) => s.lines.join('\n')).join('\n'), /Outcome side "Open"/);
 });
+
+test('live updates are refused when the database lags behind the build', async () => {
+  const { expectedFingerprints, isStaleSeed } = await import('../lib/seed-match.js');
+  const { buildDatapoints, readDataDir } = await import('../lib/seed-data.js');
+  const { fileURLToPath } = await import('node:url');
+  const docs = buildDatapoints(readDataDir(fileURLToPath(new URL('..', import.meta.url))));
+  const expected = expectedFingerprints(docs);
+  assert.equal(isStaleSeed(docs, expected), false, 'a seed from the same /data matches');
+  const old = docs.map((d) => (d.recordId === 'hired-share-race-hispanic' ? { ...d, value: 6.05, year: 2021 } : d));
+  assert.equal(isStaleSeed(old, expected), true, 'an older stage 6 seed is stale');
+  assert.equal(isStaleSeed([{ sourceFile: 'x.json', recordId: 'unknown', value: 1 }], expected), false, 'unknown records are ignored');
+  assert.equal(isStaleSeed(old, null), false, 'no expectations outside the build');
+});

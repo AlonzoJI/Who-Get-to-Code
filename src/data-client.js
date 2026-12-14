@@ -2,6 +2,10 @@
 // were already rendered from /data at build time. If the API is missing, slow
 // or errors, nothing changes: the build-time /data version stays on the page.
 import { isEstimate, isShownNumber } from '../lib/figure-kind.js';
+import { isStaleSeed } from '../lib/seed-match.js';
+
+// Filled in by vite.config.js at build time; absent in tests.
+const EXPECTED = typeof __EXPECTED_DATAPOINTS__ === 'undefined' ? null : __EXPECTED_DATAPOINTS__;
 
 const TIMEOUT_MS = 4000;
 let request;
@@ -14,6 +18,8 @@ export function loadDatapoints() {
       if (!res.ok || !res.headers.get('content-type')?.includes('application/json')) return null;
       const body = await res.json();
       if (!Array.isArray(body?.data)) return null;
+      // A database seeded before this deploy keeps the build version everywhere.
+      if (isStaleSeed(body.data, EXPECTED)) return null;
       const map = new Map(body.data.map((d) => [d.recordId, d]));
       map.all = body.data;
       return map;

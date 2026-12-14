@@ -72,3 +72,7 @@ Calls made while running the "no placeholders + guided tour" job on Dec 13, 2026
 42. **Kept: the stage 6 income panel's year reads "2023–24 academic year".** That is the year of the Taulbee input the estimate rests on. Race and sex on the same stage use the 2023 survey, as the population label says.
 43. **Kept: From class cards show no on-page "written by" line.** Every From class card is site copy that paraphrases a reading, not the author's personal writing. The Pugach paraphrase is tracked in decision 9 for the author to swap.
 44. **Kept: the fall 2023 Pell share (36.78%).** The reviewer's own filter came within 0.03 points (36.75% to 36.82%), and an earlier review reproduced 36.78% and 2,180 colleges exactly from the same IPEDS files.
+
+## After the deploy
+
+45. **Live updates now apply only when the database matches the deployed build.** After the push, the live API still served the November seed (for example stage 6 Hispanic at 6.05% from 2021), and the browser would have painted those over the build's 2023 figures. Reseeding is the author's call, so instead the build records each figure's value, year and verified flag (`lib/seed-match.js`). If the API disagrees on any record, every chart keeps the build version. Once the author reseeds from this `/data`, live updates resume on their own.

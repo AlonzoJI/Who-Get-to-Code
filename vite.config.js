@@ -6,6 +6,8 @@ import { outreachForm } from './lib/outreach-form.js';
 import { walkthroughMarker } from './src/walkthrough/render.js';
 import { gapPanels } from './src/walkthrough/gap-panels.js';
 import { tourTemplate, guidedPathLink } from './src/tour/render.js';
+import { buildDatapoints } from './lib/seed-data.js';
+import { expectedFingerprints } from './lib/seed-match.js';
 
 const root = import.meta.dirname;
 const readJson = (name) => JSON.parse(readFileSync(resolve(root, 'data', `${name}.json`), 'utf8'));
@@ -167,6 +169,8 @@ function apiDev() {
 
 export default defineConfig({
   base: './',
+  // What the database must match before live updates may replace the build's numbers (lib/seed-match.js).
+  define: { __EXPECTED_DATAPOINTS__: JSON.stringify(expectedFingerprints(buildDatapoints(readAllData()))) },
   plugins: [sitePartials(), apiDev()],
   build: { rollupOptions: { input: pages } },
 });
