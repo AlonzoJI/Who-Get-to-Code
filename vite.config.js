@@ -31,7 +31,7 @@ const pages = Object.fromEntries(
 //   <!-- @pipeline -->  <!-- @pipeline-source -->  <!-- @pipeline-table -->  <!-- @pipeline-headline -->  <!-- @datasets -->  <!-- @timeline -->
 //   <!-- @studies <data-file> -->  <!-- @study-notes <data-file> -->
 //   <!-- @other-side <data-file> -->  <!-- @other-side-notes <data-file> -->
-//   <!-- @cards <data-file> <key> -->  <!-- @card-notes <data-file> <key> -->  <!-- @programs <data-file> -->
+//   <!-- @cards <data-file> <key> -->  <!-- @card-deck <data-file> <key> <label-prefix> -->  (same cards as slides, lib/slides.js)  <!-- @card-notes <data-file> <key> -->  <!-- @programs <data-file> -->
 //   <!-- @figure-summary -->  <!-- @figure-table -->  <!-- @estimates -->  <!-- @bibliography -->
 //   <!-- @law-box <data-file> -->  <!-- @data-note <data-file> -->  <!-- @debate <data-file> -->  <!-- @cascade-intro <data-file> -->  <!-- @cascade-foot <data-file> -->
 //   <!-- @chart <data-file> <chart-id> -->  <!-- @chart-citations <data-file> -->  <!-- @fromclass <reading-id> -->
@@ -74,6 +74,12 @@ function sitePartials() {
           .replace(/<!-- @data-note ([\w-]+) -->/g, (_, file) => render.dataNote(readJson(file)))
           .replace(/<!-- @cards ([\w-]+) ([\w-]+) -->/g, (_, file, key) =>
             render.studyCards({ studies: readJson(file)[key] }, readJson('pipeline'))
+          )
+          .replace(/<!-- @card-deck ([\w-]+) ([\w-]+) ([\w-]+) -->/g, (_, file, key, prefix) =>
+            render.studyDeck({ studies: readJson(file)[key] }, readJson('pipeline'), {
+              label: { actions: 'Practices for teachers and counselors', companies: 'Changes at tech companies' }[key] ?? key,
+              labelPrefix: prefix.replaceAll('-', ' '),
+            })
           )
           .replace(/<!-- @card-notes ([\w-]+) ([\w-]+) -->/g, (_, file, key) => render.studyNotes({ studies: readJson(file)[key] }))
           .replace(/<!-- @programs ([\w-]+) -->/g, (_, file) => render.programList(readJson(file)))

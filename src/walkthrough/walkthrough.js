@@ -3,6 +3,7 @@
 // by the URL hash (#step-3), and remembers "I teach" or "I counsel" in localStorage.
 import '../styles/pipeline.css';
 import '../styles/walkthrough.css';
+import '../slides/slides.js';
 import { ROLE_KEY, normalizeRole, orderRoles, parseStep, stepHash, progressLabel, neighbors } from './model.js';
 
 const root = document.querySelector('[data-walkthrough]');

@@ -1,30 +1,35 @@
-// Rollback timeline: the dots and the list both select an event card.
+// Rollback timeline. The event cards are a slide deck (src/slides/slides.js):
+// Back, Next, dots, arrow keys and swipe step through them in date order. The
+// dots on the timeline and the list of events open a card too.
 // Without JS every card stays visible, so the page still reads top to bottom.
 import './styles/rollback.css';
+import { enhanceDeck } from './slides/slides.js';
 
 const root = document.querySelector('[data-timeline]');
-if (root) {
-  const cards = [...root.querySelectorAll('.ev-card')];
+const deckEl = root?.querySelector('[data-slides]');
+const deck = deckEl ? enhanceDeck(deckEl) : null;
+if (root && deck) {
+  const cards = deck.slides.map((slide) => slide.querySelector('.ev-card'));
+  const order = cards.map((c) => c.id.replace(/^ev-/, ''));
   const triggers = [...root.querySelectorAll('[data-event]')];
   const dots = [...root.querySelectorAll('.tl-dot')].sort(
     (a, b) => parseFloat(a.style.left) - parseFloat(b.style.left)
   );
-  const order = cards.map((c) => c.id.replace(/^ev-/, ''));
   root.classList.add('is-enhanced');
 
-  function select(id, { focusCard = false } = {}) {
-    for (const card of cards) card.hidden = card.id !== `ev-${id}`;
+  const sync = () => {
+    const id = order[deck.index];
     for (const t of triggers) t.setAttribute('aria-pressed', String(t.dataset.event === id));
-    const card = document.getElementById(`ev-${id}`);
-    if (focusCard && card) {
-      card.focus({ preventScroll: true });
-      const r = card.getBoundingClientRect();
-      if (r.top < 70 || r.top > window.innerHeight * 0.6) {
-        card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      }
-    }
     try { history.replaceState(null, '', `#${id}`); } catch (e) {}
-  }
+  };
+  deckEl.addEventListener('slides:change', sync);
+
+  const select = (id, { focusCard = false } = {}) => {
+    const i = order.indexOf(id);
+    if (i < 0) return;
+    deck.go(i, { focus: focusCard ? 'heading' : null });
+    sync();
+  };
 
   for (const t of triggers) {
     t.addEventListener('click', () => select(t.dataset.event, { focusCard: t.classList.contains('tl-item') }));
@@ -41,9 +46,9 @@ if (root) {
     select(next.dataset.event);
   });
 
-  const hashId = () => location.hash.slice(1).replace(/^ev-/, '');
+  const hashId = () => decodeURIComponent(location.hash.slice(1)).replace(/^ev-/, '');
   const fromHash = hashId();
-  select(order.includes(fromHash) ? fromHash : order[0]);
+  select(order.includes(fromHash) ? fromHash : order[deck.index]);
 
   // In-page links like #diversity-reports open that event's card.
   window.addEventListener('hashchange', () => {
