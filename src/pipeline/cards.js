@@ -4,9 +4,9 @@
 // Each stage counts its own people in its own year. A card reads one group's
 // share at one stage as "6 of every 100" and, only for a verified figure, sets
 // it beside the same group's share of all public high school students. Proxies
-// and estimates are never compared, and a record marked no_difference_assumed
-// shows no number at all.
-import { groupKey, stageRows, stagePeriods, baselineRecords } from './representation.js';
+// and estimates are never compared. A group type that no source reports at a
+// stage (`no_source` in data/pipeline.json) shows one short line and nothing else.
+import { groupKey, stageRows, stagePeriods, baselineRecords, noSource } from './representation.js';
 
 // The group each group type opens on.
 export const DEFAULT_GROUPS = { race: 'black', gender: 'female', income: 'low-income' };
@@ -61,10 +61,9 @@ export function headlineCount(value, grid, key) {
   return typeof value === 'number' ? Math.round(value) : null;
 }
 
-// Dots for one dimension at one stage and period: every group needs a usable
-// share, and no share may rest on a "no difference" assumption.
+// Dots for one dimension at one stage and period: every group needs a usable share.
 export function dotGrid(rows) {
-  if (!rows.length || rows.some((r) => r.missing || r.record?.no_difference_assumed === true)) return null;
+  if (!rows.length || rows.some((r) => r.missing)) return null;
   const counts = dotCounts(rows.map((r) => r.value));
   return rows.map((r, i) => ({ key: r.key, label: r.group.label, count: counts[i], estimate: !!r.estimate }));
 }
@@ -84,7 +83,6 @@ export function baselineGrid(pipeline, dimensionId) {
 // Which kind of figure a row is, for the card's wording and badge.
 export function rowKind(row) {
   if (!row || row.missing) return 'missing';
-  if (row.record?.no_difference_assumed === true) return 'no-difference';
   if (row.estimate) return 'estimate';
   if (row.proxy) return 'proxy';
   return 'verified';
@@ -98,7 +96,6 @@ export const showsComparison = (row) => rowKind(row) === 'verified' && typeof ro
 export function noCompareReason(kind, row) {
   if (kind === 'estimate') return 'Not set beside the high school share, because this figure is an estimate, not a published count.';
   if (kind === 'proxy') return 'Not set beside the high school share, because this figure measures something close instead.';
-  if (kind === 'no-difference') return 'No number is shown, because this estimate assumes no difference between groups.';
   if (kind === 'verified' && typeof row?.baseValue !== 'number') return 'No verified high school share to compare with.';
   return null;
 }
@@ -127,11 +124,12 @@ export function stageCardModel(pipeline, stage, selection, barriers) {
   const groupLabel = dim.groups.find((g) => g.id === group)?.label ?? group;
   const baseGrid = baselineGrid(pipeline, dimension);
   const periods = stagePeriods(pipeline, stage).map((p) => {
+    const none = noSource(stage, dimension, p.id);
     const rows = stageRows(pipeline, stage, dimension, p.id);
     const row = rows.find((r) => r.key === key) ?? null;
-    const kind = rowKind(row);
-    const grid = kind === 'no-difference' || kind === 'missing' ? null : dotGrid(rows);
-    const count = kind === 'no-difference' || kind === 'missing' ? null : headlineCount(row.value, grid, key);
+    const kind = none ? 'no-source' : rowKind(row);
+    const grid = kind === 'missing' || kind === 'no-source' ? null : dotGrid(rows);
+    const count = kind === 'missing' || kind === 'no-source' ? null : headlineCount(row.value, grid, key);
     const compare = showsComparison(row);
     const baseCount = compare ? headlineCount(row.baseValue, baseGrid, key) : null;
     return {
@@ -145,6 +143,7 @@ export function stageCardModel(pipeline, stage, selection, barriers) {
       baseCount,
       baseCountText: baseCount === null ? null : peopleText(baseCount, row.baseValue),
       reason: compare ? null : noCompareReason(kind, row),
+      noSource: none,
       year: row && !row.missing ? row.record.data_year ?? row.record.year : null,
     };
   });

@@ -37,8 +37,14 @@ export function stagePeriods(pipeline, stage) {
   return pipeline.periods.map((p) => ({ id: p.id, label: p.label }));
 }
 
-// The plain sentence a stage gives for a group with no comparable figure, if any.
-export const gapSentence = (stage, key) => stage.gaps?.[key] ?? null;
+// When no source reports a group type at a stage (or in one period of it), the
+// stage lists it in `no_source` with one short sentence, and that group type is
+// left off the stage: no rows, no dots, no number. An entry without `period`
+// covers every period.
+export function noSource(stage, dimensionId, period) {
+  const entry = (stage.no_source ?? []).find((e) => e.dimension === dimensionId && (!e.period || e.period === period));
+  return entry ? entry.text : null;
+}
 
 // Rounded difference in percentage points: two decimals under 1 point, else one.
 export function pointsDiff(value, baseValue) {
@@ -74,7 +80,7 @@ export function estimateCompareText(baseDisplay) {
 // One row per group for one period of one stage.
 export function stageRows(pipeline, stage, dimensionId, period) {
   const dimension = pipeline.dimensions.find((d) => d.id === dimensionId);
-  if (!dimension || dimensionId === 'all') return [];
+  if (!dimension || dimensionId === 'all' || noSource(stage, dimensionId, period)) return [];
   return dimension.groups.map((group) => {
     const key = groupKey(dimensionId, group.id);
     const base = recordFor(pipeline.baseline, key, 'current');
@@ -110,7 +116,6 @@ export function stageRows(pipeline, stage, dimensionId, period) {
       estimate,
       estimateInputs: estimate && Array.isArray(record.estimate_inputs) ? record.estimate_inputs : [],
       missing: !usable,
-      gap: usable ? null : gapSentence(stage, key),
     };
   });
 }
@@ -121,7 +126,9 @@ const ofDimension = (records, dimensionId) =>
 
 // Verified sources a stage uses for one dimension, unique by url and year.
 export function stageSources(stage, dimensionId) {
-  const records = Object.values(stage.values).flatMap((set) => ofDimension(set, dimensionId)).filter(isUsable);
+  const records = Object.entries(stage.values)
+    .filter(([period]) => !noSource(stage, dimensionId, period))
+    .flatMap(([, set]) => ofDimension(set, dimensionId)).filter(isUsable);
   return [...new Map(records.map((r) => [`${r.url}|${r.data_year ?? r.year}`, r])).values()];
 }
 
@@ -130,7 +137,7 @@ export function stageModel(pipeline, stage, dimensionId) {
   const periods = stagePeriods(pipeline, stage).map((p) => {
     const rows = stageRows(pipeline, stage, dimensionId, p.id);
     const years = [...new Set(rows.filter((r) => !r.missing).map((r) => r.record.data_year ?? r.record.year))];
-    return { ...p, rows, years };
+    return { ...p, rows, years, noSource: noSource(stage, dimensionId, p.id) };
   });
   const rows = periods.flatMap((p) => p.rows);
   return {
@@ -145,6 +152,10 @@ export function stageModel(pipeline, stage, dimensionId) {
     hasEstimate: rows.some((r) => r.estimate),
   };
 }
+
+// Whether any stage shows an estimate, so legends only explain badges that appear.
+export const hasEstimates = (pipeline) =>
+  columns(pipeline).some((c) => Object.values(c.values).some((set) => (set ?? []).some((r) => isUsable(r) && isEstimate(r))));
 
 // Baseline records for one dimension (the high school comparison).
 export const baselineRecords = (pipeline, dimensionId) =>

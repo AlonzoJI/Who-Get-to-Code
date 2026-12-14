@@ -8,6 +8,7 @@
 // Every number comes from a record in data/pipeline.json. Model in cards.js.
 import { slideDeck } from '../../lib/slides.js';
 import { stageCardModel, normalizeSelection } from './cards.js';
+import { hasEstimates } from './representation.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -51,16 +52,8 @@ function dots(period, model) {
 
 function figure(period, model) {
   const row = period.row;
-  if (period.kind === 'missing') {
-    return `<p class="pc-none">No figure for ${esc(model.groupLabel)} at this stage.${row?.gap ? ` ${esc(row.gap)}` : ''}</p>`;
-  }
-  if (period.kind === 'no-difference') {
-    return `<div class="pc-nodiff">
-      <p class="pc-big-line"><span class="pc-big-word">No difference assumed</span> ${estBadge}</p>
-      <p class="pc-why">${esc(period.reason)}</p>
-      <p class="gv-est">${esc(row.estimate)} <a href="sources.html#est-${esc(row.record.id)}">See the inputs</a></p>
-    </div>`;
-  }
+  if (period.kind === 'no-source') return `<p class="pc-none">${esc(period.noSource)}</p>`;
+  if (period.kind === 'missing') return `<p class="pc-none">No figure for ${esc(model.groupLabel)} at this stage.</p>`;
   const badge = period.kind === 'estimate' ? ` ${estBadge}` : period.kind === 'proxy' ? ` ${proxyBadge}` : '';
   const stageFig = `<div class="pc-fig">
         <p class="label">At this stage</p>
@@ -146,7 +139,7 @@ export function pipelineView(pipeline, barriers, selection = null) {
     <p class="pc-nojs">These cards show ${esc(label)} students. The table below lists every group at every stage.</p>
     <ul class="pc-legend" aria-label="How to read each card">
       <li><i class="k-sel" aria-hidden="true"></i><span>Dots in color are the group you picked. Each dot is 1 in 100 people at that stage.</span></li>
-      <li>${estBadge}<span>Calculated from published numbers with a stated assumption. Never compared with the high school share.</span></li>
+      ${hasEstimates(pipeline) ? `<li>${estBadge}<span>Calculated from published numbers with a stated assumption. Never compared with the high school share.</span></li>` : ''}
       <li>${proxyBadge}<span>Measures something close instead. The note says what. Never compared with the high school share.</span></li>
     </ul>
     ${stageCardDeck(pipeline, sel, barriers)}

@@ -1,5 +1,5 @@
 {
-  "_about": "Representation chart data. Each record is a group’s share of the people at one stage, in percent, taken from that stage’s own dataset. Stages are never multiplied or chained. value null = no verified breakdown yet; the chart leaves a gap. derived: true marks a share computed from more than one published figure (see notes). stage-1 inputs are the published access rates behind the derived stage 1 shares and the stage 1 page chart.",
+  "_about": "Representation chart data. Each record is a group’s share of the people at one stage, in percent, taken from that stage’s own dataset. Stages are never multiplied or chained. derived: true marks a share computed from more than one published figure (see notes). stage-1 inputs are the published access rates behind the derived stage 1 shares and the stage 1 page chart. A stage lists a group type no source reports in no_source (dimension, optional period, one short sentence), and that group type is left off the stage.",
   "periods": [
     {
       "id": "before",
@@ -126,15 +126,20 @@
       "publisher": "NCES, U.S. Department of Education",
       "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes"
     },
-    "nces-frl": {
-      "name": "Digest of Education Statistics, Table 216.60",
-      "publisher": "NCES, U.S. Department of Education",
-      "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp"
-    },
     "taulbee": {
       "name": "Taulbee Survey 2024, Table 2b",
       "publisher": "Computing Research Association",
       "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html"
+    },
+    "ccd": {
+      "name": "Common Core of Data, 2023–24 school lunch eligibility and membership",
+      "publisher": "NCES, U.S. Department of Education",
+      "url": "https://nces.ed.gov/ccd/files.asp"
+    },
+    "nscg": {
+      "name": "National Survey of College Graduates 2023, public use microdata",
+      "publisher": "NSF National Center for Science and Engineering Statistics",
+      "url": "https://ncses.nsf.gov/explore-data/microdata/national-survey-college-graduates"
     }
   },
   "headline": {
@@ -360,12 +365,12 @@
       "datasets": [
         "codeorg",
         "nces",
-        "acs",
-        "nces-frl"
+        "crdc",
+        "ccd"
       ],
       "has_periods": false,
-      "population": "Students at public high schools offering foundational CS (2024 report; sex shares assume no difference and income shares are estimates)",
-      "metric": "Students at public high schools offering foundational CS (2024 report; sex shares assume no difference and income shares are estimates)",
+      "population": "Students at public high schools offering CS (race from the 2024 Code.org report; sex and income from the 2023–24 CRDC, income through lunch eligibility)",
+      "metric": "Students at public high schools offering CS (race from the 2024 Code.org report; sex and income from the 2023–24 CRDC, income through lunch eligibility)",
       "values": {
         "current": [
           {
@@ -497,224 +502,96 @@
           {
             "id": "offers-share-gender-female",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering foundational CS",
+            "metric": "Share of public high school students who attend a school offering CS",
             "group": "gender:female",
-            "value": 48.52,
+            "value": 48.66,
             "unit": "percent of stage population",
-            "display": "48.52%",
-            "data_year": "2024",
-            "year": 2025,
-            "source": "U.S. Census Bureau, American Community Survey 2024 1-year, Table B14002",
-            "source_short": "ACS 2024, Table B14002",
-            "url": "https://censusreporter.org/data/table/?table=B14002&geo_ids=01000US",
-            "verified": false,
-            "accessed": "2026-12-13",
-            "notes": "No published access rate by sex was found. Code.org’s 2024 report gives CS participation by gender but not access. The estimate takes 7,561,543 girls out of 15,583,361 public school students in grades 9–12 (ACS 2024 1-year, Table B14002), which is 48.52%. If girls and boys attend schools that offer CS at the same rate, their share of students at those schools equals their share of all students. So this figure matches the baseline by assumption, not by measurement, and it cannot show a gap.",
-            "estimate": "No published figure gives this share, so the site assumes girls and boys attend schools offering CS at the same rate. Girls’ share of students at those schools then equals their share of all public high school students, so no gap can show.",
-            "estimate_inputs": [
-              {
-                "label": "Girls enrolled in public school grades 9–12, 2024",
-                "value": 7561543,
-                "source": "U.S. Census Bureau, American Community Survey 2024 1-year, Table B14002",
-                "url": "https://censusreporter.org/data/table/?table=B14002&geo_ids=01000US",
-                "year": 2025
-              },
-              {
-                "label": "All students enrolled in public school grades 9–12, 2024",
-                "value": 15583361,
-                "source": "U.S. Census Bureau, American Community Survey 2024 1-year, Table B14002",
-                "url": "https://censusreporter.org/data/table/?table=B14002&geo_ids=01000US",
-                "year": 2025
-              }
-            ],
-            "no_difference_assumed": true
+            "display": "48.66%",
+            "data_year": "2023–24",
+            "year": 2026,
+            "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC, School Computer Science, School Enrollment and School Characteristics tables",
+            "source_short": "CRDC",
+            "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
+            "verified": true,
+            "accessed": "2026-12-14",
+            "derived": true,
+            "notes": "Step 1. Girls enrolled at high schools that offer CS: 4,951,502. Step 2. All students enrolled at those schools: 4,951,502 girls + 5,224,277 boys = 10,175,779. Step 3. 4,951,502 ÷ 10,175,779 × 100 = 48.6597, rounded to 48.66%. Schools are the 16,301 public schools in the 50 states and D.C. whose CRDC grade flags (SCH_GRADE_G09 to SCH_GRADE_G12) show at least one of grades 9 to 12 and no grade below 9, so their whole enrollment is high school students. Justice facilities are left out. A school offers CS when SCH_COMPCLASSES_CSCI (number of computer science classes, School Computer Science table) is 1 or more; 9,778 schools did and 6,523 reported 0. Enrollment is TOT_ENR_F and TOT_ENR_M from the School Enrollment table, joined on COMBOKEY. The nonbinary column (TOT_ENR_X) adds to 0 for these schools. Caveats. The 9,790 schools that mix grades 9 to 12 with lower grades (for example grades 7 to 12 or K to 12) are left out, because their enrollment counts younger students too. Counting them in anyway gives 48.83% girls at CS-offering schools. CRDC counts any computer science class, not the Code.org definition of foundational CS, and it is a one-year snapshot of 2023–24. This is a different dataset from the baseline (ACS 2024, 48.52%). Inside CRDC, girls are 48.68% of all students at these 16,301 schools, so offering CS shows almost no difference by sex."
           },
           {
             "id": "offers-share-gender-male",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering foundational CS",
+            "metric": "Share of public high school students who attend a school offering CS",
             "group": "gender:male",
-            "value": 51.48,
+            "value": 51.34,
             "unit": "percent of stage population",
-            "display": "51.48%",
-            "data_year": "2024",
-            "year": 2025,
-            "source": "U.S. Census Bureau, American Community Survey 2024 1-year, Table B14002",
-            "source_short": "ACS 2024, Table B14002",
-            "url": "https://censusreporter.org/data/table/?table=B14002&geo_ids=01000US",
-            "verified": false,
-            "accessed": "2026-12-13",
-            "notes": "No published access rate by sex was found. Code.org’s 2024 report gives CS participation by gender but not access. The estimate takes 8,021,818 boys out of 15,583,361 public school students in grades 9–12 (ACS 2024 1-year, Table B14002), which is 51.48%. If girls and boys attend schools that offer CS at the same rate, their share of students at those schools equals their share of all students. So this figure matches the baseline by assumption, not by measurement, and it cannot show a gap.",
-            "estimate": "No published figure gives this share, so the site assumes girls and boys attend schools offering CS at the same rate. Boys’ share of students at those schools then equals their share of all public high school students, so no gap can show.",
-            "estimate_inputs": [
-              {
-                "label": "Boys enrolled in public school grades 9–12, 2024",
-                "value": 8021818,
-                "source": "U.S. Census Bureau, American Community Survey 2024 1-year, Table B14002",
-                "url": "https://censusreporter.org/data/table/?table=B14002&geo_ids=01000US",
-                "year": 2025
-              },
-              {
-                "label": "All students enrolled in public school grades 9–12, 2024",
-                "value": 15583361,
-                "source": "U.S. Census Bureau, American Community Survey 2024 1-year, Table B14002",
-                "url": "https://censusreporter.org/data/table/?table=B14002&geo_ids=01000US",
-                "year": 2025
-              }
-            ],
-            "no_difference_assumed": true
+            "display": "51.34%",
+            "data_year": "2023–24",
+            "year": 2026,
+            "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC, School Computer Science, School Enrollment and School Characteristics tables",
+            "source_short": "CRDC",
+            "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
+            "verified": true,
+            "accessed": "2026-12-14",
+            "derived": true,
+            "notes": "Step 1. Boys enrolled at high schools that offer CS: 5,224,277. Step 2. All students enrolled at those schools: 4,951,502 girls + 5,224,277 boys = 10,175,779. Step 3. 5,224,277 ÷ 10,175,779 × 100 = 51.3403, rounded to 51.34%. Schools are the 16,301 public schools in the 50 states and D.C. whose CRDC grade flags (SCH_GRADE_G09 to SCH_GRADE_G12) show at least one of grades 9 to 12 and no grade below 9, so their whole enrollment is high school students. Justice facilities are left out. A school offers CS when SCH_COMPCLASSES_CSCI (number of computer science classes, School Computer Science table) is 1 or more; 9,778 schools did and 6,523 reported 0. Enrollment is TOT_ENR_F and TOT_ENR_M from the School Enrollment table, joined on COMBOKEY. The nonbinary column (TOT_ENR_X) adds to 0 for these schools. Caveats. The 9,790 schools that mix grades 9 to 12 with lower grades (for example grades 7 to 12 or K to 12) are left out, because their enrollment counts younger students too. Counting them in anyway gives 48.83% girls at CS-offering schools. CRDC counts any computer science class, not the Code.org definition of foundational CS, and it is a one-year snapshot of 2023–24. This is a different dataset from the baseline (ACS 2024, 48.52%). Inside CRDC, girls are 48.68% of all students at these 16,301 schools, so offering CS shows almost no difference by sex."
           },
           {
             "id": "offers-share-income-low-income",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering foundational CS",
+            "metric": "Share of public high school students who attend a school offering CS",
             "group": "income:low-income",
-            "value": 46.69,
+            "value": 49.43,
             "unit": "percent of stage population",
-            "display": "46.69%",
-            "data_year": "2024 report",
-            "year": 2024,
-            "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education; NCES Digest Table 216.60",
-            "source_short": "Code.org and NCES",
-            "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-            "verified": false,
-            "accessed": "2026-12-13",
-            "notes": "Code.org’s 2024 report gives high school access by the school’s share of students on free or reduced lunch (65%, 67%, 60% and 50% of schools from the lowest to the highest band, 43 states, p. 46) but not the number of low-income students at those schools. The estimate weights each band by NCES fall 2022 enrollment in public secondary and high schools (Digest Table 216.60) and sets the low-income share inside each band at the band midpoint (12.5%, 37.5%, 62.5% and 87.5%). The steps are 0 to 25.0 percent band 2,992,377 students x 65% = 1,945,045 at CS schools, x 12.5% low-income = 243,131; 25.1 to 50.0 percent band 5,015,634 students x 67% = 3,360,475 at CS schools, x 37.5% low-income = 1,260,178; 50.1 to 75.0 percent band 3,989,067 students x 60% = 2,393,440 at CS schools, x 62.5% low-income = 1,495,900; More than 75.0 percent band 2,920,133 students x 50% = 1,460,067 at CS schools, x 87.5% low-income = 1,277,558. Students at CS schools total 9,159,027 and low-income students among them total 4,276,767, so low-income students are 46.69% of students at CS-offering schools. The same midpoint method applied to all 14,917,211 students in these bands gives 48.96% low-income, so on this method low-income students are 2.27 points less represented at CS-offering schools than in high schools overall. Some caveats apply. Code.org’s band rates are shares of schools, cover only the 43 states that report lunch data and use band edges of <25%, 25–49%, 50–75% and >75%, while NCES uses 0–25.0, 25.1–50.0, 50.1–75.0 and over 75.0 percent for all 50 states and D.C. The 356,808 students (2.3%) at schools with missing lunch data are left out. Band midpoints are an assumption, and schools using community eligibility can report every student as eligible. Free or reduced lunch eligibility is an imperfect measure of family income.",
-            "estimate": "This estimate weights Code.org’s 2024 share of high schools offering CS in each free or reduced lunch band by NCES enrollment in that band, with each band’s low-income share set at its midpoint, on the assumption that students in a band attend a CS-offering school at that band’s school offering rate.",
-            "estimate_inputs": [
+            "display": "49.43%",
+            "data_year": "2023–24",
+            "year": 2026,
+            "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC (CS flag), joined to NCES Common Core of Data 2023–24 school lunch eligibility and membership files",
+            "source_short": "CRDC and NCES CCD",
+            "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
+            "verified": true,
+            "accessed": "2026-12-14",
+            "derived": true,
+            "proxy": "Students eligible for free or reduced-price lunch stand in for students from low-income families.",
+            "also_uses": [
               {
-                "label": "High schools offering foundational CS, FRL band Code.org <25% FRL, percent of schools (p. 46)",
-                "value": 65,
-                "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-                "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-                "year": 2024
+                "label": "NCES CCD 2023–24 school lunch eligibility (ccd_sch_033_2324)",
+                "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_033_2324_l_1a_073124.zip"
               },
               {
-                "label": "Students at public secondary and high schools, FRL band 0 to 25.0 percent, fall 2022",
-                "value": 2992377,
-                "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-                "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-                "year": 2023
-              },
-              {
-                "label": "High schools offering foundational CS, FRL band Code.org 25–49% FRL, percent of schools (p. 46)",
-                "value": 67,
-                "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-                "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-                "year": 2024
-              },
-              {
-                "label": "Students at public secondary and high schools, FRL band 25.1 to 50.0 percent, fall 2022",
-                "value": 5015634,
-                "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-                "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-                "year": 2023
-              },
-              {
-                "label": "High schools offering foundational CS, FRL band Code.org 50–75% FRL, percent of schools (p. 46)",
-                "value": 60,
-                "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-                "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-                "year": 2024
-              },
-              {
-                "label": "Students at public secondary and high schools, FRL band 50.1 to 75.0 percent, fall 2022",
-                "value": 3989067,
-                "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-                "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-                "year": 2023
-              },
-              {
-                "label": "High schools offering foundational CS, FRL band Code.org >75% FRL, percent of schools (p. 46)",
-                "value": 50,
-                "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-                "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-                "year": 2024
-              },
-              {
-                "label": "Students at public secondary and high schools, FRL band More than 75.0 percent, fall 2022",
-                "value": 2920133,
-                "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-                "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-                "year": 2023
+                "label": "NCES CCD 2023–24 school membership (ccd_sch_052_2324)",
+                "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_052_2324_l_1a_073124.zip"
               }
-            ]
+            ],
+            "notes": "Step 1. Lunch-eligible students at the matched CS-offering high schools: 4,231,134. Step 2. 4,231,134 ÷ 8,559,472 members at the 7,860 matched CS-offering high schools × 100 = 49.4322, rounded to 49.43%. Same 16,301 grade 9 to 12 schools and the same CS flag (SCH_COMPCLASSES_CSCI of 1 or more) as the sex shares, from the 2023–24 CRDC. Each school was joined by its 12-digit NCES school id (CRDC COMBOKEY = CCD NCESSCH) to the 2023–24 CCD lunch file (free lunch qualified plus reduced-price lunch qualified, Category Set A) and the CCD membership file (Education Unit Total). Of the 9,778 CS-offering schools, 7,860 were used: 265 had no CCD match, 1,613 had no reported lunch or membership count and 40 reported more lunch-eligible students than members, and these were left out. Of the 6,523 schools without CS, 4,607 were used (406 no match, 1,470 no count, 40 over). Arizona, Delaware, D.C., Illinois, Massachusetts, Oklahoma, Tennessee and West Virginia reported no lunch counts to CCD that year, and Ohio reported for about two-thirds of its schools, so those students are missing. Schools using community eligibility may count every student as eligible. Inside these matched schools, 51.28% of all students are lunch-eligible (5,595,395 ÷ 10,911,003), so CS-offering schools have a smaller low-income share than high schools overall. This is a different dataset from the baseline (53%, Code.org 2024 report), so it is not set beside it."
           },
           {
             "id": "offers-share-income-not-low-income",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering foundational CS",
+            "metric": "Share of public high school students who attend a school offering CS",
             "group": "income:not-low-income",
-            "value": 53.31,
+            "value": 50.57,
             "unit": "percent of stage population",
-            "display": "53.31%",
-            "data_year": "2024 report",
-            "year": 2024,
-            "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education; NCES Digest Table 216.60",
-            "source_short": "Code.org and NCES",
-            "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-            "verified": false,
-            "accessed": "2026-12-13",
-            "notes": "Code.org’s 2024 report gives high school access by the school’s share of students on free or reduced lunch (65%, 67%, 60% and 50% of schools from the lowest to the highest band, 43 states, p. 46) but not the number of low-income students at those schools. The estimate weights each band by NCES fall 2022 enrollment in public secondary and high schools (Digest Table 216.60) and sets the low-income share inside each band at the band midpoint (12.5%, 37.5%, 62.5% and 87.5%). The steps are 0 to 25.0 percent band 2,992,377 students x 65% = 1,945,045 at CS schools, x 12.5% low-income = 243,131; 25.1 to 50.0 percent band 5,015,634 students x 67% = 3,360,475 at CS schools, x 37.5% low-income = 1,260,178; 50.1 to 75.0 percent band 3,989,067 students x 60% = 2,393,440 at CS schools, x 62.5% low-income = 1,495,900; More than 75.0 percent band 2,920,133 students x 50% = 1,460,067 at CS schools, x 87.5% low-income = 1,277,558. Students at CS schools total 9,159,027 and low-income students among them total 4,276,767, so low-income students are 46.69% of students at CS-offering schools and students who are not low-income are the other 53.31%. The same midpoint method applied to all 14,917,211 students in these bands gives 48.96% low-income, so on this method low-income students are 2.27 points less represented at CS-offering schools than in high schools overall. Some caveats apply. Code.org’s band rates are shares of schools, cover only the 43 states that report lunch data and use band edges of <25%, 25–49%, 50–75% and >75%, while NCES uses 0–25.0, 25.1–50.0, 50.1–75.0 and over 75.0 percent for all 50 states and D.C. The 356,808 students (2.3%) at schools with missing lunch data are left out. Band midpoints are an assumption, and schools using community eligibility can report every student as eligible. Free or reduced lunch eligibility is an imperfect measure of family income.",
-            "estimate": "100 minus the estimated low-income share (46.69%), which weights Code.org’s 2024 share of high schools offering CS in each free or reduced lunch band by NCES enrollment in that band, with each band’s low-income share set at its midpoint, on the assumption that students in a band attend a CS-offering school at that band’s school offering rate.",
-            "estimate_inputs": [
+            "display": "50.57%",
+            "data_year": "2023–24",
+            "year": 2026,
+            "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC (CS flag), joined to NCES Common Core of Data 2023–24 school lunch eligibility and membership files",
+            "source_short": "CRDC and NCES CCD",
+            "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
+            "verified": true,
+            "accessed": "2026-12-14",
+            "derived": true,
+            "proxy": "Students not eligible for free or reduced-price lunch stand in for students who are not from low-income families.",
+            "also_uses": [
               {
-                "label": "High schools offering foundational CS, FRL band Code.org <25% FRL, percent of schools (p. 46)",
-                "value": 65,
-                "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-                "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-                "year": 2024
+                "label": "NCES CCD 2023–24 school lunch eligibility (ccd_sch_033_2324)",
+                "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_033_2324_l_1a_073124.zip"
               },
               {
-                "label": "Students at public secondary and high schools, FRL band 0 to 25.0 percent, fall 2022",
-                "value": 2992377,
-                "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-                "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-                "year": 2023
-              },
-              {
-                "label": "High schools offering foundational CS, FRL band Code.org 25–49% FRL, percent of schools (p. 46)",
-                "value": 67,
-                "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-                "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-                "year": 2024
-              },
-              {
-                "label": "Students at public secondary and high schools, FRL band 25.1 to 50.0 percent, fall 2022",
-                "value": 5015634,
-                "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-                "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-                "year": 2023
-              },
-              {
-                "label": "High schools offering foundational CS, FRL band Code.org 50–75% FRL, percent of schools (p. 46)",
-                "value": 60,
-                "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-                "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-                "year": 2024
-              },
-              {
-                "label": "Students at public secondary and high schools, FRL band 50.1 to 75.0 percent, fall 2022",
-                "value": 3989067,
-                "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-                "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-                "year": 2023
-              },
-              {
-                "label": "High schools offering foundational CS, FRL band Code.org >75% FRL, percent of schools (p. 46)",
-                "value": 50,
-                "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-                "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-                "year": 2024
-              },
-              {
-                "label": "Students at public secondary and high schools, FRL band More than 75.0 percent, fall 2022",
-                "value": 2920133,
-                "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-                "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-                "year": 2023
+                "label": "NCES CCD 2023–24 school membership (ccd_sch_052_2324)",
+                "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_052_2324_l_1a_073124.zip"
               }
-            ]
+            ],
+            "notes": "Step 1. Students not lunch-eligible at those schools: 8,559,472 − 4,231,134 = 4,328,338. Step 2. 4,328,338 ÷ 8,559,472 members at the 7,860 matched CS-offering high schools × 100 = 50.5678, rounded to 50.57%. Same 16,301 grade 9 to 12 schools and the same CS flag (SCH_COMPCLASSES_CSCI of 1 or more) as the sex shares, from the 2023–24 CRDC. Each school was joined by its 12-digit NCES school id (CRDC COMBOKEY = CCD NCESSCH) to the 2023–24 CCD lunch file (free lunch qualified plus reduced-price lunch qualified, Category Set A) and the CCD membership file (Education Unit Total). Of the 9,778 CS-offering schools, 7,860 were used: 265 had no CCD match, 1,613 had no reported lunch or membership count and 40 reported more lunch-eligible students than members, and these were left out. Of the 6,523 schools without CS, 4,607 were used (406 no match, 1,470 no count, 40 over). Arizona, Delaware, D.C., Illinois, Massachusetts, Oklahoma, Tennessee and West Virginia reported no lunch counts to CCD that year, and Ohio reported for about two-thirds of its schools, so those students are missing. Schools using community eligibility may count every student as eligible. Inside these matched schools, 51.28% of all students are lunch-eligible (5,595,395 ÷ 10,911,003), so CS-offering schools have a smaller low-income share than high schools overall. This is a different dataset from the baseline (53%, Code.org 2024 report), so it is not set beside it."
           }
         ]
       },
@@ -858,588 +735,96 @@
         {
           "id": "offers-gender-female",
           "stage": 1,
-          "metric": "Share of the group’s public high school students who attend a school that offers foundational CS",
+          "metric": "Share of the group’s public high school students who attend a school that offers CS",
           "group": "gender:female",
-          "value": 81.57,
+          "value": 77.54,
           "unit": "percent of previous stage",
-          "year": 2024,
-          "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education; NCES Digest Table 203.60",
-          "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-          "verified": false,
-          "notes": "No published access rate by sex was found. The all-student rate is the seven published race access rates (Code.org 2024, p. 44) weighted by each group’s share of grades 9–12 (NCES Digest Table 203.60, fall 2023). The products are 66 x 0.91, 92 x 5.54, 80 x 14.82, 80 x 29.65, 83 x 0.36, 82 x 44.32, 83 x 4.41. They sum to 8,157.49, and dividing by the shares’ total of 100.01 gives 81.57%. Girls are assumed to attend schools offering CS at this same rate.",
-          "source_short": "Code.org and NCES",
-          "display": "81.57%",
-          "data_year": "2024 report",
-          "accessed": "2026-12-13",
-          "estimate": "No published access rate by sex exists, so the site assumes girls and boys attend schools offering CS at the same rate as all students. That all-student rate (81.57%) comes from the published race access rates weighted by enrollment, so no gap can show.",
-          "estimate_inputs": [
-            {
-              "label": "American Indian or Alaska Native students’ access rate (p. 44)",
-              "value": 66,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "American Indian or Alaska Native students’ share of grades 9–12, fall 2023",
-              "value": 0.91,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Asian students’ access rate (p. 44)",
-              "value": 92,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Asian students’ share of grades 9–12, fall 2023",
-              "value": 5.54,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Black students’ access rate (p. 44)",
-              "value": 80,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Black students’ share of grades 9–12, fall 2023",
-              "value": 14.82,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Hispanic or Latino students’ access rate (p. 44)",
-              "value": 80,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Hispanic or Latino students’ share of grades 9–12, fall 2023",
-              "value": 29.65,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Native Hawaiian or Pacific Islander students’ access rate (p. 44)",
-              "value": 83,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Native Hawaiian or Pacific Islander students’ share of grades 9–12, fall 2023",
-              "value": 0.36,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "White students’ access rate (p. 44)",
-              "value": 82,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "White students’ share of grades 9–12, fall 2023",
-              "value": 44.32,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Two or more races students’ access rate (p. 44)",
-              "value": 83,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Two or more races students’ share of grades 9–12, fall 2023",
-              "value": 4.41,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            }
-          ],
-          "no_difference_assumed": true
+          "year": 2026,
+          "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC, School Computer Science, School Enrollment and School Characteristics tables",
+          "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
+          "verified": true,
+          "derived": true,
+          "source_short": "CRDC",
+          "display": "77.54%",
+          "data_year": "2023–24",
+          "accessed": "2026-12-14",
+          "notes": "Girls at high schools that offer CS (4,951,502) ÷ all girls at the 16,301 high schools (6,385,371) × 100 = 77.5445, rounded to 77.54%. Schools are the 16,301 public schools in the 50 states and D.C. whose CRDC grade flags (SCH_GRADE_G09 to SCH_GRADE_G12) show at least one of grades 9 to 12 and no grade below 9, so their whole enrollment is high school students. Justice facilities are left out. A school offers CS when SCH_COMPCLASSES_CSCI (number of computer science classes, School Computer Science table) is 1 or more; 9,778 schools did and 6,523 reported 0. Enrollment is TOT_ENR_F and TOT_ENR_M from the School Enrollment table, joined on COMBOKEY. The nonbinary column (TOT_ENR_X) adds to 0 for these schools. These are CRDC rates for any CS class, so they are lower than Code.org’s 81.57% rate for foundational CS and are not set beside it."
         },
         {
           "id": "offers-gender-male",
           "stage": 1,
-          "metric": "Share of the group’s public high school students who attend a school that offers foundational CS",
+          "metric": "Share of the group’s public high school students who attend a school that offers CS",
           "group": "gender:male",
-          "value": 81.57,
+          "value": 77.61,
           "unit": "percent of previous stage",
-          "year": 2024,
-          "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education; NCES Digest Table 203.60",
-          "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-          "verified": false,
-          "notes": "No published access rate by sex was found. The all-student rate is the seven published race access rates (Code.org 2024, p. 44) weighted by each group’s share of grades 9–12 (NCES Digest Table 203.60, fall 2023). The products are 66 x 0.91, 92 x 5.54, 80 x 14.82, 80 x 29.65, 83 x 0.36, 82 x 44.32, 83 x 4.41. They sum to 8,157.49, and dividing by the shares’ total of 100.01 gives 81.57%. Boys are assumed to attend schools offering CS at this same rate.",
-          "source_short": "Code.org and NCES",
-          "display": "81.57%",
-          "data_year": "2024 report",
-          "accessed": "2026-12-13",
-          "estimate": "No published access rate by sex exists, so the site assumes girls and boys attend schools offering CS at the same rate as all students. That all-student rate (81.57%) comes from the published race access rates weighted by enrollment, so no gap can show.",
-          "estimate_inputs": [
-            {
-              "label": "American Indian or Alaska Native students’ access rate (p. 44)",
-              "value": 66,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "American Indian or Alaska Native students’ share of grades 9–12, fall 2023",
-              "value": 0.91,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Asian students’ access rate (p. 44)",
-              "value": 92,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Asian students’ share of grades 9–12, fall 2023",
-              "value": 5.54,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Black students’ access rate (p. 44)",
-              "value": 80,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Black students’ share of grades 9–12, fall 2023",
-              "value": 14.82,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Hispanic or Latino students’ access rate (p. 44)",
-              "value": 80,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Hispanic or Latino students’ share of grades 9–12, fall 2023",
-              "value": 29.65,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Native Hawaiian or Pacific Islander students’ access rate (p. 44)",
-              "value": 83,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Native Hawaiian or Pacific Islander students’ share of grades 9–12, fall 2023",
-              "value": 0.36,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "White students’ access rate (p. 44)",
-              "value": 82,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "White students’ share of grades 9–12, fall 2023",
-              "value": 44.32,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Two or more races students’ access rate (p. 44)",
-              "value": 83,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Two or more races students’ share of grades 9–12, fall 2023",
-              "value": 4.41,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            }
-          ],
-          "no_difference_assumed": true
+          "year": 2026,
+          "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC, School Computer Science, School Enrollment and School Characteristics tables",
+          "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
+          "verified": true,
+          "derived": true,
+          "source_short": "CRDC",
+          "display": "77.61%",
+          "data_year": "2023–24",
+          "accessed": "2026-12-14",
+          "notes": "Boys at high schools that offer CS (5,224,277) ÷ all boys at the 16,301 high schools (6,731,089) × 100 = 77.6141, rounded to 77.61%. Schools are the 16,301 public schools in the 50 states and D.C. whose CRDC grade flags (SCH_GRADE_G09 to SCH_GRADE_G12) show at least one of grades 9 to 12 and no grade below 9, so their whole enrollment is high school students. Justice facilities are left out. A school offers CS when SCH_COMPCLASSES_CSCI (number of computer science classes, School Computer Science table) is 1 or more; 9,778 schools did and 6,523 reported 0. Enrollment is TOT_ENR_F and TOT_ENR_M from the School Enrollment table, joined on COMBOKEY. The nonbinary column (TOT_ENR_X) adds to 0 for these schools. These are CRDC rates for any CS class, so they are lower than Code.org’s 81.57% rate for foundational CS and are not set beside it."
         },
         {
           "id": "offers-income-low-income",
           "stage": 1,
-          "metric": "Share of the group’s public high school students who attend a school that offers foundational CS",
+          "metric": "Share of the group’s public high school students who attend a school that offers CS",
           "group": "income:low-income",
-          "value": 77.8,
+          "value": 75.62,
           "unit": "percent of previous stage",
-          "year": 2024,
-          "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education; NCES Digest Tables 203.60 and 216.60",
-          "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-          "verified": false,
-          "notes": "Weighting each band’s school offering rate by the estimated low-income students in that band (enrollment x midpoint) gives 58.56%, against 61.4% for all students in the bands. Those are school-level rates, which run lower than student-level rates because smaller high schools are less likely to offer CS (Code.org 2024). Multiplying by 1.3285 (the all-student rate of 81.57% divided by 61.4%) puts the figure on the student-level scale, giving 77.8%. The all-student rate is the seven published race access rates (Code.org 2024, p. 44) weighted by each group’s share of grades 9–12 (NCES Digest Table 203.60, fall 2023). The products are 66 x 0.91, 92 x 5.54, 80 x 14.82, 80 x 29.65, 83 x 0.36, 82 x 44.32, 83 x 4.41. They sum to 8,157.49, and dividing by the shares’ total of 100.01 gives 81.57%. Some caveats apply. Code.org’s band rates are shares of schools, cover only the 43 states that report lunch data and use band edges of <25%, 25–49%, 50–75% and >75%, while NCES uses 0–25.0, 25.1–50.0, 50.1–75.0 and over 75.0 percent for all 50 states and D.C. The 356,808 students (2.3%) at schools with missing lunch data are left out. Band midpoints are an assumption, and schools using community eligibility can report every student as eligible. Free or reduced lunch eligibility is an imperfect measure of family income.",
-          "source_short": "Code.org and NCES",
-          "display": "77.8%",
-          "data_year": "2024 report",
-          "accessed": "2026-12-13",
-          "estimate": "Code.org’s school offering rates by free or reduced lunch band, weighted by the low-income students in each band (NCES enrollment times the band midpoint) and scaled so all students match the 81.57% student rate from the race access rates, on the assumption that the gap between school and student rates is the same in every band.",
-          "estimate_inputs": [
+          "year": 2026,
+          "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC (CS flag), joined to NCES Common Core of Data 2023–24 school lunch eligibility and membership files",
+          "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
+          "verified": true,
+          "derived": true,
+          "proxy": "Students eligible for free or reduced-price lunch stand in for students from low-income families.",
+          "source_short": "CRDC and NCES CCD",
+          "display": "75.62%",
+          "data_year": "2023–24",
+          "accessed": "2026-12-14",
+          "also_uses": [
             {
-              "label": "High schools offering foundational CS, FRL band Code.org <25% FRL, percent of schools (p. 46)",
-              "value": 65,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
+              "label": "NCES CCD 2023–24 school lunch eligibility (ccd_sch_033_2324)",
+              "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_033_2324_l_1a_073124.zip"
             },
             {
-              "label": "Students at public secondary and high schools, FRL band 0 to 25.0 percent, fall 2022",
-              "value": 2992377,
-              "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-              "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-              "year": 2023
-            },
-            {
-              "label": "High schools offering foundational CS, FRL band Code.org 25–49% FRL, percent of schools (p. 46)",
-              "value": 67,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Students at public secondary and high schools, FRL band 25.1 to 50.0 percent, fall 2022",
-              "value": 5015634,
-              "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-              "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-              "year": 2023
-            },
-            {
-              "label": "High schools offering foundational CS, FRL band Code.org 50–75% FRL, percent of schools (p. 46)",
-              "value": 60,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Students at public secondary and high schools, FRL band 50.1 to 75.0 percent, fall 2022",
-              "value": 3989067,
-              "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-              "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-              "year": 2023
-            },
-            {
-              "label": "High schools offering foundational CS, FRL band Code.org >75% FRL, percent of schools (p. 46)",
-              "value": 50,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Students at public secondary and high schools, FRL band More than 75.0 percent, fall 2022",
-              "value": 2920133,
-              "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-              "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-              "year": 2023
-            },
-            {
-              "label": "American Indian or Alaska Native students’ access rate (p. 44)",
-              "value": 66,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "American Indian or Alaska Native students’ share of grades 9–12, fall 2023",
-              "value": 0.91,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Asian students’ access rate (p. 44)",
-              "value": 92,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Asian students’ share of grades 9–12, fall 2023",
-              "value": 5.54,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Black students’ access rate (p. 44)",
-              "value": 80,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Black students’ share of grades 9–12, fall 2023",
-              "value": 14.82,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Hispanic or Latino students’ access rate (p. 44)",
-              "value": 80,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Hispanic or Latino students’ share of grades 9–12, fall 2023",
-              "value": 29.65,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Native Hawaiian or Pacific Islander students’ access rate (p. 44)",
-              "value": 83,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Native Hawaiian or Pacific Islander students’ share of grades 9–12, fall 2023",
-              "value": 0.36,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "White students’ access rate (p. 44)",
-              "value": 82,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "White students’ share of grades 9–12, fall 2023",
-              "value": 44.32,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Two or more races students’ access rate (p. 44)",
-              "value": 83,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Two or more races students’ share of grades 9–12, fall 2023",
-              "value": 4.41,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
+              "label": "NCES CCD 2023–24 school membership (ccd_sch_052_2324)",
+              "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_052_2324_l_1a_073124.zip"
             }
-          ]
+          ],
+          "notes": "Lunch-eligible students: 4,231,134 at CS-offering schools ÷ 5,595,395 at all 12,467 matched high schools × 100 = 75.6181, rounded to 75.62%. Same 16,301 grade 9 to 12 schools and the same CS flag (SCH_COMPCLASSES_CSCI of 1 or more) as the sex shares, from the 2023–24 CRDC. Each school was joined by its 12-digit NCES school id (CRDC COMBOKEY = CCD NCESSCH) to the 2023–24 CCD lunch file (free lunch qualified plus reduced-price lunch qualified, Category Set A) and the CCD membership file (Education Unit Total). Of the 9,778 CS-offering schools, 7,860 were used: 265 had no CCD match, 1,613 had no reported lunch or membership count and 40 reported more lunch-eligible students than members, and these were left out. Of the 6,523 schools without CS, 4,607 were used (406 no match, 1,470 no count, 40 over). Arizona, Delaware, D.C., Illinois, Massachusetts, Oklahoma, Tennessee and West Virginia reported no lunch counts to CCD that year, and Ohio reported for about two-thirds of its schools, so those students are missing. Schools using community eligibility may count every student as eligible. Inside these matched schools, 51.28% of all students are lunch-eligible (5,595,395 ÷ 10,911,003), so CS-offering schools have a smaller low-income share than high schools overall. This is a different dataset from the baseline (53%, Code.org 2024 report), so it is not set beside it."
         },
         {
           "id": "offers-income-not-low-income",
           "stage": 1,
-          "metric": "Share of the group’s public high school students who attend a school that offers foundational CS",
+          "metric": "Share of the group’s public high school students who attend a school that offers CS",
           "group": "income:not-low-income",
-          "value": 85.18,
+          "value": 81.43,
           "unit": "percent of previous stage",
-          "year": 2024,
-          "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education; NCES Digest Tables 203.60 and 216.60",
-          "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-          "verified": false,
-          "notes": "Weighting each band’s school offering rate by the estimated students who are not low-income in that band (enrollment x (100 minus midpoint)) gives 64.12%, against 61.4% for all students in the bands. Those are school-level rates, which run lower than student-level rates because smaller high schools are less likely to offer CS (Code.org 2024). Multiplying by 1.3285 (the all-student rate of 81.57% divided by 61.4%) puts the figure on the student-level scale, giving 85.18%. The all-student rate is the seven published race access rates (Code.org 2024, p. 44) weighted by each group’s share of grades 9–12 (NCES Digest Table 203.60, fall 2023). The products are 66 x 0.91, 92 x 5.54, 80 x 14.82, 80 x 29.65, 83 x 0.36, 82 x 44.32, 83 x 4.41. They sum to 8,157.49, and dividing by the shares’ total of 100.01 gives 81.57%. Some caveats apply. Code.org’s band rates are shares of schools, cover only the 43 states that report lunch data and use band edges of <25%, 25–49%, 50–75% and >75%, while NCES uses 0–25.0, 25.1–50.0, 50.1–75.0 and over 75.0 percent for all 50 states and D.C. The 356,808 students (2.3%) at schools with missing lunch data are left out. Band midpoints are an assumption, and schools using community eligibility can report every student as eligible. Free or reduced lunch eligibility is an imperfect measure of family income.",
-          "source_short": "Code.org and NCES",
-          "display": "85.18%",
-          "data_year": "2024 report",
-          "accessed": "2026-12-13",
-          "estimate": "Code.org’s school offering rates by free or reduced lunch band, weighted by the students who are not low-income in each band (NCES enrollment times the band midpoint) and scaled so all students match the 81.57% student rate from the race access rates, on the assumption that the gap between school and student rates is the same in every band.",
-          "estimate_inputs": [
+          "year": 2026,
+          "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC (CS flag), joined to NCES Common Core of Data 2023–24 school lunch eligibility and membership files",
+          "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
+          "verified": true,
+          "derived": true,
+          "proxy": "Students not eligible for free or reduced-price lunch stand in for students who are not from low-income families.",
+          "source_short": "CRDC and NCES CCD",
+          "display": "81.43%",
+          "data_year": "2023–24",
+          "accessed": "2026-12-14",
+          "also_uses": [
             {
-              "label": "High schools offering foundational CS, FRL band Code.org <25% FRL, percent of schools (p. 46)",
-              "value": 65,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
+              "label": "NCES CCD 2023–24 school lunch eligibility (ccd_sch_033_2324)",
+              "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_033_2324_l_1a_073124.zip"
             },
             {
-              "label": "Students at public secondary and high schools, FRL band 0 to 25.0 percent, fall 2022",
-              "value": 2992377,
-              "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-              "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-              "year": 2023
-            },
-            {
-              "label": "High schools offering foundational CS, FRL band Code.org 25–49% FRL, percent of schools (p. 46)",
-              "value": 67,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Students at public secondary and high schools, FRL band 25.1 to 50.0 percent, fall 2022",
-              "value": 5015634,
-              "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-              "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-              "year": 2023
-            },
-            {
-              "label": "High schools offering foundational CS, FRL band Code.org 50–75% FRL, percent of schools (p. 46)",
-              "value": 60,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Students at public secondary and high schools, FRL band 50.1 to 75.0 percent, fall 2022",
-              "value": 3989067,
-              "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-              "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-              "year": 2023
-            },
-            {
-              "label": "High schools offering foundational CS, FRL band Code.org >75% FRL, percent of schools (p. 46)",
-              "value": 50,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Students at public secondary and high schools, FRL band More than 75.0 percent, fall 2022",
-              "value": 2920133,
-              "source": "NCES, Digest of Education Statistics 2023, Table 216.60",
-              "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp",
-              "year": 2023
-            },
-            {
-              "label": "American Indian or Alaska Native students’ access rate (p. 44)",
-              "value": 66,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "American Indian or Alaska Native students’ share of grades 9–12, fall 2023",
-              "value": 0.91,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Asian students’ access rate (p. 44)",
-              "value": 92,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Asian students’ share of grades 9–12, fall 2023",
-              "value": 5.54,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Black students’ access rate (p. 44)",
-              "value": 80,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Black students’ share of grades 9–12, fall 2023",
-              "value": 14.82,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Hispanic or Latino students’ access rate (p. 44)",
-              "value": 80,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Hispanic or Latino students’ share of grades 9–12, fall 2023",
-              "value": 29.65,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Native Hawaiian or Pacific Islander students’ access rate (p. 44)",
-              "value": 83,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Native Hawaiian or Pacific Islander students’ share of grades 9–12, fall 2023",
-              "value": 0.36,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "White students’ access rate (p. 44)",
-              "value": 82,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "White students’ share of grades 9–12, fall 2023",
-              "value": 44.32,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
-            },
-            {
-              "label": "Two or more races students’ access rate (p. 44)",
-              "value": 83,
-              "source": "Code.org, CSTA and ECEP Alliance, 2024 State of Computer Science Education",
-              "url": "https://drive.google.com/file/d/1iXkNx3m80BcHC_5GghjPrppf47EDmpiC/view?usp=sharing",
-              "year": 2024
-            },
-            {
-              "label": "Two or more races students’ share of grades 9–12, fall 2023",
-              "value": 4.41,
-              "source": "NCES, Digest of Education Statistics 2024, Table 203.60",
-              "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
-              "year": 2024
+              "label": "NCES CCD 2023–24 school membership (ccd_sch_052_2324)",
+              "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_052_2324_l_1a_073124.zip"
             }
-          ]
+          ],
+          "notes": "Students not lunch-eligible (10,911,003 − 5,595,395 = 5,315,608 at all matched schools): 4,328,338 at CS-offering schools ÷ 5,315,608 at all 12,467 matched high schools × 100 = 81.4270, rounded to 81.43%. Same 16,301 grade 9 to 12 schools and the same CS flag (SCH_COMPCLASSES_CSCI of 1 or more) as the sex shares, from the 2023–24 CRDC. Each school was joined by its 12-digit NCES school id (CRDC COMBOKEY = CCD NCESSCH) to the 2023–24 CCD lunch file (free lunch qualified plus reduced-price lunch qualified, Category Set A) and the CCD membership file (Education Unit Total). Of the 9,778 CS-offering schools, 7,860 were used: 265 had no CCD match, 1,613 had no reported lunch or membership count and 40 reported more lunch-eligible students than members, and these were left out. Of the 6,523 schools without CS, 4,607 were used (406 no match, 1,470 no count, 40 over). Arizona, Delaware, D.C., Illinois, Massachusetts, Oklahoma, Tennessee and West Virginia reported no lunch counts to CCD that year, and Ohio reported for about two-thirds of its schools, so those students are missing. Schools using community eligibility may count every student as eligible. Inside these matched schools, 51.28% of all students are lunch-eligible (5,595,395 ÷ 10,911,003), so CS-offering schools have a smaller low-income share than high schools overall. This is a different dataset from the baseline (53%, Code.org 2024 report), so it is not set beside it."
         }
       ]
     },
@@ -1867,8 +1252,8 @@
         "ipeds"
       ],
       "has_periods": true,
-      "population": "First-time students at matched four-year colleges (fall 2023 before, fall 2024 after; income for full-time first-time students at all four-year colleges, with fall 2024 estimated from fall 2023)",
-      "metric": "First-time students at matched four-year colleges (fall 2023 before, fall 2024 after; income for full-time students, with fall 2024 estimated from fall 2023)",
+      "population": "First-time students at matched four-year colleges (fall 2023 before, fall 2024 after; income for full-time students in fall 2023 only)",
+      "metric": "First-time students at matched four-year colleges (fall 2023 before, fall 2024 after; income for full-time students in fall 2023 only)",
       "values": {
         "before": [
           {
@@ -2216,77 +1601,16 @@
             "data_year": "Fall 2024",
             "source_short": "NCES IPEDS via Urban Institute",
             "accessed": "2026-11-25"
-          },
-          {
-            "id": "college-share-2024-income-low-income",
-            "stage": 4,
-            "metric": "Share of full-time first-time undergraduates at four-year colleges awarded a Pell grant",
-            "group": "income:low-income",
-            "value": 36.78,
-            "unit": "percent of stage population",
-            "display": "36.78%",
-            "data_year": "Fall 2024",
-            "year": 2025,
-            "source": "NCES IPEDS Student Financial Aid, 2023–24 (SFA2324, provisional release), with the IPEDS 2023 institutional directory (HD2023)",
-            "source_short": "NCES IPEDS",
-            "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
-            "verified": false,
-            "accessed": "2026-12-13",
-            "notes": "IPEDS has not released Pell grant counts for students who started in fall 2024. On Dec 13, 2026 the IPEDS data files page listed Student Financial Aid only through 2023–24, and SFA2425.zip was not found. The estimate carries forward fall 2023, when 669,967 of 1,821,688 full-time first-time undergraduates at 2,180 four-year Title IV colleges in the 50 states and D.C. were awarded a Pell grant (669,967 / 1,821,688 = 36.78%). Pell receipt stands in for low income. Because the fall 2023 value is reused, this figure shows no change after the SFFA ruling by construction and says nothing about the rollback. Replace it when SFA2425 is published.",
-            "estimate": "The fall 2023 share of full-time first-time students at four-year colleges awarded a Pell grant (standing in for low-income students), on the assumption that it held steady in fall 2024, so it shows no change by construction.",
-            "estimate_inputs": [
-              {
-                "label": "Full-time first-time undergraduates awarded Pell grants, 2023–24 (PGRNT_N, summed)",
-                "value": 669967,
-                "source": "NCES IPEDS Student Financial Aid, 2023–24 (SFA2324, provisional release)",
-                "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
-                "year": 2025
-              },
-              {
-                "label": "Full-time first-time degree or certificate seeking undergraduates, 2023–24 financial aid cohort (SCUGFFN, summed)",
-                "value": 1821688,
-                "source": "NCES IPEDS Student Financial Aid, 2023–24 (SFA2324, provisional release)",
-                "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
-                "year": 2025
-              }
-            ]
-          },
-          {
-            "id": "college-share-2024-income-not-low-income",
-            "stage": 4,
-            "metric": "Share of full-time first-time undergraduates at four-year colleges awarded a Pell grant",
-            "group": "income:not-low-income",
-            "value": 63.22,
-            "unit": "percent of stage population",
-            "display": "63.22%",
-            "data_year": "Fall 2024",
-            "year": 2025,
-            "source": "NCES IPEDS Student Financial Aid, 2023–24 (SFA2324, provisional release), with the IPEDS 2023 institutional directory (HD2023)",
-            "source_short": "NCES IPEDS",
-            "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
-            "verified": false,
-            "accessed": "2026-12-13",
-            "notes": "IPEDS has not released Pell grant counts for students who started in fall 2024. On Dec 13, 2026 the IPEDS data files page listed Student Financial Aid only through 2023–24, and SFA2425.zip was not found. The estimate carries forward fall 2023, when 1,151,721 of 1,821,688 full-time first-time undergraduates at 2,180 four-year Title IV colleges in the 50 states and D.C. were not awarded a Pell grant (1,151,721 / 1,821,688 = 63.22%). Pell receipt stands in for low income. Because the fall 2023 value is reused, this figure shows no change after the SFFA ruling by construction and says nothing about the rollback. Replace it when SFA2425 is published.",
-            "estimate": "The fall 2023 share of full-time first-time students at four-year colleges not awarded a Pell grant (standing in for students who are not low-income), on the assumption that it held steady in fall 2024, so it shows no change by construction.",
-            "estimate_inputs": [
-              {
-                "label": "Full-time first-time undergraduates awarded Pell grants, 2023–24 (PGRNT_N, summed)",
-                "value": 669967,
-                "source": "NCES IPEDS Student Financial Aid, 2023–24 (SFA2324, provisional release)",
-                "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
-                "year": 2025
-              },
-              {
-                "label": "Full-time first-time degree or certificate seeking undergraduates, 2023–24 financial aid cohort (SCUGFFN, summed)",
-                "value": 1821688,
-                "source": "NCES IPEDS Student Financial Aid, 2023–24 (SFA2324, provisional release)",
-                "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
-                "year": 2025
-              }
-            ]
           }
         ]
-      }
+      },
+      "no_source": [
+        {
+          "dimension": "income",
+          "period": "after",
+          "text": "No source reports Pell grants for students who started in fall 2024 yet. IPEDS has not published its 2024–25 aid file."
+        }
+      ]
     },
     {
       "id": "stage-5",
@@ -2505,11 +1829,11 @@
       "file": "stage-6-hired.html",
       "datasets": [
         "ncses",
-        "taulbee"
+        "nscg"
       ],
       "has_periods": false,
-      "population": "College-educated computer and mathematical scientists younger than 76 (2023 survey)",
-      "metric": "College-educated computer and mathematical scientists younger than 76 (2023 survey)",
+      "population": "College-educated computer and mathematical scientists younger than 76 (2023 survey; income through parents’ education)",
+      "metric": "College-educated computer and mathematical scientists younger than 76 (2023 survey; income through parents’ education)",
       "values": {
         "current": [
           {
@@ -2679,68 +2003,38 @@
             "stage": 6,
             "metric": "Share of college-educated computer and mathematical scientists",
             "group": "income:low-income",
-            "value": 25.25,
+            "value": 35.83,
             "unit": "percent of stage population",
-            "display": "25.25%",
-            "data_year": "2023–24 academic year",
-            "year": 2024,
-            "source": "Computing Research Association, Taulbee Survey 2024",
-            "source_short": "CRA Taulbee",
-            "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html",
-            "verified": false,
-            "accessed": "2026-12-13",
-            "estimate": "Assumes college-educated computing workers grew up in low-income families at the same rate as today’s computing majors receive Pell grants, using 27,591 Pell recipients out of 109,290 undergraduate majors in 69 U.S. PhD-granting computing departments in 2023–24. It reuses the stage 5 figure, so it matches stage 5 by construction and cannot show any change between degree and job. The 2023–24 year is the year of that input, not of the workforce survey.",
-            "estimate_inputs": [
-              {
-                "label": "Undergraduate computing majors receiving Pell grants, 69 reporting U.S. departments, 2023–24",
-                "value": 27591,
-                "source": "Siek and Batten, Taulbee Survey 2024, Table 2b",
-                "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html",
-                "year": 2024
-              },
-              {
-                "label": "Total undergraduate enrollment in those 69 departments, 2023–24",
-                "value": 109290,
-                "source": "Siek and Batten, Taulbee Survey 2024, Table 2b",
-                "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html",
-                "year": 2024
-              }
-            ],
-            "notes": "Step 1. 27,591 ÷ 109,290 = 0.252457. Step 2. × 100 = 25.2457, rounded to 25.25%. Taulbee Survey 2024, Table 2b (Undergraduate majors with Pell Grants and First Generation status): Pell Grant, 69 departments reporting, total enrollment 109,290, students with status 27,591, 25.2%. The survey covers PhD-granting computer science, computer engineering and information departments that chose to respond, so it leans toward research universities. Pell status is for one academic year and undercounts students who were ever low-income. The same table reports 20.2% first-generation (29,081 of 143,637 in 84 departments), a related measure not used here. No federal survey of college-educated workers reports the income of the family a worker grew up in, and NSF Table 5-3 gives father’s and mother’s education only separately and only by broad field, so a first-generation share of computing workers cannot be computed from it."
+            "display": "35.83%",
+            "data_year": "2023 National Survey of College Graduates",
+            "year": 2025,
+            "source": "NCSES, National Survey of College Graduates 2023, public use microdata file",
+            "source_short": "NSF NCSES (NSCG 2023 microdata)",
+            "url": "https://ncses.nsf.gov/822/assets/0/files/college_grads_2023.zip",
+            "verified": true,
+            "accessed": "2026-12-14",
+            "derived": true,
+            "proxy": "Workers whose parents never finished a bachelor’s degree (first-generation college graduates) stand in for workers who grew up in low-income families.",
+            "notes": "Step 1. Weighted first-generation computer and mathematical scientists: 1,613,461. Step 2. Workers with a known answer: 1,613,461 + 2,889,517 = 4,502,978. Step 3. 1,613,461 ÷ 4,502,978 × 100 = 35.8310, rounded to 35.83%. Weighted with the final survey weight WTSURVY over the 10,426 respondents whose principal job is in the major group Computer and mathematical scientists (N2OCPRMG = 1), weighted total 4,573,412, which matches the 4,573,000 in NSF 25-322 Table 2-1. First-generation means neither parent finished a bachelor’s degree: EDDAD and EDMOM both 1 to 3 (less than high school, high school, some college or a 2-year degree), or one of them 1 to 3 and the other not applicable. Continuing-generation means at least one parent has a bachelor’s or higher (code 4 to 7). 70,434 weighted workers (143 respondents) with neither parent’s education known are left out. Unweighted, 3,619 are first-generation and 6,664 continuing-generation. Caveats. Parents’ education describes the family a worker grew up in, often decades ago, and it is not family income. It is a different measure from the one-year Pell share at stage 5 (Taulbee), so the two stages are not set side by side as a change. Among all employed college graduates in the same survey, 44.38% are first-generation."
           },
           {
             "id": "hired-share-income-not-low-income",
             "stage": 6,
             "metric": "Share of college-educated computer and mathematical scientists",
             "group": "income:not-low-income",
-            "value": 74.75,
+            "value": 64.17,
             "unit": "percent of stage population",
-            "display": "74.75%",
-            "data_year": "2023–24 academic year",
-            "year": 2024,
-            "source": "Computing Research Association, Taulbee Survey 2024",
-            "source_short": "CRA Taulbee",
-            "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html",
-            "verified": false,
-            "accessed": "2026-12-13",
-            "estimate": "Assumes college-educated computing workers grew up outside low-income families at the same rate as today’s computing majors do not receive Pell grants, taking 100 minus the 25.25% Pell share of 109,290 undergraduate majors in 69 U.S. PhD-granting computing departments in 2023–24. It reuses the stage 5 figure, so it matches stage 5 by construction and cannot show any change between degree and job. The 2023–24 year is the year of that input, not of the workforce survey.",
-            "estimate_inputs": [
-              {
-                "label": "Undergraduate computing majors receiving Pell grants, 69 reporting U.S. departments, 2023–24",
-                "value": 27591,
-                "source": "Siek and Batten, Taulbee Survey 2024, Table 2b",
-                "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html",
-                "year": 2024
-              },
-              {
-                "label": "Total undergraduate enrollment in those 69 departments, 2023–24",
-                "value": 109290,
-                "source": "Siek and Batten, Taulbee Survey 2024, Table 2b",
-                "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html",
-                "year": 2024
-              }
-            ],
-            "notes": "Step 1. 109,290 − 27,591 = 81,699 majors without a Pell grant. Step 2. 81,699 ÷ 109,290 × 100 = 74.7543, rounded to 74.75% (the same as 100 − 25.25). Taulbee Survey 2024, Table 2b (Undergraduate majors with Pell Grants and First Generation status): Pell Grant, 69 departments reporting, total enrollment 109,290, students with status 27,591, 25.2%. The survey covers PhD-granting computer science, computer engineering and information departments that chose to respond, so it leans toward research universities. Pell status is for one academic year and undercounts students who were ever low-income. The same table reports 20.2% first-generation (29,081 of 143,637 in 84 departments), a related measure not used here. No federal survey of college-educated workers reports the income of the family a worker grew up in, and NSF Table 5-3 gives father’s and mother’s education only separately and only by broad field, so a first-generation share of computing workers cannot be computed from it."
+            "display": "64.17%",
+            "data_year": "2023 National Survey of College Graduates",
+            "year": 2025,
+            "source": "NCSES, National Survey of College Graduates 2023, public use microdata file",
+            "source_short": "NSF NCSES (NSCG 2023 microdata)",
+            "url": "https://ncses.nsf.gov/822/assets/0/files/college_grads_2023.zip",
+            "verified": true,
+            "accessed": "2026-12-14",
+            "derived": true,
+            "proxy": "Workers with at least one parent who finished a bachelor’s degree stand in for workers who did not grow up in low-income families.",
+            "notes": "Step 1. Weighted continuing-generation computer and mathematical scientists: 2,889,517. Step 2. Workers with a known answer: 1,613,461 + 2,889,517 = 4,502,978. Step 3. 2,889,517 ÷ 4,502,978 × 100 = 64.1690, rounded to 64.17%. Weighted with the final survey weight WTSURVY over the 10,426 respondents whose principal job is in the major group Computer and mathematical scientists (N2OCPRMG = 1), weighted total 4,573,412, which matches the 4,573,000 in NSF 25-322 Table 2-1. First-generation means neither parent finished a bachelor’s degree: EDDAD and EDMOM both 1 to 3 (less than high school, high school, some college or a 2-year degree), or one of them 1 to 3 and the other not applicable. Continuing-generation means at least one parent has a bachelor’s or higher (code 4 to 7). 70,434 weighted workers (143 respondents) with neither parent’s education known are left out. Unweighted, 3,619 are first-generation and 6,664 continuing-generation. Caveats. Parents’ education describes the family a worker grew up in, often decades ago, and it is not family income. It is a different measure from the one-year Pell share at stage 5 (Taulbee), so the two stages are not set side by side as a change. Among all employed college graduates in the same survey, 44.38% are first-generation."
           }
         ]
       }

@@ -5,7 +5,7 @@
 // panel itself only cites the stage's source.
 import { esc } from '../../lib/render.js';
 import { slideDeck } from '../../lib/slides.js';
-import { comparableDimensions, baselineRecords, scaleMax } from '../pipeline/representation.js';
+import { comparableDimensions, baselineRecords, scaleMax, hasEstimates } from '../pipeline/representation.js';
 import { renderStagePanel, findStage, estimateLegendItem } from '../pipeline/stage-panel.js';
 
 function baselineSource(pipeline, dimensionId) {
@@ -15,13 +15,13 @@ function baselineSource(pipeline, dimensionId) {
     .join('; ');
 }
 
-const legend = `<ul class="gv-legend" aria-label="How to read each panel">
+const legend = (pipeline) => `<ul class="gv-legend" aria-label="How to read each panel">
     <li><i class="k-dot" aria-hidden="true"></i>Share of the people at this stage</li>
     <li><i class="k-base" aria-hidden="true"></i>Share of all public high school students</li>
     <li><i class="k-dot k-below" aria-hidden="true"></i>Below its high school share</li>
     <li><i class="k-dot k-hollow" aria-hidden="true"></i>Derived from more than one published figure</li>
     <li><span class="gv-flag gv-flag-proxy">Proxy</span><span>Measures something close instead. The note says what.</span></li>
-    ${estimateLegendItem}
+    ${hasEstimates(pipeline) ? estimateLegendItem : ''}
   </ul>`;
 
 // One slide per group type (race, gender, income), so each card holds one idea.
@@ -43,7 +43,7 @@ export function gapPanels(pipeline, n, { idPrefix = `wt${n}`, headingLevel = 3 }
   });
   return `<div class="wt-gap">
     <p class="wt-gap-lead">Who is at stage ${esc(stage.n)}, compared with all public high school students. This stage counts its own group of people in its own year.</p>
-    ${legend}
+    ${legend(pipeline)}
     ${slideDeck({ label: `Stage ${stage.n} by group type`, slides, className: 'wt-gap-deck', labelPrefix: 'Group type' })}
   </div>`;
 }

@@ -15,7 +15,6 @@ import { stageModel, scaleMax, trackPos } from './representation.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const badge = '<span class="badge-ph">Placeholder data</span>';
 const estBadge = '<span class="badge-est">Estimate</span>';
 const pct = (n) => `${n.toFixed(2)}%`;
 
@@ -36,25 +35,14 @@ function track(row, max) {
   }<span class="gv-dot${row.derived ? ' is-derived' : ''}${row.estimate ? ' is-estimate' : ''}" style="left:${pct(dot)}"></span></div>`;
 }
 
+// A group with no figure is left out, never shown as a gap or a placeholder.
 function rowHtml(row, max) {
-  if (row.missing) {
-    return `<li class="gv-row is-missing">
-      <div class="gv-line"><span class="gv-name">${esc(row.group.label)}</span><span class="gv-val gv-none">No figure</span></div>
-      <p class="gv-cmp">${esc(row.gap ?? 'No published figure for this group at this stage.')}</p>
-      ${badge}
-    </li>`;
-  }
+  if (row.missing) return '';
   const flags = [
     row.derived ? '<span class="gv-flag">Derived</span>' : '',
     row.proxy ? '<span class="gv-flag gv-flag-proxy">Proxy</span>' : '',
     row.estimate ? estBadge : '',
   ].join('');
-  if (row.record?.no_difference_assumed === true) {
-    return `<li class="gv-row is-none is-estimate">
-      <div class="gv-line"><span class="gv-name">${esc(row.group.label)}</span><span class="gv-val">${flags}<b>No difference assumed</b></span></div>
-      <p class="gv-est"><span class="visually-hidden">How it was estimated: </span>${esc(row.estimate)} <a href="sources.html#est-${esc(row.record.id)}">See the inputs</a></p>
-    </li>`;
-  }
   return `<li class="gv-row is-${row.direction ?? 'none'}${row.estimate ? ' is-estimate' : ''}">
       <div class="gv-line"><span class="gv-name">${esc(row.group.label)}</span><span class="gv-val">${flags}<b>${esc(row.display)}</b></span></div>
       ${track(row, max)}
@@ -74,7 +62,7 @@ export function renderStagePanel(pipeline, stageRef, dimensionId, options = {}) 
 
   const periods = model.periods.map((p) => `
     ${p.label ? `<h${h + 1} class="gv-period">${esc(p.label)}${p.years.length ? ` <span>${esc(p.years.join(' and '))}</span>` : ''}</h${h + 1}>` : ''}
-    <ul class="gv-rows">${p.rows.map((row) => rowHtml(row, max)).join('')}</ul>`).join('');
+    ${p.noSource ? `<p class="gv-cmp gv-nosource">${esc(p.noSource)}</p>` : `<ul class="gv-rows">${p.rows.map((row) => rowHtml(row, max)).join('')}</ul>`}`).join('');
 
   const sources = model.sources.map((r) =>
     `<a href="${esc(r.url)}" rel="noopener" target="_blank">${esc(r.source_short ?? r.source)}, ${esc(r.data_year ?? r.year)}</a>`);
@@ -87,6 +75,6 @@ export function renderStagePanel(pipeline, stageRef, dimensionId, options = {}) 
       <p class="gv-year"><span class="label">Year</span> ${model.years.length ? esc(model.years.join(' and ')) : 'No published figure'}</p>
     </header>
     ${periods}
-    <p class="chart-src gv-src">${sources.length ? `<span>Source${sources.length > 1 ? 's' : ''}: ${sources.join('; ')}</span>` : '<span>No verified source for this group type yet.</span>'}</p>
+    <p class="chart-src gv-src">${sources.length ? `<span>Source${sources.length > 1 ? 's' : ''}: ${sources.join('; ')}</span>` : '<span>No source reports this group type at this stage.</span>'}</p>
   </article>`;
 }

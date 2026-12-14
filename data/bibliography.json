@@ -642,6 +642,36 @@
       "apa": "Mulhern, C. (2023). Beyond teachers: Estimating individual school counselors’ effects on educational attainment. *American Economic Review, 113*(11), 2846–2893. https://doi.org/10.1257/aer.20200847",
       "url": "https://doi.org/10.1257/aer.20200847",
       "type": "primary"
+    },
+    {
+      "kind": "dataset",
+      "apa": "National Center for Education Statistics. (2024). *Common Core of Data (CCD) 2023–24 school lunch program eligibility file (v.1a)* [Data set]. U.S. Department of Education.",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_033_2324_l_1a_073124.zip",
+      "type": "primary"
+    },
+    {
+      "kind": "dataset",
+      "apa": "National Center for Education Statistics. (2024). *Common Core of Data (CCD) 2023–24 school membership file (v.1a)* [Data set]. U.S. Department of Education.",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_052_2324_l_1a_073124.zip",
+      "type": "primary"
+    },
+    {
+      "kind": "dataset",
+      "apa": "National Center for Education Statistics. (n.d.). *Common Core of Data: Data files* [Data set]. U.S. Department of Education.",
+      "url": "https://nces.ed.gov/ccd/files.asp",
+      "type": "primary"
+    },
+    {
+      "kind": "dataset",
+      "apa": "National Center for Science and Engineering Statistics. (2025). *National Survey of College Graduates, 2023: Public use file* [Data set]. National Science Foundation.",
+      "url": "https://ncses.nsf.gov/822/assets/0/files/college_grads_2023.zip",
+      "type": "primary"
+    },
+    {
+      "kind": "dataset",
+      "apa": "National Center for Science and Engineering Statistics. (n.d.). *National Survey of College Graduates: Microdata* [Data set]. National Science Foundation.",
+      "url": "https://ncses.nsf.gov/explore-data/microdata/national-survey-college-graduates",
+      "type": "primary"
     }
   ]
 }

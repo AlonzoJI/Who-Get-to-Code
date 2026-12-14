@@ -69,7 +69,7 @@ test('an estimate row is usable, shows its value and badge, and gets no gap', ()
   assert.doesNotMatch(a.compare, /points? (below|above)/);
   // a verified row beside it still gets its gap
   assert.equal(b.diff, -5);
-  // an unverified row without an estimate is still a placeholder
+  // an unverified row without an estimate is not usable
   assert.equal(c.missing, true);
   assert.equal(stageModel(p, p.stages[0], 'sex').hasEstimate, true);
 
@@ -81,7 +81,8 @@ test('an estimate row is usable, shows its value and badge, and gets no gap', ()
   assert.ok(rowA.includes(SENTENCE));
   assert.match(rowA, /href="sources\.html#est-est-sex-a"/);
   assert.doesNotMatch(rowA, /gv-gap|gv-base|points below|Placeholder data/);
-  assert.match(html.slice(html.indexOf('Group C')), /Placeholder data/);
+  // and the panel leaves it out instead of showing a placeholder
+  assert.doesNotMatch(html, /Group C|Placeholder data/);
 });
 
 test('the pipeline table and source line mark estimates and never state a headline from one', () => {
@@ -194,9 +195,6 @@ test('the Methods page counts kinds, shows a Kind column and lists every estimat
   assert.ok(list.includes(SENTENCE));
   assert.match(list, /Fixture input A: <b>40<\/b>\. <a href="https:\/\/example\.org\/a"[^>]*>Fixture Survey<\/a>, 2024\./);
   assert.match(estimatesList([]), /no estimates on the site right now/);
-  const flat = estimatesList([{ ...rows.find((r) => r.kind === 'estimate'), no_difference_assumed: true, value: '48.52%' }]);
-  assert.match(flat, /<b class="est-val">No difference assumed<\/b>/);
-  assert.match(flat, /The 48\.52% it carries follows from that assumption/);
   assert.doesNotMatch(list, /No difference assumed/);
 });
 

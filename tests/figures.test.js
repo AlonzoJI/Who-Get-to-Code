@@ -18,8 +18,8 @@ test('collects figures from every data file that shows numbers', () => {
 
 test('the Methods page includes every pipeline share, its stage 1 inputs and the remaining gaps', () => {
   const pipeline = rows.filter((r) => r.file === 'pipeline.json');
-  assert.equal(pipeline.length, 100);
-  assert.equal(pipeline.filter((r) => r.verified).length, 88);
+  assert.equal(pipeline.length, 98);
+  assert.equal(pipeline.filter((r) => r.verified).length, 98);
   assert.ok(pipeline.filter((r) => r.kind === 'placeholder').every((r) => r.value === null));
   // An estimate shows its value and is never counted as verified.
   for (const r of pipeline.filter((x) => x.kind === 'estimate')) {
@@ -48,23 +48,18 @@ test('stage 5 income is the Taulbee Pell proxy, not an ever-received estimate', 
   assert.ok(stage.datasets.every((d) => data.datasets[d]), 'every stage dataset is defined');
 });
 
-test('stage 1 gender shares and access rates say no difference is assumed', async () => {
+test('stage 1 sex and income come from CRDC counts, never from an assumption', async () => {
   const { readFileSync } = await import('node:fs');
   const data = JSON.parse(readFileSync(new URL('../data/pipeline.json', import.meta.url), 'utf8'));
   const stage = data.stages.find((s) => s.n === '01');
-  const gender = [...stage.values.current, ...stage.inputs].filter((r) => r.group.startsWith('gender:'));
-  assert.equal(gender.length, 4);
-  for (const r of gender) {
-    assert.equal(r.no_difference_assumed, true, r.id);
-    assert.equal(r.verified, false, r.id);
-    assert.match(r.estimate, /same rate/, r.id);
+  const recs = [...stage.values.current, ...stage.inputs].filter((r) => /^(gender|income):/.test(r.group));
+  assert.equal(recs.length, 8);
+  for (const r of recs) {
+    assert.ok(!('no_difference_assumed' in r), r.id);
+    assert.equal(r.url, 'https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip', r.id);
+    assert.equal(rows.find((x) => x.id === r.id).kind, r.group.startsWith('income:') ? 'proxy' : 'verified', r.id);
   }
-  const shares = stage.values.current.filter((r) => r.group.startsWith('gender:'));
-  const base = data.baseline.values.current.filter((r) => r.group.startsWith('gender:'));
-  for (const r of shares) assert.equal(r.value, base.find((b) => b.group === r.group).value, 'equals the baseline by assumption');
-  for (const r of [...stage.values.current, ...stage.inputs].filter((x) => !x.group.startsWith('gender:'))) {
-    assert.ok(!r.no_difference_assumed, r.id);
-  }
+  assert.ok(stage.datasets.every((d) => data.datasets[d]), 'every stage dataset is defined');
 });
 
 test('a verified row always has a value and a source', () => {
@@ -83,4 +78,13 @@ test('seeded pipeline datapoints keep proxy and derived flags', async () => {
   assert.equal(pell.derived, true);
   const plain = docs.find((d) => d.sourceFile === 'pipeline.json' && d.proxy === null);
   assert.ok(plain, 'records without a proxy store null');
+});
+
+test('the Methods page repeats every no-source line from pipeline.json', () => {
+  const pipeline = JSON.parse(readFileSync(new URL('pipeline.json', dataDir), 'utf8'));
+  const methods = readFileSync(new URL('../sources.html', import.meta.url), 'utf8');
+  const lines = pipeline.stages.flatMap((s) => (s.no_source ?? []).map((e) => e.text));
+  assert.ok(lines.length > 0);
+  for (const line of lines) assert.ok(methods.includes(line), line);
+  assert.doesNotMatch(methods, /No difference assumed/);
 });

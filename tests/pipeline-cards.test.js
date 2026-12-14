@@ -26,11 +26,15 @@ const fixture = () => ({
   stages: [
     { id: 'stage-1', n: '01', title: 'One', population: 'People at one',
       values: { current: [rec('race:a', 60.6), rec('race:black', 5.84), rec('race:c', 33.56), est('income:low-income', 40), est('income:not-low-income', 60)] } },
+    // Income at stage 2 has no source. The copied records stay in the fixture to prove nothing reads them.
     { id: 'stage-2', n: '02', title: 'Two', population: 'People at two',
+      no_source: [{ dimension: 'income', text: 'No source reports family income here.' }],
       values: { current: [rec('race:a', 50), rec('race:black', 20, { proxy: 'Counts something close.' }), rec('race:c', 30),
-        est('income:low-income', 50, { no_difference_assumed: true }), est('income:not-low-income', 50, { no_difference_assumed: true })] } },
+        est('income:low-income', 50, { url: 'https://example.org/copied' }), est('income:not-low-income', 50, { url: 'https://example.org/copied' })] } },
     { id: 'stage-3', n: '03', title: 'Three', population: 'People at three', has_periods: true,
-      values: { before: [rec('race:a', 70), rec('race:black', 10), rec('race:c', 20)], after: [rec('race:a', 75), rec('race:black', 5), rec('race:c', 20)] } },
+      no_source: [{ dimension: 'income', period: 'after', text: 'No source reports income after yet.' }],
+      values: { before: [rec('race:a', 70), rec('race:black', 10), rec('race:c', 20), rec('income:low-income', 30), rec('income:not-low-income', 70)],
+        after: [rec('race:a', 75), rec('race:black', 5), rec('race:c', 20), rec('income:low-income', 30, { url: 'https://example.org/copied' }), rec('income:not-low-income', 70, { url: 'https://example.org/copied' })] } },
   ],
 });
 const barriers = {
@@ -98,29 +102,53 @@ test('the high school number appears only beside a verified figure', () => {
   assert.match(proxy.reason, /something close/);
 });
 
-test('a "no difference assumed" record shows no number and no dots', () => {
+test('a group type no source reports shows one line, no number, no dots and no source', () => {
   const p = fixture();
-  const period = stageCardModel(p, p.stages[1], { dimension: 'income', group: 'low-income' }, null).periods[0];
-  assert.equal(period.kind, 'no-difference');
+  const m = stageCardModel(p, p.stages[1], { dimension: 'income', group: 'low-income' }, null);
+  const period = m.periods[0];
+  assert.equal(period.kind, 'no-source');
   assert.equal(period.count, null);
   assert.equal(period.grid, null);
   assert.equal(period.compare, false);
-  const html = renderStageCard(p, p.stages[1], { dimension: 'income', group: 'low-income' }, null);
-  assert.match(html, /No difference assumed/);
-  assert.match(html, /Assumes the fixture\./);
-  assert.doesNotMatch(html, /pc-dots/);
-  assert.doesNotMatch(html, /of every 100/);
+  assert.deepEqual(m.sources, []);
+  for (const group of ['low-income', 'not-low-income']) {
+    const html = renderStageCard(p, p.stages[1], { dimension: 'income', group }, null);
+    assert.match(html, /<p class="pc-none">No source reports family income here\.<\/p>/);
+    assert.doesNotMatch(html, /pc-dots|of every 100|Estimate|copied|50%/);
+  }
 });
 
-test('a missing record renders safely', () => {
+test('a period no source reports shows its line while the other period keeps its dots', () => {
   const p = fixture();
-  p.stages[0].values.current = p.stages[0].values.current.filter((r) => r.group !== 'race:black');
-  p.stages[0].gaps = { 'race:black': 'No source reports this group here.' };
-  const period = stageCardModel(p, p.stages[0], { dimension: 'race', group: 'black' }, null).periods[0];
-  assert.equal(rowKind(period.row), 'missing');
-  assert.equal(period.grid, null);
-  const html = renderStageCard(p, p.stages[0], { dimension: 'race', group: 'black' }, null);
-  assert.match(html, /No figure for Group B at this stage\. No source reports this group here\./);
+  const m = stageCardModel(p, p.stages[2], { dimension: 'income', group: 'low-income' }, null);
+  assert.deepEqual(m.periods.map((x) => x.kind), ['verified', 'no-source']);
+  assert.equal(m.periods[1].grid, null);
+  assert.equal(m.sources.some((r) => r.url.includes('copied')), false);
+  const html = renderStageCard(p, p.stages[2], { dimension: 'income', group: 'low-income' }, null);
+  assert.equal(html.match(/pc-dots"/g).length, 1);
+  assert.match(html, /No source reports income after yet\./);
+  assert.doesNotMatch(html, /copied/);
+});
+
+test('real data: a removed group never renders on a card, a panel, the table or a dot grid', async () => {
+  const { renderStagePanel } = await import('../src/pipeline/stage-panel.js');
+  const { representationTable } = await import('../lib/render.js');
+  const p = load('pipeline');
+  const s4 = p.stages.find((s) => s.n === '04');
+  const line = s4.no_source.find((e) => e.dimension === 'income' && e.period === 'after').text;
+  for (const group of ['low-income', 'not-low-income']) {
+    const m = stageCardModel(p, s4, { dimension: 'income', group }, null);
+    assert.deepEqual(m.periods.map((x) => x.kind), ['proxy', 'no-source']);
+    const html = renderStageCard(p, s4, { dimension: 'income', group }, null);
+    assert.equal((html.match(/pc-dots"/g) ?? []).length, 1, 'dots for fall 2023 only');
+    assert.ok(html.includes(line));
+  }
+  const panel = renderStagePanel(p, s4, 'income');
+  assert.equal(panel.match(/<li class="gv-row /g).length, 2, 'two fall 2023 rows, none for fall 2024');
+  assert.ok(panel.includes(line));
+  const table = representationTable(p);
+  assert.equal(table.split(line).length - 1, 2, 'one short line per income group in the table');
+  assert.doesNotMatch(table, /No difference assumed/);
 });
 
 test('barriers attach to a stage by its stages list, most affected first, at most two', () => {
@@ -168,7 +196,7 @@ test('real data: estimates and proxies are never compared, and every card cites 
           if (period.kind === 'estimate' || period.kind === 'proxy') assert.equal(period.compare, false, `${stage.id} ${g.id}`);
           if (period.compare) assert.equal(showsComparison(period.row), true);
         }
-        assert.ok(m.sources.length, `${stage.id} ${dim.id}:${g.id} has a source`);
+        if (m.periods.some((x) => x.kind !== 'no-source')) assert.ok(m.sources.length, `${stage.id} ${dim.id}:${g.id} has a source`);
       }
     }
   }
@@ -180,4 +208,13 @@ test('the home block is six slides in a carousel with hidden controls for no-JS 
   assert.equal(html.match(/aria-roledescription="slide"/g).length, 6);
   assert.match(html, /data-pc-controls hidden/);
   assert.equal(html.match(/<h3 /g).length, 6, 'one h3 per card under the section h2');
+});
+
+test('legends explain the Estimate badge only when some stage shows an estimate', async () => {
+  const { gapPanels } = await import('../src/walkthrough/gap-panels.js');
+  const real = load('pipeline');
+  assert.doesNotMatch(pipelineView(real, null), /badge-est/);
+  assert.doesNotMatch(gapPanels(real, 1), /badge-est/);
+  const withEstimate = fixture();
+  assert.match(pipelineView(withEstimate, null), /badge-est">Estimate<\/span><span>Calculated/);
 });
