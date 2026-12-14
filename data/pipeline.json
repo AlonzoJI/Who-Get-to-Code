@@ -376,7 +376,7 @@
           {
             "id": "offers-share-race-american-indian",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering foundational CS",
+            "metric": "Share of students at public high schools offering CS",
             "group": "race:american-indian",
             "value": 0.73,
             "unit": "percent of stage population",
@@ -394,7 +394,7 @@
           {
             "id": "offers-share-race-asian",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering foundational CS",
+            "metric": "Share of students at public high schools offering CS",
             "group": "race:asian",
             "value": 6.24,
             "unit": "percent of stage population",
@@ -412,7 +412,7 @@
           {
             "id": "offers-share-race-black",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering foundational CS",
+            "metric": "Share of students at public high schools offering CS",
             "group": "race:black",
             "value": 14.54,
             "unit": "percent of stage population",
@@ -430,7 +430,7 @@
           {
             "id": "offers-share-race-hispanic",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering foundational CS",
+            "metric": "Share of students at public high schools offering CS",
             "group": "race:hispanic",
             "value": 29.08,
             "unit": "percent of stage population",
@@ -448,7 +448,7 @@
           {
             "id": "offers-share-race-pacific-islander",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering foundational CS",
+            "metric": "Share of students at public high schools offering CS",
             "group": "race:pacific-islander",
             "value": 0.37,
             "unit": "percent of stage population",
@@ -466,7 +466,7 @@
           {
             "id": "offers-share-race-white",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering foundational CS",
+            "metric": "Share of students at public high schools offering CS",
             "group": "race:white",
             "value": 44.55,
             "unit": "percent of stage population",
@@ -484,7 +484,7 @@
           {
             "id": "offers-share-race-multiracial",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering foundational CS",
+            "metric": "Share of students at public high schools offering CS",
             "group": "race:multiracial",
             "value": 4.48,
             "unit": "percent of stage population",
@@ -502,49 +502,49 @@
           {
             "id": "offers-share-gender-female",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering CS",
+            "metric": "Share of students at public high schools offering CS",
             "group": "gender:female",
             "value": 48.66,
             "unit": "percent of stage population",
             "display": "48.66%",
             "data_year": "2023–24",
-            "year": 2026,
+            "year": 2024,
             "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC, School Computer Science, School Enrollment and School Characteristics tables",
             "source_short": "CRDC",
             "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
             "verified": true,
             "accessed": "2026-12-14",
             "derived": true,
-            "notes": "Step 1. Girls enrolled at high schools that offer CS: 4,951,502. Step 2. All students enrolled at those schools: 4,951,502 girls + 5,224,277 boys = 10,175,779. Step 3. 4,951,502 ÷ 10,175,779 × 100 = 48.6597, rounded to 48.66%. Schools are the 16,301 public schools in the 50 states and D.C. whose CRDC grade flags (SCH_GRADE_G09 to SCH_GRADE_G12) show at least one of grades 9 to 12 and no grade below 9, so their whole enrollment is high school students. Justice facilities are left out. A school offers CS when SCH_COMPCLASSES_CSCI (number of computer science classes, School Computer Science table) is 1 or more; 9,778 schools did and 6,523 reported 0. Enrollment is TOT_ENR_F and TOT_ENR_M from the School Enrollment table, joined on COMBOKEY. The nonbinary column (TOT_ENR_X) adds to 0 for these schools. Caveats. The 9,790 schools that mix grades 9 to 12 with lower grades (for example grades 7 to 12 or K to 12) are left out, because their enrollment counts younger students too. Counting them in anyway gives 48.83% girls at CS-offering schools. CRDC counts any computer science class, not the Code.org definition of foundational CS, and it is a one-year snapshot of 2023–24. This is a different dataset from the baseline (ACS 2024, 48.52%). Inside CRDC, girls are 48.68% of all students at these 16,301 schools, so offering CS shows almost no difference by sex."
+            "notes": "Step 1. Girls enrolled at high schools that offer CS: 4,951,502. Step 2. All students enrolled at those schools: 4,951,502 girls + 5,224,277 boys = 10,175,779. Step 3. 4,951,502 ÷ 10,175,779 × 100 = 48.6597, rounded to 48.66%. Schools are the 16,301 public schools in the 50 states and D.C. whose CRDC grade flags (SCH_GRADE_G09 to SCH_GRADE_G12) show at least one of grades 9 to 12 and no grade below 9, so their whole enrollment is high school students. Justice facilities are left out. A school offers CS when SCH_COMPCLASSES_CSCI (number of computer science classes, School Computer Science table) is 1 or more; 9,778 schools did and 6,523 reported 0. Enrollment is TOT_ENR_F and TOT_ENR_M from the School Enrollment table, joined on COMBOKEY. The nonbinary column (TOT_ENR_X) adds to 0 for these schools. Caveats. The 9,696 schools that mix grades 9 to 12 with lower grades (for example grades 7 to 12 or K to 12) are left out, because their enrollment counts younger students too. So are 94 schools that reported a CS count but no grade 9 to 12 flag. Counting them in anyway gives 48.83% girls at CS-offering schools. CRDC counts any computer science class, not the Code.org definition of foundational CS, and it is a one-year snapshot of 2023–24. This is a different dataset from the baseline (ACS 2024, 48.52%). Inside CRDC, girls are 48.68% of all students at these 16,301 schools, so offering CS shows almost no difference by sex."
           },
           {
             "id": "offers-share-gender-male",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering CS",
+            "metric": "Share of students at public high schools offering CS",
             "group": "gender:male",
             "value": 51.34,
             "unit": "percent of stage population",
             "display": "51.34%",
             "data_year": "2023–24",
-            "year": 2026,
+            "year": 2024,
             "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC, School Computer Science, School Enrollment and School Characteristics tables",
             "source_short": "CRDC",
             "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
             "verified": true,
             "accessed": "2026-12-14",
             "derived": true,
-            "notes": "Step 1. Boys enrolled at high schools that offer CS: 5,224,277. Step 2. All students enrolled at those schools: 4,951,502 girls + 5,224,277 boys = 10,175,779. Step 3. 5,224,277 ÷ 10,175,779 × 100 = 51.3403, rounded to 51.34%. Schools are the 16,301 public schools in the 50 states and D.C. whose CRDC grade flags (SCH_GRADE_G09 to SCH_GRADE_G12) show at least one of grades 9 to 12 and no grade below 9, so their whole enrollment is high school students. Justice facilities are left out. A school offers CS when SCH_COMPCLASSES_CSCI (number of computer science classes, School Computer Science table) is 1 or more; 9,778 schools did and 6,523 reported 0. Enrollment is TOT_ENR_F and TOT_ENR_M from the School Enrollment table, joined on COMBOKEY. The nonbinary column (TOT_ENR_X) adds to 0 for these schools. Caveats. The 9,790 schools that mix grades 9 to 12 with lower grades (for example grades 7 to 12 or K to 12) are left out, because their enrollment counts younger students too. Counting them in anyway gives 48.83% girls at CS-offering schools. CRDC counts any computer science class, not the Code.org definition of foundational CS, and it is a one-year snapshot of 2023–24. This is a different dataset from the baseline (ACS 2024, 48.52%). Inside CRDC, girls are 48.68% of all students at these 16,301 schools, so offering CS shows almost no difference by sex."
+            "notes": "Step 1. Boys enrolled at high schools that offer CS: 5,224,277. Step 2. All students enrolled at those schools: 4,951,502 girls + 5,224,277 boys = 10,175,779. Step 3. 5,224,277 ÷ 10,175,779 × 100 = 51.3403, rounded to 51.34%. Schools are the 16,301 public schools in the 50 states and D.C. whose CRDC grade flags (SCH_GRADE_G09 to SCH_GRADE_G12) show at least one of grades 9 to 12 and no grade below 9, so their whole enrollment is high school students. Justice facilities are left out. A school offers CS when SCH_COMPCLASSES_CSCI (number of computer science classes, School Computer Science table) is 1 or more; 9,778 schools did and 6,523 reported 0. Enrollment is TOT_ENR_F and TOT_ENR_M from the School Enrollment table, joined on COMBOKEY. The nonbinary column (TOT_ENR_X) adds to 0 for these schools. Caveats. The 9,696 schools that mix grades 9 to 12 with lower grades (for example grades 7 to 12 or K to 12) are left out, because their enrollment counts younger students too. So are 94 schools that reported a CS count but no grade 9 to 12 flag. Counting them in anyway gives 48.83% girls at CS-offering schools. CRDC counts any computer science class, not the Code.org definition of foundational CS, and it is a one-year snapshot of 2023–24. This is a different dataset from the baseline (ACS 2024, 48.52%). Inside CRDC, girls are 48.68% of all students at these 16,301 schools, so offering CS shows almost no difference by sex."
           },
           {
             "id": "offers-share-income-low-income",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering CS",
+            "metric": "Share of students at public high schools offering CS",
             "group": "income:low-income",
-            "value": 49.43,
+            "value": 49.73,
             "unit": "percent of stage population",
-            "display": "49.43%",
+            "display": "49.73%",
             "data_year": "2023–24",
-            "year": 2026,
+            "year": 2024,
             "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC (CS flag), joined to NCES Common Core of Data 2023–24 school lunch eligibility and membership files",
             "source_short": "CRDC and NCES CCD",
             "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
@@ -562,18 +562,18 @@
                 "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_052_2324_l_1a_073124.zip"
               }
             ],
-            "notes": "Step 1. Lunch-eligible students at the matched CS-offering high schools: 4,231,134. Step 2. 4,231,134 ÷ 8,559,472 members at the 7,860 matched CS-offering high schools × 100 = 49.4322, rounded to 49.43%. Same 16,301 grade 9 to 12 schools and the same CS flag (SCH_COMPCLASSES_CSCI of 1 or more) as the sex shares, from the 2023–24 CRDC. Each school was joined by its 12-digit NCES school id (CRDC COMBOKEY = CCD NCESSCH) to the 2023–24 CCD lunch file (free lunch qualified plus reduced-price lunch qualified, Category Set A) and the CCD membership file (Education Unit Total). Of the 9,778 CS-offering schools, 7,860 were used: 265 had no CCD match, 1,613 had no reported lunch or membership count and 40 reported more lunch-eligible students than members, and these were left out. Of the 6,523 schools without CS, 4,607 were used (406 no match, 1,470 no count, 40 over). Arizona, Delaware, D.C., Illinois, Massachusetts, Oklahoma, Tennessee and West Virginia reported no lunch counts to CCD that year, and Ohio reported for about two-thirds of its schools, so those students are missing. Schools using community eligibility may count every student as eligible. Inside these matched schools, 51.28% of all students are lunch-eligible (5,595,395 ÷ 10,911,003), so CS-offering schools have a smaller low-income share than high schools overall. This is a different dataset from the baseline (53%, Code.org 2024 report), so it is not set beside it."
+            "notes": "Step 1. Lunch-eligible students at the matched CS-offering high schools number 4,486,076. Step 2. 4,486,076 ÷ 9,021,141 members at the 8,496 matched CS-offering high schools × 100 = 49.7285, rounded to 49.73%. Same 16,301 grade 9 to 12 schools and the same CS flag (SCH_COMPCLASSES_CSCI of 1 or more) as the sex shares, from the 2023–24 CRDC. Each school was joined by its 12-digit NCES school id (CRDC COMBOKEY = CCD NCESSCH) to the 2023–24 CCD lunch file and the CCD membership file (Education Unit Total). The lunch count is the school's reported total of free plus reduced-price lunch qualified students (Education Unit Total). Where a school reported only the two parts (Category Set A), they were added. In the 79,687 schools that report both, the total equals the sum of the parts in 79,656. Of the 9,778 CS-offering schools, 8,496 were used. 265 had no CCD match, 977 had no reported lunch or membership count and 40 reported more lunch-eligible students than members, and these were left out. Of the 6,523 schools without CS, 4,956 were used (406 no match, 1,121 no count, 40 over). Arizona, Delaware, D.C., Massachusetts, Tennessee and West Virginia reported no lunch counts to CCD that year. Illinois, Nebraska, New York and Ohio reported for only part of their CS-offering high schools. Those students are missing. Schools using community eligibility may count every student as eligible. Inside these matched schools, 51.53% of all students are lunch-eligible (5,931,269 ÷ 11,510,481), so CS-offering schools have a smaller low-income share than high schools overall. This is a different dataset from the baseline (53%, Code.org 2024 report), so it is not set beside it."
           },
           {
             "id": "offers-share-income-not-low-income",
             "stage": 1,
-            "metric": "Share of public high school students who attend a school offering CS",
+            "metric": "Share of students at public high schools offering CS",
             "group": "income:not-low-income",
-            "value": 50.57,
+            "value": 50.27,
             "unit": "percent of stage population",
-            "display": "50.57%",
+            "display": "50.27%",
             "data_year": "2023–24",
-            "year": 2026,
+            "year": 2024,
             "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC (CS flag), joined to NCES Common Core of Data 2023–24 school lunch eligibility and membership files",
             "source_short": "CRDC and NCES CCD",
             "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
@@ -591,7 +591,7 @@
                 "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_052_2324_l_1a_073124.zip"
               }
             ],
-            "notes": "Step 1. Students not lunch-eligible at those schools: 8,559,472 − 4,231,134 = 4,328,338. Step 2. 4,328,338 ÷ 8,559,472 members at the 7,860 matched CS-offering high schools × 100 = 50.5678, rounded to 50.57%. Same 16,301 grade 9 to 12 schools and the same CS flag (SCH_COMPCLASSES_CSCI of 1 or more) as the sex shares, from the 2023–24 CRDC. Each school was joined by its 12-digit NCES school id (CRDC COMBOKEY = CCD NCESSCH) to the 2023–24 CCD lunch file (free lunch qualified plus reduced-price lunch qualified, Category Set A) and the CCD membership file (Education Unit Total). Of the 9,778 CS-offering schools, 7,860 were used: 265 had no CCD match, 1,613 had no reported lunch or membership count and 40 reported more lunch-eligible students than members, and these were left out. Of the 6,523 schools without CS, 4,607 were used (406 no match, 1,470 no count, 40 over). Arizona, Delaware, D.C., Illinois, Massachusetts, Oklahoma, Tennessee and West Virginia reported no lunch counts to CCD that year, and Ohio reported for about two-thirds of its schools, so those students are missing. Schools using community eligibility may count every student as eligible. Inside these matched schools, 51.28% of all students are lunch-eligible (5,595,395 ÷ 10,911,003), so CS-offering schools have a smaller low-income share than high schools overall. This is a different dataset from the baseline (53%, Code.org 2024 report), so it is not set beside it."
+            "notes": "Step 1. Students not lunch-eligible at those schools number 9,021,141 − 4,486,076 = 4,535,065. Step 2. 4,535,065 ÷ 9,021,141 members at the 8,496 matched CS-offering high schools × 100 = 50.2715, rounded to 50.27%. Same 16,301 grade 9 to 12 schools and the same CS flag (SCH_COMPCLASSES_CSCI of 1 or more) as the sex shares, from the 2023–24 CRDC. Each school was joined by its 12-digit NCES school id (CRDC COMBOKEY = CCD NCESSCH) to the 2023–24 CCD lunch file and the CCD membership file (Education Unit Total). The lunch count is the school's reported total of free plus reduced-price lunch qualified students (Education Unit Total). Where a school reported only the two parts (Category Set A), they were added. In the 79,687 schools that report both, the total equals the sum of the parts in 79,656. Of the 9,778 CS-offering schools, 8,496 were used. 265 had no CCD match, 977 had no reported lunch or membership count and 40 reported more lunch-eligible students than members, and these were left out. Of the 6,523 schools without CS, 4,956 were used (406 no match, 1,121 no count, 40 over). Arizona, Delaware, D.C., Massachusetts, Tennessee and West Virginia reported no lunch counts to CCD that year. Illinois, Nebraska, New York and Ohio reported for only part of their CS-offering high schools. Those students are missing. Schools using community eligibility may count every student as eligible. Inside these matched schools, 51.53% of all students are lunch-eligible (5,931,269 ÷ 11,510,481), so CS-offering schools have a smaller low-income share than high schools overall. This is a different dataset from the baseline (53%, Code.org 2024 report), so it is not set beside it."
           }
         ]
       },
@@ -739,7 +739,7 @@
           "group": "gender:female",
           "value": 77.54,
           "unit": "percent of previous stage",
-          "year": 2026,
+          "year": 2024,
           "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC, School Computer Science, School Enrollment and School Characteristics tables",
           "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
           "verified": true,
@@ -757,7 +757,7 @@
           "group": "gender:male",
           "value": 77.61,
           "unit": "percent of previous stage",
-          "year": 2026,
+          "year": 2024,
           "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC, School Computer Science, School Enrollment and School Characteristics tables",
           "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
           "verified": true,
@@ -773,16 +773,16 @@
           "stage": 1,
           "metric": "Share of the group’s public high school students who attend a school that offers CS",
           "group": "income:low-income",
-          "value": 75.62,
+          "value": 75.63,
           "unit": "percent of previous stage",
-          "year": 2026,
+          "year": 2024,
           "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC (CS flag), joined to NCES Common Core of Data 2023–24 school lunch eligibility and membership files",
           "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
           "verified": true,
           "derived": true,
           "proxy": "Students eligible for free or reduced-price lunch stand in for students from low-income families.",
           "source_short": "CRDC and NCES CCD",
-          "display": "75.62%",
+          "display": "75.63%",
           "data_year": "2023–24",
           "accessed": "2026-12-14",
           "also_uses": [
@@ -795,23 +795,23 @@
               "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_052_2324_l_1a_073124.zip"
             }
           ],
-          "notes": "Lunch-eligible students: 4,231,134 at CS-offering schools ÷ 5,595,395 at all 12,467 matched high schools × 100 = 75.6181, rounded to 75.62%. Same 16,301 grade 9 to 12 schools and the same CS flag (SCH_COMPCLASSES_CSCI of 1 or more) as the sex shares, from the 2023–24 CRDC. Each school was joined by its 12-digit NCES school id (CRDC COMBOKEY = CCD NCESSCH) to the 2023–24 CCD lunch file (free lunch qualified plus reduced-price lunch qualified, Category Set A) and the CCD membership file (Education Unit Total). Of the 9,778 CS-offering schools, 7,860 were used: 265 had no CCD match, 1,613 had no reported lunch or membership count and 40 reported more lunch-eligible students than members, and these were left out. Of the 6,523 schools without CS, 4,607 were used (406 no match, 1,470 no count, 40 over). Arizona, Delaware, D.C., Illinois, Massachusetts, Oklahoma, Tennessee and West Virginia reported no lunch counts to CCD that year, and Ohio reported for about two-thirds of its schools, so those students are missing. Schools using community eligibility may count every student as eligible. Inside these matched schools, 51.28% of all students are lunch-eligible (5,595,395 ÷ 10,911,003), so CS-offering schools have a smaller low-income share than high schools overall. This is a different dataset from the baseline (53%, Code.org 2024 report), so it is not set beside it."
+          "notes": "Lunch-eligible students at CS-offering schools (4,486,076) ÷ lunch-eligible students at all 13,452 matched high schools (5,931,269) × 100 = 75.6343, rounded to 75.63%. Same 16,301 grade 9 to 12 schools and the same CS flag (SCH_COMPCLASSES_CSCI of 1 or more) as the sex shares, from the 2023–24 CRDC. Each school was joined by its 12-digit NCES school id (CRDC COMBOKEY = CCD NCESSCH) to the 2023–24 CCD lunch file and the CCD membership file (Education Unit Total). The lunch count is the school's reported total of free plus reduced-price lunch qualified students (Education Unit Total). Where a school reported only the two parts (Category Set A), they were added. In the 79,687 schools that report both, the total equals the sum of the parts in 79,656. Of the 9,778 CS-offering schools, 8,496 were used. 265 had no CCD match, 977 had no reported lunch or membership count and 40 reported more lunch-eligible students than members, and these were left out. Of the 6,523 schools without CS, 4,956 were used (406 no match, 1,121 no count, 40 over). Arizona, Delaware, D.C., Massachusetts, Tennessee and West Virginia reported no lunch counts to CCD that year. Illinois, Nebraska, New York and Ohio reported for only part of their CS-offering high schools. Those students are missing. Schools using community eligibility may count every student as eligible. Inside these matched schools, 51.53% of all students are lunch-eligible (5,931,269 ÷ 11,510,481), so CS-offering schools have a smaller low-income share than high schools overall. This is a different dataset from the baseline (53%, Code.org 2024 report), so it is not set beside it."
         },
         {
           "id": "offers-income-not-low-income",
           "stage": 1,
           "metric": "Share of the group’s public high school students who attend a school that offers CS",
           "group": "income:not-low-income",
-          "value": 81.43,
+          "value": 81.29,
           "unit": "percent of previous stage",
-          "year": 2026,
+          "year": 2024,
           "source": "U.S. Department of Education Office for Civil Rights, 2023–24 CRDC (CS flag), joined to NCES Common Core of Data 2023–24 school lunch eligibility and membership files",
           "url": "https://ocrdata.ed.gov/assets/ocr/docs/2023-24-crdc-data.zip",
           "verified": true,
           "derived": true,
           "proxy": "Students not eligible for free or reduced-price lunch stand in for students who are not from low-income families.",
           "source_short": "CRDC and NCES CCD",
-          "display": "81.43%",
+          "display": "81.29%",
           "data_year": "2023–24",
           "accessed": "2026-12-14",
           "also_uses": [
@@ -824,7 +824,7 @@
               "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_052_2324_l_1a_073124.zip"
             }
           ],
-          "notes": "Students not lunch-eligible (10,911,003 − 5,595,395 = 5,315,608 at all matched schools): 4,328,338 at CS-offering schools ÷ 5,315,608 at all 12,467 matched high schools × 100 = 81.4270, rounded to 81.43%. Same 16,301 grade 9 to 12 schools and the same CS flag (SCH_COMPCLASSES_CSCI of 1 or more) as the sex shares, from the 2023–24 CRDC. Each school was joined by its 12-digit NCES school id (CRDC COMBOKEY = CCD NCESSCH) to the 2023–24 CCD lunch file (free lunch qualified plus reduced-price lunch qualified, Category Set A) and the CCD membership file (Education Unit Total). Of the 9,778 CS-offering schools, 7,860 were used: 265 had no CCD match, 1,613 had no reported lunch or membership count and 40 reported more lunch-eligible students than members, and these were left out. Of the 6,523 schools without CS, 4,607 were used (406 no match, 1,470 no count, 40 over). Arizona, Delaware, D.C., Illinois, Massachusetts, Oklahoma, Tennessee and West Virginia reported no lunch counts to CCD that year, and Ohio reported for about two-thirds of its schools, so those students are missing. Schools using community eligibility may count every student as eligible. Inside these matched schools, 51.28% of all students are lunch-eligible (5,595,395 ÷ 10,911,003), so CS-offering schools have a smaller low-income share than high schools overall. This is a different dataset from the baseline (53%, Code.org 2024 report), so it is not set beside it."
+          "notes": "Students not lunch-eligible at all matched schools number 11,510,481 − 5,931,269 = 5,579,212. Those at CS-offering schools (4,535,065) ÷ 5,579,212 × 100 = 81.2850, rounded to 81.29%. Same 16,301 grade 9 to 12 schools and the same CS flag (SCH_COMPCLASSES_CSCI of 1 or more) as the sex shares, from the 2023–24 CRDC. Each school was joined by its 12-digit NCES school id (CRDC COMBOKEY = CCD NCESSCH) to the 2023–24 CCD lunch file and the CCD membership file (Education Unit Total). The lunch count is the school's reported total of free plus reduced-price lunch qualified students (Education Unit Total). Where a school reported only the two parts (Category Set A), they were added. In the 79,687 schools that report both, the total equals the sum of the parts in 79,656. Of the 9,778 CS-offering schools, 8,496 were used. 265 had no CCD match, 977 had no reported lunch or membership count and 40 reported more lunch-eligible students than members, and these were left out. Of the 6,523 schools without CS, 4,956 were used (406 no match, 1,121 no count, 40 over). Arizona, Delaware, D.C., Massachusetts, Tennessee and West Virginia reported no lunch counts to CCD that year. Illinois, Nebraska, New York and Ohio reported for only part of their CS-offering high schools. Those students are missing. Schools using community eligibility may count every student as eligible. Inside these matched schools, 51.53% of all students are lunch-eligible (5,931,269 ÷ 11,510,481), so CS-offering schools have a smaller low-income share than high schools overall. This is a different dataset from the baseline (53%, Code.org 2024 report), so it is not set beside it."
         }
       ]
     },
