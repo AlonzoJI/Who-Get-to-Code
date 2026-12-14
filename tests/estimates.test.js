@@ -194,6 +194,10 @@ test('the Methods page counts kinds, shows a Kind column and lists every estimat
   assert.ok(list.includes(SENTENCE));
   assert.match(list, /Fixture input A: <b>40<\/b>\. <a href="https:\/\/example\.org\/a"[^>]*>Fixture Survey<\/a>, 2024\./);
   assert.match(estimatesList([]), /no estimates on the site right now/);
+  const flat = estimatesList([{ ...rows.find((r) => r.kind === 'estimate'), no_difference_assumed: true, value: '48.52%' }]);
+  assert.match(flat, /<b class="est-val">No difference assumed<\/b>/);
+  assert.match(flat, /The 48\.52% it carries follows from that assumption/);
+  assert.doesNotMatch(list, /No difference assumed/);
 });
 
 test('rowsFromDatapoints gives the same kinds from the API and skips hidden docs', () => {

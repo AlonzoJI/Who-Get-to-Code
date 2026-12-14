@@ -19,7 +19,7 @@ test('collects figures from every data file that shows numbers', () => {
 test('the Methods page includes every pipeline share, its stage 1 inputs and the remaining gaps', () => {
   const pipeline = rows.filter((r) => r.file === 'pipeline.json');
   assert.equal(pipeline.length, 100);
-  assert.equal(pipeline.filter((r) => r.verified).length, 86);
+  assert.equal(pipeline.filter((r) => r.verified).length, 88);
   assert.ok(pipeline.filter((r) => r.kind === 'placeholder').every((r) => r.value === null));
   // An estimate shows its value and is never counted as verified.
   for (const r of pipeline.filter((x) => x.kind === 'estimate')) {
@@ -27,6 +27,44 @@ test('the Methods page includes every pipeline share, its stage 1 inputs and the
     assert.ok(r.value && r.estimate && r.estimate_inputs.length, r.id);
   }
   assert.equal(rows.filter((r) => r.file === 'school-access.json' && r.verified).length, 51);
+});
+
+test('stage 5 income is the Taulbee Pell proxy, not an ever-received estimate', async () => {
+  const { readFileSync } = await import('node:fs');
+  const data = JSON.parse(readFileSync(new URL('../data/pipeline.json', import.meta.url), 'utf8'));
+  const stage = data.stages.find((s) => s.n === '05');
+  const low = stage.values.current.find((r) => r.group === 'income:low-income');
+  const not = stage.values.current.find((r) => r.group === 'income:not-low-income');
+  assert.equal(low.value, Number(((27591 / 109290) * 100).toFixed(2)));
+  assert.equal(not.value, Number((((109290 - 27591) / 109290) * 100).toFixed(2)));
+  assert.equal(low.value + not.value, 100);
+  for (const r of [low, not]) {
+    assert.equal(r.verified, true);
+    assert.match(r.proxy, /Pell/);
+    assert.ok(!('estimate' in r), 'a proxy is one kind, not two');
+    assert.match(r.notes, /one academic year/);
+    assert.equal(rows.find((x) => x.id === r.id).kind, 'proxy');
+  }
+  assert.ok(stage.datasets.every((d) => data.datasets[d]), 'every stage dataset is defined');
+});
+
+test('stage 1 gender shares and access rates say no difference is assumed', async () => {
+  const { readFileSync } = await import('node:fs');
+  const data = JSON.parse(readFileSync(new URL('../data/pipeline.json', import.meta.url), 'utf8'));
+  const stage = data.stages.find((s) => s.n === '01');
+  const gender = [...stage.values.current, ...stage.inputs].filter((r) => r.group.startsWith('gender:'));
+  assert.equal(gender.length, 4);
+  for (const r of gender) {
+    assert.equal(r.no_difference_assumed, true, r.id);
+    assert.equal(r.verified, false, r.id);
+    assert.match(r.estimate, /same rate/, r.id);
+  }
+  const shares = stage.values.current.filter((r) => r.group.startsWith('gender:'));
+  const base = data.baseline.values.current.filter((r) => r.group.startsWith('gender:'));
+  for (const r of shares) assert.equal(r.value, base.find((b) => b.group === r.group).value, 'equals the baseline by assumption');
+  for (const r of [...stage.values.current, ...stage.inputs].filter((x) => !x.group.startsWith('gender:'))) {
+    assert.ok(!r.no_difference_assumed, r.id);
+  }
 });
 
 test('a verified row always has a value and a source', () => {

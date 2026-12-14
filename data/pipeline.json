@@ -140,6 +140,11 @@
       "name": "College Scorecard, field of study data",
       "publisher": "U.S. Department of Education",
       "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip"
+    },
+    "taulbee": {
+      "name": "Taulbee Survey 2024, Table 2b",
+      "publisher": "Computing Research Association",
+      "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html"
     }
   },
   "headline": {
@@ -369,8 +374,8 @@
         "nces-frl"
       ],
       "has_periods": false,
-      "population": "Students at public high schools offering foundational CS (2024 report; sex and income shares are estimates)",
-      "metric": "Students at public high schools offering foundational CS (2024 report; sex and income shares are estimates)",
+      "population": "Students at public high schools offering foundational CS (2024 report; sex shares assume no difference and income shares are estimates)",
+      "metric": "Students at public high schools offering foundational CS (2024 report; sex shares assume no difference and income shares are estimates)",
       "values": {
         "current": [
           {
@@ -515,7 +520,7 @@
             "verified": false,
             "accessed": "2026-12-13",
             "notes": "No published access rate by sex was found. Code.org’s 2024 report gives CS participation by gender but not access. The estimate takes 7,561,543 girls out of 15,583,361 public school students in grades 9–12 (ACS 2024 1-year, Table B14002), which is 48.52%. If girls and boys attend schools that offer CS at the same rate, their share of students at those schools equals their share of all students. So this figure matches the baseline by assumption, not by measurement, and it cannot show a gap.",
-            "estimate": "Girls’ share of all public high school students, on the assumption that girls and boys attend schools offering CS at the same rate, so this figure shows no gap by construction.",
+            "estimate": "No published figure gives this share, so the site assumes girls and boys attend schools offering CS at the same rate. Girls’ share of students at those schools then equals their share of all public high school students (48.52%), so no gap can show.",
             "estimate_inputs": [
               {
                 "label": "Girls enrolled in public school grades 9–12, 2024",
@@ -531,7 +536,8 @@
                 "url": "https://censusreporter.org/data/table/?table=B14002&geo_ids=01000US",
                 "year": 2025
               }
-            ]
+            ],
+            "no_difference_assumed": true
           },
           {
             "id": "offers-share-gender-male",
@@ -549,7 +555,7 @@
             "verified": false,
             "accessed": "2026-12-13",
             "notes": "No published access rate by sex was found. Code.org’s 2024 report gives CS participation by gender but not access. The estimate takes 8,021,818 boys out of 15,583,361 public school students in grades 9–12 (ACS 2024 1-year, Table B14002), which is 51.48%. If girls and boys attend schools that offer CS at the same rate, their share of students at those schools equals their share of all students. So this figure matches the baseline by assumption, not by measurement, and it cannot show a gap.",
-            "estimate": "Boys’ share of all public high school students, on the assumption that girls and boys attend schools offering CS at the same rate, so this figure shows no gap by construction.",
+            "estimate": "No published figure gives this share, so the site assumes girls and boys attend schools offering CS at the same rate. Boys’ share of students at those schools then equals their share of all public high school students (51.48%), so no gap can show.",
             "estimate_inputs": [
               {
                 "label": "Boys enrolled in public school grades 9–12, 2024",
@@ -565,7 +571,8 @@
                 "url": "https://censusreporter.org/data/table/?table=B14002&geo_ids=01000US",
                 "year": 2025
               }
-            ]
+            ],
+            "no_difference_assumed": true
           },
           {
             "id": "offers-share-income-low-income",
@@ -874,7 +881,7 @@
           "display": "81.57%",
           "data_year": "2024 report",
           "accessed": "2026-12-13",
-          "estimate": "The access rate for all public high school students, from the published race access rates weighted by enrollment, on the assumption that girls and boys attend schools offering CS at the same rate as all students.",
+          "estimate": "No published access rate by sex exists, so the site assumes girls and boys attend schools offering CS at the same rate as all students. That all-student rate (81.57%) comes from the published race access rates weighted by enrollment, so no gap can show.",
           "estimate_inputs": [
             {
               "label": "American Indian or Alaska Native students’ access rate (p. 44)",
@@ -974,7 +981,8 @@
               "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
               "year": 2024
             }
-          ]
+          ],
+          "no_difference_assumed": true
         },
         {
           "id": "offers-gender-male",
@@ -992,7 +1000,7 @@
           "display": "81.57%",
           "data_year": "2024 report",
           "accessed": "2026-12-13",
-          "estimate": "The access rate for all public high school students, from the published race access rates weighted by enrollment, on the assumption that girls and boys attend schools offering CS at the same rate as all students.",
+          "estimate": "No published access rate by sex exists, so the site assumes girls and boys attend schools offering CS at the same rate as all students. That all-student rate (81.57%) comes from the published race access rates weighted by enrollment, so no gap can show.",
           "estimate_inputs": [
             {
               "label": "American Indian or Alaska Native students’ access rate (p. 44)",
@@ -1092,7 +1100,8 @@
               "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_203.60.asp?current=yes",
               "year": 2024
             }
-          ]
+          ],
+          "no_difference_assumed": true
         },
         {
           "id": "offers-income-low-income",
@@ -2297,12 +2306,11 @@
       "file": "stage-5-degree.html",
       "datasets": [
         "ipeds",
-        "bb",
-        "scorecard"
+        "taulbee"
       ],
       "has_periods": false,
-      "population": "CS bachelor’s degrees awarded July 2023 to June 2024 (income estimated from earlier graduating classes)",
-      "metric": "CS bachelor’s degrees awarded July 2023 to June 2024 (income estimated from earlier graduating classes)",
+      "population": "CS bachelor’s degrees awarded July 2023 to June 2024 (income share is a proxy from Pell recipients among computing majors in 2023–24)",
+      "metric": "CS bachelor’s degrees awarded July 2023 to June 2024 (income share is a proxy from Pell recipients among computing majors in 2023–24)",
       "values": {
         "current": [
           {
@@ -2461,112 +2469,40 @@
           {
             "id": "degree-share-income-low-income",
             "stage": 5,
-            "metric": "Share of CS bachelor’s graduates who received a Pell grant during college",
-            "group": "income:low-income",
-            "value": 52.58,
+            "metric": "Share of undergraduate computing majors at reporting PhD-granting departments who received a Pell grant",
             "unit": "percent of stage population",
-            "display": "52.58%",
-            "data_year": "2015–16 graduates, scaled by 2020–22 graduates",
-            "year": 2026,
-            "source": "NCES, Baccalaureate and Beyond (B&B:16/20) First Look, NCES 2022-241, Table A-1; U.S. Department of Education, College Scorecard, Most Recent Cohorts Field of Study data (October 2026 release)",
-            "source_short": "NCES B&B and College Scorecard",
-            "url": "https://nces.ed.gov/pubs2022/2022241.pdf",
-            "verified": false,
+            "data_year": "2023–24 academic year",
+            "year": 2024,
+            "source": "Computing Research Association, Taulbee Survey 2024, Table 2b",
+            "source_short": "CRA Taulbee",
+            "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html",
+            "verified": true,
             "accessed": "2026-12-13",
-            "notes": "IPEDS degree counts by major have no income or Pell breakdown, and no published share of CS graduates who received Pell was found. Two published sources are combined. First, 50.9% of all 2015–16 bachelor’s degree earners ever received a Pell grant (NCES B&B:16/20 First Look, Table A-1). Second, College Scorecard national counts for bachelor’s graduates who had federal aid and were working and not enrolled one year after graduating (pooled 2020–21 and 2021–22 graduates). In CS (four-digit CIP codes 1101 to 1199) 73,365 of 108,834 had Pell (67.41%). In all fields 1,357,253 of 2,079,700 had Pell (65.26%), summed over the 319 four-digit fields with national counts. The ratio is 67.41 / 65.26 = 1.03291, and 50.9 x 1.03291 = 52.58%. The Scorecard share is not used on its own because it leaves out graduates who had no federal aid, which makes Pell look more common than it is. Scorecard counts are perturbed for privacy, and the B&B and Scorecard classes graduated years apart from the July 2023 to June 2024 degrees in this stage.",
-            "estimate": "The share of all 2015–16 bachelor’s graduates who ever received a Pell grant (standing in for low income), scaled by how much more often federally aided CS graduates of 2020–21 and 2021–22 had Pell than federally aided graduates in all fields, on the assumption that this CS-to-all ratio is the same for graduates without federal aid and has held steady since 2016.",
-            "estimate_inputs": [
-              {
-                "label": "2015–16 bachelor’s degree earners who ever received a Pell grant, percent (Table A-1)",
-                "value": 50.9,
-                "source": "NCES, Baccalaureate and Beyond (B&B:16/20) First Look, NCES 2022-241, Table A-1",
-                "url": "https://nces.ed.gov/pubs2022/2022241.pdf",
-                "year": 2022
-              },
-              {
-                "label": "CS bachelor’s graduates (CIP 11) with federal aid who received Pell and were working and not enrolled 1 year later, 2020–21 and 2021–22 graduates (EARN_COUNT_WNE_PELL_1YR_NAT, summed)",
-                "value": 73365,
-                "source": "U.S. Department of Education, College Scorecard, Most Recent Cohorts Field of Study data (October 2026 release)",
-                "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
-                "year": 2026
-              },
-              {
-                "label": "All CS bachelor’s graduates (CIP 11) with federal aid working and not enrolled 1 year later, same cohorts (EARN_COUNT_WNE_1YR_NAT, summed)",
-                "value": 108834,
-                "source": "U.S. Department of Education, College Scorecard, Most Recent Cohorts Field of Study data (October 2026 release)",
-                "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
-                "year": 2026
-              },
-              {
-                "label": "Bachelor’s graduates in all fields with federal aid who received Pell and were working and not enrolled 1 year later, same cohorts (EARN_COUNT_WNE_PELL_1YR_NAT, summed)",
-                "value": 1357253,
-                "source": "U.S. Department of Education, College Scorecard, Most Recent Cohorts Field of Study data (October 2026 release)",
-                "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
-                "year": 2026
-              },
-              {
-                "label": "Bachelor’s graduates in all fields with federal aid working and not enrolled 1 year later, same cohorts (EARN_COUNT_WNE_1YR_NAT, summed)",
-                "value": 2079700,
-                "source": "U.S. Department of Education, College Scorecard, Most Recent Cohorts Field of Study data (October 2026 release)",
-                "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
-                "year": 2026
-              }
-            ]
+            "derived": true,
+            "group": "income:low-income",
+            "value": 25.25,
+            "display": "25.25%",
+            "proxy": "Undergraduate computing majors who received a Pell grant during one academic year stand in for low-income CS bachelor’s graduates.",
+            "notes": "No published share of CS bachelor’s graduates who received Pell was found (IPEDS degree counts by major have no Pell breakdown, and NCES B&B and NPSAS tables do not cross Pell receipt with major). Step 1. 27,591 ÷ 109,290 = 0.252457. Step 2. × 100 = 25.2457, rounded to 25.25%. Taulbee Survey 2024, Table 2b (Undergraduate majors with Pell Grants and First Generation status) reads: Pell Grant, 69 departments reporting, total enrollment 109,290, students with status 27,591, 25.2% of enrollment. Table 2c splits these into 54 U.S. public departments (24,245 of 95,004, 25.5%) and 15 U.S. private departments (3,346 of 14,286, 23.4%). The same table gives 31.6% as the overall NCES Pell percent for all undergraduates (IPEDS 2022–23), a different population that is not compared here. Caveats. These are enrolled majors, not graduates. Only PhD-granting computing departments that chose to answer are counted, so the figure leans toward research universities. Pell status covers one academic year, the same kind of measure as the stage 4 Pell share, so it is lower than the share of graduates who ever received Pell. An earlier version of this stage used an estimate of 52.58% built from the share of all 2015–16 graduates who ever received Pell (50.9%, NCES B&B:16/20). It was replaced because an ever-received share counts any year of college and cannot sit beside the one-year Pell share at stage 4, and because a published CS-specific figure exists."
           },
           {
             "id": "degree-share-income-not-low-income",
             "stage": 5,
-            "metric": "Share of CS bachelor’s graduates who received a Pell grant during college",
-            "group": "income:not-low-income",
-            "value": 47.42,
+            "metric": "Share of undergraduate computing majors at reporting PhD-granting departments who received a Pell grant",
             "unit": "percent of stage population",
-            "display": "47.42%",
-            "data_year": "2015–16 graduates, scaled by 2020–22 graduates",
-            "year": 2026,
-            "source": "NCES, Baccalaureate and Beyond (B&B:16/20) First Look, NCES 2022-241, Table A-1; U.S. Department of Education, College Scorecard, Most Recent Cohorts Field of Study data (October 2026 release)",
-            "source_short": "NCES B&B and College Scorecard",
-            "url": "https://nces.ed.gov/pubs2022/2022241.pdf",
-            "verified": false,
+            "data_year": "2023–24 academic year",
+            "year": 2024,
+            "source": "Computing Research Association, Taulbee Survey 2024, Table 2b",
+            "source_short": "CRA Taulbee",
+            "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html",
+            "verified": true,
             "accessed": "2026-12-13",
-            "notes": "IPEDS degree counts by major have no income or Pell breakdown, and no published share of CS graduates who received Pell was found. Two published sources are combined. First, 50.9% of all 2015–16 bachelor’s degree earners ever received a Pell grant (NCES B&B:16/20 First Look, Table A-1). Second, College Scorecard national counts for bachelor’s graduates who had federal aid and were working and not enrolled one year after graduating (pooled 2020–21 and 2021–22 graduates). In CS (four-digit CIP codes 1101 to 1199) 73,365 of 108,834 had Pell (67.41%). In all fields 1,357,253 of 2,079,700 had Pell (65.26%), summed over the 319 four-digit fields with national counts. The ratio is 67.41 / 65.26 = 1.03291, and 50.9 x 1.03291 = 52.58%, so graduates who did not receive Pell are the other 47.42%. The Scorecard share is not used on its own because it leaves out graduates who had no federal aid, which makes Pell look more common than it is. Scorecard counts are perturbed for privacy, and the B&B and Scorecard classes graduated years apart from the July 2023 to June 2024 degrees in this stage.",
-            "estimate": "100 minus the estimated low-income share (52.58%), which takes the share of all 2015–16 bachelor’s graduates who ever received a Pell grant (standing in for low income), scaled by how much more often federally aided CS graduates of 2020–21 and 2021–22 had Pell than federally aided graduates in all fields, on the assumption that this CS-to-all ratio is the same for graduates without federal aid and has held steady since 2016.",
-            "estimate_inputs": [
-              {
-                "label": "2015–16 bachelor’s degree earners who ever received a Pell grant, percent (Table A-1)",
-                "value": 50.9,
-                "source": "NCES, Baccalaureate and Beyond (B&B:16/20) First Look, NCES 2022-241, Table A-1",
-                "url": "https://nces.ed.gov/pubs2022/2022241.pdf",
-                "year": 2022
-              },
-              {
-                "label": "CS bachelor’s graduates (CIP 11) with federal aid who received Pell and were working and not enrolled 1 year later, 2020–21 and 2021–22 graduates (EARN_COUNT_WNE_PELL_1YR_NAT, summed)",
-                "value": 73365,
-                "source": "U.S. Department of Education, College Scorecard, Most Recent Cohorts Field of Study data (October 2026 release)",
-                "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
-                "year": 2026
-              },
-              {
-                "label": "All CS bachelor’s graduates (CIP 11) with federal aid working and not enrolled 1 year later, same cohorts (EARN_COUNT_WNE_1YR_NAT, summed)",
-                "value": 108834,
-                "source": "U.S. Department of Education, College Scorecard, Most Recent Cohorts Field of Study data (October 2026 release)",
-                "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
-                "year": 2026
-              },
-              {
-                "label": "Bachelor’s graduates in all fields with federal aid who received Pell and were working and not enrolled 1 year later, same cohorts (EARN_COUNT_WNE_PELL_1YR_NAT, summed)",
-                "value": 1357253,
-                "source": "U.S. Department of Education, College Scorecard, Most Recent Cohorts Field of Study data (October 2026 release)",
-                "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
-                "year": 2026
-              },
-              {
-                "label": "Bachelor’s graduates in all fields with federal aid working and not enrolled 1 year later, same cohorts (EARN_COUNT_WNE_1YR_NAT, summed)",
-                "value": 2079700,
-                "source": "U.S. Department of Education, College Scorecard, Most Recent Cohorts Field of Study data (October 2026 release)",
-                "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
-                "year": 2026
-              }
-            ]
+            "derived": true,
+            "group": "income:not-low-income",
+            "value": 74.75,
+            "display": "74.75%",
+            "proxy": "Undergraduate computing majors who did not receive a Pell grant during one academic year stand in for CS bachelor’s graduates who are not low-income.",
+            "notes": "Step 1. 109,290 − 27,591 = 81,699 majors without a Pell grant. Step 2. 81,699 ÷ 109,290 = 0.747543, rounded to 74.75%. Taulbee Survey 2024, Table 2b (Undergraduate majors with Pell Grants and First Generation status) reads: Pell Grant, 69 departments reporting, total enrollment 109,290, students with status 27,591, 25.2% of enrollment. Table 2c splits these into 54 U.S. public departments (24,245 of 95,004, 25.5%) and 15 U.S. private departments (3,346 of 14,286, 23.4%). The same table gives 31.6% as the overall NCES Pell percent for all undergraduates (IPEDS 2022–23), a different population that is not compared here. Caveats. These are enrolled majors, not graduates. Only PhD-granting computing departments that chose to answer are counted, so the figure leans toward research universities. Pell status covers one academic year, the same kind of measure as the stage 4 Pell share, so it is lower than the share of graduates who ever received Pell. An earlier version of this stage used an estimate of 52.58% built from the share of all 2015–16 graduates who ever received Pell (50.9%, NCES B&B:16/20). It was replaced because an ever-received share counts any year of college and cannot sit beside the one-year Pell share at stage 4, and because a published CS-specific figure exists."
           }
         ]
       }
