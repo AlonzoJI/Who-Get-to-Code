@@ -131,16 +131,6 @@
       "publisher": "NCES, U.S. Department of Education",
       "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_216.60.asp"
     },
-    "bb": {
-      "name": "Baccalaureate and Beyond (B&B:16/20) First Look",
-      "publisher": "NCES, U.S. Department of Education",
-      "url": "https://nces.ed.gov/pubs2022/2022241.pdf"
-    },
-    "scorecard": {
-      "name": "College Scorecard, field of study data",
-      "publisher": "U.S. Department of Education",
-      "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip"
-    },
     "taulbee": {
       "name": "Taulbee Survey 2024, Table 2b",
       "publisher": "Computing Research Association",
@@ -2514,7 +2504,8 @@
       "short": "Hired in tech",
       "file": "stage-6-hired.html",
       "datasets": [
-        "ncses"
+        "ncses",
+        "taulbee"
       ],
       "has_periods": false,
       "population": "College-educated computer and mathematical scientists younger than 76 (2023 survey)",

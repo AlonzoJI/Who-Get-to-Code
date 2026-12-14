@@ -567,18 +567,6 @@
     },
     {
       "kind": "source",
-      "apa": "Henderson, M., Drummond, M., Thomsen, E., Yates, S., & Cooney, J. (2022). *Baccalaureate and Beyond (B&B:16/20): A first look at the 2020 employment and education experiences of 2015–16 college graduates* (NCES 2022-241). U.S. Department of Education, National Center for Education Statistics.",
-      "url": "https://nces.ed.gov/pubs2022/2022241.pdf",
-      "type": "primary"
-    },
-    {
-      "kind": "dataset",
-      "apa": "U.S. Department of Education. (2026). *College Scorecard: Most recent cohorts field of study data* (October 2026 release) [Data set].",
-      "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
-      "type": "primary"
-    },
-    {
-      "kind": "source",
       "apa": "Kim, H. (2025). Who takes computer science in high school? Intersectional and longitudinal evidence. *Policy Futures in Education, 23*(7), 1382–1408.",
       "url": "https://doi.org/10.1177/14782103251341396",
       "type": "primary"
