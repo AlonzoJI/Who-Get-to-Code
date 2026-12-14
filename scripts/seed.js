@@ -1,6 +1,9 @@
-// Loads /data into MongoDB. Safe to run any number of times: every document is
-// upserted on a stable key (sourceFile + recordId for datapoints, key for
-// sources), so a second run updates in place instead of duplicating.
+// Loads /data into MongoDB. Safe to run any number of times. Every document is
+// replaced whole on a stable key (sourceFile + recordId for datapoints, key for
+// sources), so a second run never duplicates and a field removed from /data is
+// removed from the database too. Datapoints and sources that are no longer in
+// /data are deleted, so the database matches the files exactly. Only these two
+// collections are touched; submissions are never read or changed.
 //
 // Run with: corepack pnpm seed   (reads MONGODB_URI from .env)
 import { fileURLToPath } from 'node:url';
@@ -19,35 +22,38 @@ export async function seed(db, { log = console.log } = {}) {
   const now = new Date();
 
   const datapoints = buildDatapoints(files);
-  const dp = await db.collection('datapoints').bulkWrite(
-    datapoints.map((doc) => ({
-      updateOne: {
-        filter: { sourceFile: doc.sourceFile, recordId: doc.recordId },
-        update: { $set: { ...doc, seededAt: now }, $setOnInsert: { createdAt: now } },
-        upsert: true,
-      },
-    })),
-    { ordered: false }
-  );
+  const dp = await replaceAll(db.collection('datapoints'), datapoints, (d) => ({ sourceFile: d.sourceFile, recordId: d.recordId }), now);
+  const keep = new Set(datapoints.map((d) => `${d.sourceFile}|${d.recordId}`));
+  const staleDp = (await db.collection('datapoints').find({}, { projection: { sourceFile: 1, recordId: 1 } }).toArray())
+    .filter((d) => !keep.has(`${d.sourceFile}|${d.recordId}`)).map((d) => d._id);
+  const dpRemoved = staleDp.length ? (await db.collection('datapoints').deleteMany({ _id: { $in: staleDp } })).deletedCount : 0;
 
   const sources = buildSources(get('bibliography.json'), pagesBySource(root, files), get('readings.json'));
-  const src = await db.collection('sources').bulkWrite(
-    sources.map((doc) => ({
-      updateOne: {
-        filter: { key: doc.key },
-        update: { $set: { ...doc, seededAt: now }, $setOnInsert: { createdAt: now } },
-        upsert: true,
-      },
-    })),
-    { ordered: false }
-  );
+  const src = await replaceAll(db.collection('sources'), sources, (d) => ({ key: d.key }), now);
+  const srcRemoved = (await db.collection('sources').deleteMany({ key: { $nin: sources.map((d) => d.key) } })).deletedCount;
 
   const summary = {
-    datapoints: { inFiles: datapoints.length, inserted: dp.upsertedCount, updated: dp.modifiedCount },
-    sources: { inFiles: sources.length, inserted: src.upsertedCount, updated: src.modifiedCount },
+    datapoints: { inFiles: datapoints.length, inserted: dp.upsertedCount, updated: dp.modifiedCount, removed: dpRemoved },
+    sources: { inFiles: sources.length, inserted: src.upsertedCount, updated: src.modifiedCount, removed: srcRemoved },
   };
   log(JSON.stringify(summary, null, 2));
   return summary;
+}
+
+// Replace each document whole, keeping the createdAt of one that already exists.
+async function replaceAll(collection, docs, filterOf, now) {
+  const existing = new Map((await collection.find({}, { projection: { createdAt: 1, sourceFile: 1, recordId: 1, key: 1 } }).toArray())
+    .map((d) => [JSON.stringify(filterOf(d)), d.createdAt]));
+  return collection.bulkWrite(
+    docs.map((doc) => ({
+      replaceOne: {
+        filter: filterOf(doc),
+        replacement: { ...doc, seededAt: now, createdAt: existing.get(JSON.stringify(filterOf(doc))) ?? now },
+        upsert: true,
+      },
+    })),
+    { ordered: false }
+  );
 }
 
 // Run directly (not when imported by tests).

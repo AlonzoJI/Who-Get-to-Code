@@ -39,6 +39,26 @@ test('seeding twice creates no duplicates', async () => {
   assert.equal(await db.collection('sources').countDocuments(), first.sources.inFiles);
 });
 
+test('reseeding removes fields and records that left /data, and keeps createdAt', async () => {
+  await seed(db, quiet);
+  const dp = db.collection('datapoints');
+  const one = await dp.findOne({});
+  await dp.updateOne({ _id: one._id }, { $set: { estimate: 'old estimate', retiredField: true } });
+  const { _id, ...copy } = one;
+  await dp.insertOne({ ...copy, recordId: 'gone-record' });
+  const { _id: srcId, ...srcCopy } = await db.collection('sources').findOne({});
+  await db.collection('sources').insertOne({ ...srcCopy, key: 'gone-source' });
+  const summary = await seed(db, quiet);
+  assert.equal(summary.datapoints.removed, 1);
+  assert.equal(summary.sources.removed, 1);
+  const again = await dp.findOne({ _id: one._id });
+  assert.equal(again.estimate, one.estimate);
+  assert.ok(!('retiredField' in again));
+  assert.equal(again.createdAt.getTime(), one.createdAt.getTime());
+  assert.equal(await dp.countDocuments({ recordId: 'gone-record' }), 0);
+  assert.equal(await db.collection('sources').countDocuments({ key: 'gone-source' }), 0);
+});
+
 test('validators require core fields but allow extra ones', async () => {
   const dp = db.collection('datapoints');
   // Missing source and pipelineStage.
