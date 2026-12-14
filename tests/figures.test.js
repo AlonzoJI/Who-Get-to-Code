@@ -80,11 +80,14 @@ test('seeded pipeline datapoints keep proxy and derived flags', async () => {
   assert.ok(plain, 'records without a proxy store null');
 });
 
-test('the Methods page repeats every no-source line from pipeline.json', () => {
+test('the Methods page repeats every no-source line from pipeline.json', async () => {
   const pipeline = JSON.parse(readFileSync(new URL('pipeline.json', dataDir), 'utf8'));
+  const { noSourceList } = await import('../lib/render.js');
   const methods = readFileSync(new URL('../sources.html', import.meta.url), 'utf8');
+  assert.match(methods, /<!-- @no-source -->/);
+  const list = noSourceList(pipeline);
   const lines = pipeline.stages.flatMap((s) => (s.no_source ?? []).map((e) => e.text));
   assert.ok(lines.length > 0);
-  for (const line of lines) assert.ok(methods.includes(line), line);
+  for (const line of lines) assert.ok(list.includes(line), line);
   assert.doesNotMatch(methods, /No difference assumed/);
 });

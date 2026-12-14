@@ -94,6 +94,7 @@ function sitePartials() {
           .replace(/<!-- @law-box ([\w-]+) -->/g, (_, file) => render.lawBox(readJson(file)))
           .replace('<!-- @figure-summary -->', () => render.figureSummary(render.collectFigures(readAllData())))
           .replace('<!-- @figure-table -->', () => render.figureTable(render.collectFigures(readAllData())))
+          .replace('<!-- @no-source -->', () => render.noSourceList(readJson('pipeline')))
           .replace('<!-- @estimates -->', () => render.estimatesList(render.collectFigures(readAllData())))
           .replace('<!-- @bibliography -->', () => render.bibliography(readJson('bibliography')))
           .replace(/<!-- @debate ([\w-]+) -->/g, (_, file) => render.debateCard(readJson(file)))

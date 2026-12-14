@@ -270,11 +270,11 @@ test('stage 01 sex and income shares recompute from the 2023-24 CRDC and CCD cou
   const rate = (g) => s1.inputs.find((r) => r.group === g).value;
   assert.equal(rate('gender:female'), share(girls, 6385371));
   assert.equal(rate('gender:male'), share(boys, 6731089));
-  const members = 8559472; const lunch = 4231134;
+  const members = 9021141; const lunch = 4486076;
   assert.equal(recordFor(s1, 'income:low-income', 'current').value, share(lunch, members));
   assert.equal(recordFor(s1, 'income:not-low-income', 'current').value, share(members - lunch, members));
-  assert.equal(rate('income:low-income'), share(lunch, lunch + 1364261));
-  assert.equal(rate('income:not-low-income'), share(members - lunch, members + 2351531 - lunch - 1364261));
+  assert.equal(rate('income:low-income'), share(lunch, lunch + 1445193));
+  assert.equal(rate('income:not-low-income'), share(members - lunch, members + 2489340 - lunch - 1445193));
   for (const r of [...s1.values.current, ...s1.inputs].filter((x) => !x.group.startsWith('race:') && x.group !== 'all')) {
     assert.equal(r.verified, true, r.id);
     assert.equal(r.derived, true, r.id);
