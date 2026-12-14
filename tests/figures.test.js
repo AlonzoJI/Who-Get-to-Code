@@ -19,7 +19,7 @@ test('collects figures from every data file that shows numbers', () => {
 test('the Methods page includes every pipeline share, its stage 1 inputs and the remaining gaps', () => {
   const pipeline = rows.filter((r) => r.file === 'pipeline.json');
   assert.equal(pipeline.length, 100);
-  assert.equal(pipeline.filter((r) => r.verified).length, 84);
+  assert.equal(pipeline.filter((r) => r.verified).length, 86);
   assert.ok(pipeline.filter((r) => r.kind === 'placeholder').every((r) => r.value === null));
   // An estimate shows its value and is never counted as verified.
   for (const r of pipeline.filter((x) => x.kind === 'estimate')) {

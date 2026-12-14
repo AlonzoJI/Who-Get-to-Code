@@ -189,7 +189,22 @@ test('derived points are flagged and stage 1 keeps the published access rates', 
   const s1 = data.stages[0];
   assert.ok(s1.values.current.filter((r) => r.group.startsWith('race:')).every((r) => r.derived === true));
   assert.equal(s1.inputs.find((r) => r.group === 'race:black').value, 80);
-  assert.equal(recordFor(data.stages[5], 'race:pacific-islander', 'after').verified, false);
+  const nhpi = recordFor(data.stages[5], 'race:pacific-islander', 'after');
+  assert.equal(nhpi.verified, true);
+  assert.equal(nhpi.derived, true);
+});
+
+test('stage 06 shares recompute from NSF 25-322 Table 2-1 and the income estimate from its inputs', () => {
+  const data = load('pipeline');
+  const s6 = data.stages[5];
+  assert.equal(s6.gaps, undefined);
+  assert.equal(recordFor(s6, 'race:hispanic', 'current').value, Math.round((10000 * 425000) / 4573000) / 100);
+  assert.equal(recordFor(s6, 'gender:female', 'current').value, Math.round((10000 * 1214000) / 4573000) / 100);
+  const low = recordFor(s6, 'income:low-income', 'current');
+  assert.equal(low.verified, false);
+  const [pell, enrolled] = low.estimate_inputs.map((i) => i.value);
+  assert.equal(low.value, Math.round((10000 * pell) / enrolled) / 100);
+  assert.equal(recordFor(s6, 'income:not-low-income', 'current').value, Math.round(100 * (100 - low.value)) / 100);
 });
 
 test('the headline fills from verified records and falls back to the placeholder', async () => {
