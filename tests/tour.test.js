@@ -91,6 +91,15 @@ test('the tour and the walkthrough share one role key', () => {
   assert.match(read('../src/tour/tour.js'), /ROLE_KEY/);
 });
 
+test('every stage page links to its step in the guided path', () => {
+  for (const page of data.pages) {
+    const n = Number(page.n);
+    assert.ok(read(`../${page.file}`).includes(`<!-- @guided-path ${n} -->`), page.file);
+    assert.match(guidedPathLink(data.pages, n), new RegExp(`walkthrough\\.html#step-${n}`));
+  }
+  assert.throws(() => guidedPathLink(data.pages, 7));
+});
+
 test('only the home page loads the tour, and the footer links back to it', () => {
   assert.match(read('../index.html'), /<!-- @tour -->/);
   assert.match(read('../index.html'), /src\/tour\/tour\.js/);
