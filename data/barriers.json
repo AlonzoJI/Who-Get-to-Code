@@ -35,7 +35,7 @@
         {
           "id": "ap-gatekeeping",
           "title": "Grade cutoffs for AP",
-          "sentence": "When schools set grade or test cutoffs for AP, fewer Black and Hispanic students take AP than white students with similar records. The same rules later steer Black students away from highly selective colleges.",
+          "sentence": "When schools set grade or test cutoffs for AP, fewer Black and Hispanic students take AP than white students with similar, relatively low prior achievement. The same rules later steer Black and Asian or Pacific Islander students away from highly selective colleges.",
           "in_school": "A student needs a B in algebra and a teacher's signature to sign up for AP CS.",
           "stages": ["03", "04"],
           "readings": [
@@ -50,7 +50,7 @@
           "studies": [
             {
               "cite": "Hirschl and Smith (2023)",
-              "finding": "In Wisconsin, performance-based AP entry rules produced Black-white and Hispanic-white gaps in AP participation even among students with similar prior achievement.",
+              "finding": "In Wisconsin, performance-based AP entry rules produced Black-white and Hispanic-white gaps in AP participation even among students with similar, relatively low prior achievement.",
               "apa": "Hirschl, N., & Smith, C. M. (2023). Advanced Placement gatekeeping and racialized tracking. *Sociology of Education, 96*(3), 190–210. https://doi.org/10.1177/00380407231161334",
               "url": "https://doi.org/10.1177/00380407231161334"
             }
@@ -59,7 +59,7 @@
         {
           "id": "recommendations",
           "title": "Bias in who gets recommended",
-          "sentence": "School counselors who rated transcripts that were the same except for the name were least likely to recommend Black girls for AP Calculus.",
+          "sentence": "School counselors who rated transcripts that were the same except for the name were less likely to recommend Black girls for AP Calculus and rated them least prepared.",
           "in_school": "A counselor fills the AP CS section with the students who seem ready.",
           "stages": ["03", "02"],
           "readings": [
@@ -74,7 +74,7 @@
           "studies": [
             {
               "cite": "Francis et al. (2019)",
-              "finding": "In an audit study, counselors saw identical transcripts with names suggesting race and gender, and Black female students were least likely to be recommended for AP Calculus.",
+              "finding": "In an audit study, counselors saw identical transcripts with names suggesting race and gender, and Black female students were less likely to be recommended for AP Calculus and were rated least prepared.",
               "apa": "Francis, D. V., de Oliveira, A. C. M., & Dimmitt, C. (2019). Do school counselors exhibit bias in recommending students for advanced coursework? *The B.E. Journal of Economic Analysis & Policy, 19*(4), Article 20180189. https://doi.org/10.1515/bejeap-2018-0189",
               "url": "https://doi.org/10.1515/bejeap-2018-0189"
             }
@@ -83,7 +83,7 @@
         {
           "id": "expectations",
           "title": "Teacher expectations",
-          "sentence": "Teachers can read the way a student talks as a sign of ability, and many CS teachers steer away from talking about race in their teaching.",
+          "sentence": "Teachers can read the way a student talks as a sign of ability, and in one CS teacher workshop, teachers often avoided or deflected talk about race.",
           "in_school": "A student who explains code in the way they talk at home gets corrected instead of heard.",
           "stages": ["02", "03"],
           "readings": [
@@ -139,7 +139,7 @@
         {
           "id": "early-experience",
           "title": "Fewer early chances to code",
-          "sentence": "For young women surveyed in high school, programming and taking the AP CS exam best predicted still being in a computing major three years later.",
+          "sentence": "Girls are less likely than boys to have learned CS before they reach a high school class. For young women, programming in high school and taking the AP CS exam best predicted still being in a computing major three years later.",
           "in_school": "AP CS is the first coding class the school offers, so students who never coded before start behind.",
           "stages": ["05", "03"],
           "readings": [
@@ -147,11 +147,17 @@
               "reading_id": "tracked-eisner",
               "cite": "Eisner (2003)",
               "pages": "course reader pp. 1–2",
-              "shows": "Moving every student to the same place at the same pace favors students who start ahead. Eisner writes about schools in general, not gender or CS.",
+              "shows": "Moving every student to the same place at the same pace favors students who start ahead. Eisner names no group. The research studies show that girls more often start behind in CS.",
               "apa": "Eisner, E. W. (2003). Questionable assumptions about schooling. *Phi Delta Kappan, 84*(9), 648–657."
             }
           ],
           "studies": [
+            {
+              "cite": "Wang et al. (2016)",
+              "finding": "In national surveys, female students were less likely than male students to have learned CS or to feel confident they could learn it.",
+              "apa": "Wang, J., Hong, H., Ravitz, J., & Hejazi Moghadam, S. (2016). Landscape of K-12 computer science education in the U.S.: Perceptions, access, and barriers. In *Proceedings of the 47th ACM Technical Symposium on Computing Science Education* (pp. 645–650). Association for Computing Machinery. https://doi.org/10.1145/2839509.2844628",
+              "url": "https://doi.org/10.1145/2839509.2844628"
+            },
             {
               "cite": "Weston et al. (2019)",
               "finding": "Programming in high school, taking the AP CS exam and an awards program best predicted young women's persistence in computing and tech majors three years later.",
@@ -184,7 +190,7 @@
             },
             {
               "cite": "Francis et al. (2019)",
-              "finding": "Counselors were least likely to recommend Black female students for AP Calculus when transcripts were otherwise identical.",
+              "finding": "Counselors were less likely to recommend Black female students for AP Calculus and rated them least prepared when transcripts were otherwise identical.",
               "apa": "Francis, D. V., de Oliveira, A. C. M., & Dimmitt, C. (2019). Do school counselors exhibit bias in recommending students for advanced coursework? *The B.E. Journal of Economic Analysis & Policy, 19*(4), Article 20180189. https://doi.org/10.1515/bejeap-2018-0189",
               "url": "https://doi.org/10.1515/bejeap-2018-0189"
             }

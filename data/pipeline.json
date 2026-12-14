@@ -510,7 +510,7 @@
             "verified": false,
             "accessed": "2026-12-13",
             "notes": "No published access rate by sex was found. Code.org’s 2024 report gives CS participation by gender but not access. The estimate takes 7,561,543 girls out of 15,583,361 public school students in grades 9–12 (ACS 2024 1-year, Table B14002), which is 48.52%. If girls and boys attend schools that offer CS at the same rate, their share of students at those schools equals their share of all students. So this figure matches the baseline by assumption, not by measurement, and it cannot show a gap.",
-            "estimate": "No published figure gives this share, so the site assumes girls and boys attend schools offering CS at the same rate. Girls’ share of students at those schools then equals their share of all public high school students (48.52%), so no gap can show.",
+            "estimate": "No published figure gives this share, so the site assumes girls and boys attend schools offering CS at the same rate. Girls’ share of students at those schools then equals their share of all public high school students, so no gap can show.",
             "estimate_inputs": [
               {
                 "label": "Girls enrolled in public school grades 9–12, 2024",
@@ -545,7 +545,7 @@
             "verified": false,
             "accessed": "2026-12-13",
             "notes": "No published access rate by sex was found. Code.org’s 2024 report gives CS participation by gender but not access. The estimate takes 8,021,818 boys out of 15,583,361 public school students in grades 9–12 (ACS 2024 1-year, Table B14002), which is 51.48%. If girls and boys attend schools that offer CS at the same rate, their share of students at those schools equals their share of all students. So this figure matches the baseline by assumption, not by measurement, and it cannot show a gap.",
-            "estimate": "No published figure gives this share, so the site assumes girls and boys attend schools offering CS at the same rate. Boys’ share of students at those schools then equals their share of all public high school students (51.48%), so no gap can show.",
+            "estimate": "No published figure gives this share, so the site assumes girls and boys attend schools offering CS at the same rate. Boys’ share of students at those schools then equals their share of all public high school students, so no gap can show.",
             "estimate_inputs": [
               {
                 "label": "Boys enrolled in public school grades 9–12, 2024",
@@ -2689,7 +2689,7 @@
             "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html",
             "verified": false,
             "accessed": "2026-12-13",
-            "estimate": "Assumes college-educated computing workers grew up in low-income families at the same rate as today’s computing majors receive Pell grants, using 27,591 Pell recipients out of 109,290 undergraduate majors in 69 U.S. PhD-granting computing departments in 2023–24.",
+            "estimate": "Assumes college-educated computing workers grew up in low-income families at the same rate as today’s computing majors receive Pell grants, using 27,591 Pell recipients out of 109,290 undergraduate majors in 69 U.S. PhD-granting computing departments in 2023–24. It reuses the stage 5 figure, so it matches stage 5 by construction and cannot show any change between degree and job. The 2023–24 year is the year of that input, not of the workforce survey.",
             "estimate_inputs": [
               {
                 "label": "Undergraduate computing majors receiving Pell grants, 69 reporting U.S. departments, 2023–24",
@@ -2723,7 +2723,7 @@
             "url": "https://datavisualization.cra.org/TaulbeeSurvey/CRA_Taulbee_Survey_Report_2024.html",
             "verified": false,
             "accessed": "2026-12-13",
-            "estimate": "Assumes college-educated computing workers grew up outside low-income families at the same rate as today’s computing majors do not receive Pell grants, taking 100 minus the 25.25% Pell share of 109,290 undergraduate majors in 69 U.S. PhD-granting computing departments in 2023–24.",
+            "estimate": "Assumes college-educated computing workers grew up outside low-income families at the same rate as today’s computing majors do not receive Pell grants, taking 100 minus the 25.25% Pell share of 109,290 undergraduate majors in 69 U.S. PhD-granting computing departments in 2023–24. It reuses the stage 5 figure, so it matches stage 5 by construction and cannot show any change between degree and job. The 2023–24 year is the year of that input, not of the workforce survey.",
             "estimate_inputs": [
               {
                 "label": "Undergraduate computing majors receiving Pell grants, 69 reporting U.S. departments, 2023–24",

@@ -74,7 +74,10 @@ export function enhanceDeck(deck) {
     if (target === index) return;
     const onDot = dotButtons.includes(document.activeElement);
     const inSlide = slides[index].contains(document.activeElement);
-    go(target, { focus: onDot ? 'dot' : inSlide ? 'heading' : null, source: 'key' });
+    // Back or Next becomes disabled at either end; move focus off it so it is not lost to <body>.
+    const onEndButton = (document.activeElement === back && target === 0 && !opts.wrap)
+      || (document.activeElement === next && target === total - 1 && !opts.wrap);
+    go(target, { focus: onDot ? 'dot' : (inSlide || onEndButton) ? 'heading' : null, source: 'key' });
   });
 
   // ── swipe on touch and pen. touch-action: pan-y (CSS) keeps vertical scrolling native. ──

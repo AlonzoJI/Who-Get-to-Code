@@ -137,7 +137,7 @@ test('cards show barriers when the file is there and nothing when it is not', ()
   const sel = { dimension: 'race', group: 'black' };
   const withB = renderStageCard(p, p.stages[2], sel, barriers);
   assert.match(withB, /What gets in the way/);
-  assert.match(withB, /From class: Author \(2000\), pp\. 1-2/);
+  assert.match(withB, /From class<\/span> Author \(2000\), pp\. 1-2/);
   const without = renderStageCard(p, p.stages[2], sel, null);
   assert.doesNotMatch(without, /What gets in the way/);
   assert.doesNotMatch(without, /coming soon/i);

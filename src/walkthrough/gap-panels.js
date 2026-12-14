@@ -39,7 +39,7 @@ export function gapPanels(pipeline, n, { idPrefix = `wt${n}`, headingLevel = 3 }
     });
     const base = baselineSource(pipeline, d.id);
     return `${panel}
-      <p class="chart-src wt-gap-base"><span>High school share: ${base || 'no verified source yet'}</span></p>`;
+      <p class="chart-src wt-gap-base"><span>High school share: ${base || 'no published source'}</span></p>`;
   });
   return `<div class="wt-gap">
     <p class="wt-gap-lead">Who is at stage ${esc(stage.n)}, compared with all public high school students. This stage counts its own group of people in its own year.</p>

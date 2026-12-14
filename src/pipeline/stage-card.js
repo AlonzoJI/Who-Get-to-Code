@@ -42,7 +42,7 @@ function dots(period, model) {
     `<i class="${g.key === model.key ? 'is-sel' : `g${gi % 2}`}"></i>`)).join('');
   const others = period.grid.filter((g) => g.key !== model.key).map((g) => `${g.label} ${g.count}`).join(', ');
   const mine = period.grid.find((g) => g.key === model.key);
-  const label = `100 dots, one for each 1 in 100 at this stage. ${mine.label}: ${mine.count}. Other groups: ${others}.${period.kind === 'estimate' ? ' These are estimates.' : ''}`;
+  const label = `100 dots, one for each 1 in 100 at this stage. ${mine.label}: ${mine.count}. Other groups: ${others}.${period.kind === 'estimate' ? ' These are estimates.' : period.kind === 'proxy' ? ' These come from a proxy that measures something close.' : ''}`;
   return `<figure class="pc-dots-fig">
       <div class="pc-dots${period.kind === 'estimate' ? ' is-estimate' : ''}" role="img" aria-label="${esc(label)}">${cells}</div>
       <figcaption class="pc-dots-cap${period.kind === 'estimate' ? ' is-estimate' : ''}"><i class="is-sel" aria-hidden="true"></i>${esc(mine.label)} <i class="g0" aria-hidden="true"></i><i class="g1" aria-hidden="true"></i>Other groups. Each dot is 1 in 100.</figcaption>
@@ -89,7 +89,7 @@ function barrierList(model, h) {
         const reading = b.readings?.[0];
         const study = b.studies?.[0];
         const cites = [
-          reading ? `From class: ${esc(reading.cite)}${reading.pages ? `, ${esc(reading.pages)}` : ''}` : '',
+          reading ? `<span class="bar-k">From class</span> ${esc(reading.cite)}${reading.pages ? `, ${esc(reading.pages)}` : ''}` : '',
           study ? (study.url ? `<a href="${esc(study.url)}" rel="noopener" target="_blank">${esc(study.cite)}</a>` : esc(study.cite)) : '',
         ].filter(Boolean).join('. ');
         return `<li><b>${esc(b.title)}.</b> ${esc(b.sentence)}${cites ? ` <span class="pc-cite">${cites}</span>` : ''}</li>`;

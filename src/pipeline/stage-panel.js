@@ -40,7 +40,7 @@ function rowHtml(row, max) {
   if (row.missing) {
     return `<li class="gv-row is-missing">
       <div class="gv-line"><span class="gv-name">${esc(row.group.label)}</span><span class="gv-val gv-none">No figure</span></div>
-      <p class="gv-cmp">${esc(row.gap ?? 'No verified figure yet.')}</p>
+      <p class="gv-cmp">${esc(row.gap ?? 'No published figure for this group at this stage.')}</p>
       ${badge}
     </li>`;
   }
@@ -49,6 +49,12 @@ function rowHtml(row, max) {
     row.proxy ? '<span class="gv-flag gv-flag-proxy">Proxy</span>' : '',
     row.estimate ? estBadge : '',
   ].join('');
+  if (row.record?.no_difference_assumed === true) {
+    return `<li class="gv-row is-none is-estimate">
+      <div class="gv-line"><span class="gv-name">${esc(row.group.label)}</span><span class="gv-val">${flags}<b>No difference assumed</b></span></div>
+      <p class="gv-est"><span class="visually-hidden">How it was estimated: </span>${esc(row.estimate)} <a href="sources.html#est-${esc(row.record.id)}">See the inputs</a></p>
+    </li>`;
+  }
   return `<li class="gv-row is-${row.direction ?? 'none'}${row.estimate ? ' is-estimate' : ''}">
       <div class="gv-line"><span class="gv-name">${esc(row.group.label)}</span><span class="gv-val">${flags}<b>${esc(row.display)}</b></span></div>
       ${track(row, max)}
@@ -78,7 +84,7 @@ export function renderStagePanel(pipeline, stageRef, dimensionId, options = {}) 
       <span class="gv-n">${esc(stage.n)}</span>
       <h${h} class="gv-title" id="${id}-title">${esc(title)}</h${h}>
       <p class="gv-pop">${esc(stage.population)}</p>
-      <p class="gv-year"><span class="label">Year</span> ${model.years.length ? esc(model.years.join(' and ')) : 'No verified figure yet'}</p>
+      <p class="gv-year"><span class="label">Year</span> ${model.years.length ? esc(model.years.join(' and ')) : 'No published figure'}</p>
     </header>
     ${periods}
     <p class="chart-src gv-src">${sources.length ? `<span>Source${sources.length > 1 ? 's' : ''}: ${sources.join('; ')}</span>` : '<span>No verified source for this group type yet.</span>'}</p>

@@ -226,3 +226,18 @@ test('the table version shows proxy notes and gap sentences', async () => {
   assert.match(html, /Proxy\. Counts something close instead\./);
   assert.match(html, /No figure<span class="pl-src">No source reports this group here\.<\/span>/);
 });
+
+test('a no-difference-assumed record shows the words, not its number, in the stage panel and table', async () => {
+  const { representationTable } = await import('../lib/render.js');
+  const pipeline = load('pipeline');
+  const stage1 = pipeline.stages.find((s) => s.n === '01');
+  const female = stage1.values.current.find((r) => r.group === 'gender:female');
+  assert.equal(female.no_difference_assumed, true);
+  assert.doesNotMatch(female.estimate, /\d+\.\d+%/);
+  const panel = renderStagePanel(pipeline, '01', 'gender');
+  assert.match(panel, /No difference assumed/);
+  assert.doesNotMatch(panel, new RegExp(female.display.replace('.', '\\.')));
+  const table = representationTable(pipeline);
+  // The baseline column still shows 48.52% (a real figure); the stage 1 cells say the words instead.
+  assert.equal(table.match(/No difference assumed/g)?.length, 2);
+});
