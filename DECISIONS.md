@@ -136,3 +136,10 @@ Calls made while running the "no placeholders + guided tour" job on Dec 13, 2026
 83. **Stage 6 low-income says it reuses the stage 5 Taulbee figure.** Stage 6 matches stage 5 by construction and can't show change, and its 2023–24 year is the year of the input. It stays an estimate.
 84. **Small copy fixes.** The card's "From class" is a label, not "From class:". "No verified figure yet" and "no verified source yet" became "No published figure" and "no published source". The table's "Pending" became "No figure". Proxy dot grids say they come from a proxy. The styleguide's placeholder tile is labelled retired.
 85. **Left as is.** The Love chapter title keeps APA title case ("The Hunger Games"). `admin.html` throws under `vite preview` because `/api` is not served there. That code was not changed in this job.
+
+## Job 4 setup (real differences and the replay button)
+
+86. **Job 3 had finished, so Agents C and D run now as a new job**, in parallel worktrees branched from `d38486a`. A shared contract assigns files so the two never edit the same one. Agent C owns the data, pipeline code, stage pages, Methods page, REQUIREMENTS.md and tests. Agent D owns the home hero, the tour, the footer link and the tour test.
+87. **Agents do not edit DECISIONS.md or CLAUDE.md.** Each writes its calls to a log in the session scratchpad and the lead copies them here, so the merge has no conflicts in the log.
+88. **Raw data files (CRDC, CCD, IPEDS) are downloaded only to the session scratchpad.** Only the derived figures, their arithmetic and their sources go into the repo.
+89. **CLAUDE.md said every group-stage needs a record.** The author has now asked to remove groups that no source can show a difference for. The lead updates that line after the merge so the project rules match.
