@@ -9,6 +9,11 @@
       .sw i{display:block;height:44px;margin-bottom:10px;border:1px solid var(--line)}
       .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:20px}
       .type-sample > *{margin-bottom:18px}
+      /* looks like the page h1 without adding a second h1 to the page */
+      .h1-sample{font-size:52px;line-height:1.06;font-weight:300;letter-spacing:-.025em;color:var(--t0);margin:0}
+      .h2-sample{font-size:30px;line-height:1.2;font-weight:300;letter-spacing:-.025em;color:var(--t0)}
+      @media (max-width:840px){ .h1-sample{font-size:34px} .h2-sample{font-size:23px} }
+      h2.eyebrow{font-weight:400}
     </style>
   </head>
   <body data-page="styleguide">
@@ -22,7 +27,7 @@
       </section>
 
       <section class="sec">
-        <span class="eyebrow">Text</span>
+        <h2 class="eyebrow">Text</h2>
         <div class="sw">
           <div><i style="background:var(--t0)"></i>--t0 · headings</div>
           <div><i style="background:var(--t1)"></i>--t1 · body .92</div>
@@ -36,7 +41,7 @@
       </section>
 
       <section class="sec">
-        <span class="eyebrow">Chart palette</span>
+        <h2 class="eyebrow">Chart palette</h2>
         <div class="sw">
           <div><i style="background:var(--cat-1)"></i>--cat-1 blue</div>
           <div><i style="background:var(--cat-2)"></i>--cat-2 orange</div>
@@ -52,16 +57,16 @@
       </section>
 
       <section class="sec type-sample">
-        <span class="eyebrow">Type · Geist and Geist Mono</span>
-        <h1>Hero headline, light weight<span class="dim" style="display:block;color:var(--t-dim)">Second line dimmed</span></h1>
-        <h2>Section heading</h2>
+        <h2 class="eyebrow">Type · Geist and Geist Mono</h2>
+        <p class="h1-sample">Hero headline, light weight<span class="dim" style="display:block;color:var(--t-dim)">Second line dimmed</span></p>
+        <p class="h2-sample">Section heading</p>
         <h3>Card title</h3>
         <p class="lede">Lede paragraph. Plain words, one idea, about two lines long on a desktop screen.</p>
         <p>Body text at 15px for long reading.</p>
       </section>
 
       <section class="sec">
-        <span class="eyebrow">Buttons</span>
+        <h2 class="eyebrow">Buttons</h2>
         <div class="btn-group">
           <a class="btn primary lg" href="#">Primary</a>
           <a class="btn lg" href="#">Secondary</a>
@@ -70,11 +75,12 @@
         <div class="row">
           <span class="pill">Pill</span>
           <span class="badge-ph">Placeholder data</span>
+          <span class="badge-est">Estimate</span>
         </div>
       </section>
 
       <section class="sec">
-        <span class="eyebrow">Numbered cards</span>
+        <h2 class="eyebrow">Numbered cards</h2>
         <ol class="grid g3">
           <li class="cell card-n"><span class="n">01</span><h3>Bold title</h3><p>Short description in one or two lines.</p></li>
           <li class="cell card-n"><span class="n">02</span><h3>Bold title</h3><p>Short description in one or two lines.</p></li>
@@ -83,12 +89,18 @@
       </section>
 
       <section class="sec">
-        <span class="eyebrow">Stat tile · unverified state</span>
+        <h2 class="eyebrow">Stat tile · placeholder and estimate states</h2>
         <ul class="grid g3">
           <li class="cell stat">
             <p class="v">—</p>
             <p class="cap">A record with verified: false or no value renders like this.</p>
             <p class="src"><span>Source: pending</span><span class="badge-ph">Placeholder data</span></p>
+          </li>
+          <li class="cell stat is-estimate" data-kind="estimate">
+            <p class="v">12.3%</p>
+            <p class="cap">A record with an estimate sentence renders like this. Sample only, not a real figure.</p>
+            <p class="src"><span>Source: the main input's source</span> <span class="badge-est">Estimate</span></p>
+            <p class="est-note">One plain sentence with the method and the assumption. <a href="sources.html#estimates">See the inputs</a></p>
           </li>
         </ul>
         <details class="more">
@@ -98,7 +110,7 @@
       </section>
 
       <section class="sec">
-        <span class="eyebrow">From class card · empty state</span>
+        <h2 class="eyebrow">From class card · empty state</h2>
         <!-- @fromclass none -->
         <div class="ph-copy mt-40"><span class="tag">Placeholder · author's reflection</span><p>Marked spot for writing only the author fills in.</p></div>
       </section>

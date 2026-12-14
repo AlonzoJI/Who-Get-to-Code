@@ -58,3 +58,9 @@
 .program-list td{padding:12px 10px;border-bottom:1px dashed var(--t4);font-size:14px;color:var(--t1)}
 .pending-cell{font-family:var(--mono);font-size:11px;color:var(--t2)}
 .program-list .chart-src{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+
+/* estimate rows: hatched bar, badge beside the group name, sentence under the chart */
+.is-estimate .bc-bar{background:repeating-linear-gradient(135deg,var(--cat-1) 0 5px,transparent 5px 8px);
+  border:1px solid var(--cat-1)}
+.bc .badge-est{margin-top:4px;font-size:9.5px;padding:1px 5px;gap:5px}
+.bar-chart .est-note{font-family:var(--sans)}

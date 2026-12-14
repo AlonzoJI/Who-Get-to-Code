@@ -19,6 +19,8 @@
   /* status: always paired with a text label, never color alone */
   --st-warn:#fab219;
   --st-warn-text:#fab219;
+  --st-est:#5fc7d9;
+  --st-est-text:#7fd6e5;
 
   /* chart palette */
   --cat-1:#3987e5; --cat-2:#d95926; --cat-3:#199e70;
@@ -49,6 +51,8 @@
 
   --st-warn:#fab219;
   --st-warn-text:#8a5a00;
+  --st-est:#0e7c8f;
+  --st-est-text:#0a6474;
 
   --cat-1:#1f6fd0; --cat-2:#c04a1c; --cat-3:#0f7d56;
   --lv-0:#9cc2f0; --lv-1:#5d9ae4; --lv-2:#2a6fc4; --lv-3:#1b4a8a;

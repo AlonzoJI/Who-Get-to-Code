@@ -14,8 +14,9 @@
         <h1 id="methods-title" class="page-h2">How the numbers on this site were gathered and checked</h1>
         <p class="lede">Every figure on this site comes from a named source, with a date and a link. Before a
           number was marked verified, its wording was checked against the source itself, and the exact
-          sentence was saved in the data files under <code>/data</code>. Anything not yet checked is shown
-          with a placeholder badge.</p>
+          sentence was saved in the data files under <code>/data</code>. Where no source publishes the number
+          the site needs, the site shows an estimate worked out from published numbers. Every estimate carries
+          an Estimate badge and is explained <a href="#estimates">below</a>.</p>
 
         <div class="mt-40" id="figure-summary">
           <!-- @figure-summary -->
@@ -69,9 +70,14 @@
           <section class="kind">
             <h3>Published statistics</h3>
             <p>Figures from reports, studies, government data and news coverage. Each one names its source,
-              year and link, and was checked against the source before it was marked verified. These are the
-              numbers in the charts, stat tiles, pipeline and timeline, and the only ones in the figure table
-              below.</p>
+              year and link. These are the numbers in the charts, stat tiles, pipeline and timeline, and the
+              only ones in the figure table below. Each is one of three kinds.</p>
+            <p><b>Verified.</b> A published number, checked word for word against its source.</p>
+            <p><b>Proxy.</b> A verified number that measures something close to what the site needs. For example,
+              students with Pell grants stand in for low-income students. A note says what it measures instead.</p>
+            <p><b>Estimate.</b> A number worked out from published numbers using a stated assumption. It carries
+              an <span class="badge-est">Estimate</span> badge and is listed with its inputs <a href="#estimates">below</a>.</p>
+            <p>Proxies and estimates are never set against the high school share as if they counted the same thing.</p>
           </section>
           <section class="kind">
             <h3>Community submissions</h3>
@@ -131,13 +137,31 @@
         </ul>
       </section>
 
+      <section class="sec" id="estimates" aria-labelledby="estimates-title">
+        <span class="eyebrow">Estimates</span>
+        <h2 id="estimates-title">Every estimate on the site and how it was worked out</h2>
+        <p class="lede">Some numbers the site needs are not published anywhere. For example, a report may give the
+          share of all students in a group but not the share of computer science students. In those spots the site
+          works out an estimate from numbers that are published, using one stated assumption.</p>
+        <ul class="limits">
+          <li><b>How to spot one.</b> Every estimate carries an <span class="badge-est">Estimate</span> badge
+            wherever it appears, with a sentence saying how it was worked out.</li>
+          <li><b>How to check one.</b> Each estimate below lists every published number it uses, with a link to
+            the source. Anyone can redo the math.</li>
+          <li><b>How to use one.</b> Treat an estimate as a rough size, not a count. It is never set against the
+            high school share or used for a headline. Quote the published inputs when you need an exact figure.</li>
+        </ul>
+        <!-- @estimates -->
+      </section>
+
       <section class="sec" aria-labelledby="figures-title">
         <span class="eyebrow">Every figure</span>
         <h2 id="figures-title">Every figure on the site, by page</h2>
         <p class="lede">This table reads from the site's database, so it matches what the charts show. If the
           database can't be reached, you see the copy built from the <code>/data</code> files at deploy time
-          instead. "Verified" means the figure was checked word for word against its source; "No" means it is
-          still a placeholder.</p>
+          instead. The Kind column says whether each figure is verified (checked word for word against its source),
+          a proxy (a verified number that measures something close) or an estimate (worked out from published
+          numbers, with a link to how).</p>
         <div class="mt-24" id="figure-table">
           <!-- @figure-table -->
         </div>

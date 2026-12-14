@@ -1,6 +1,8 @@
 // Loads published figures from GET /api/datapoints and updates the charts that
 // were already rendered from /data at build time. If the API is missing, slow
 // or errors, nothing changes: the build-time /data version stays on the page.
+import { isEstimate, isShownNumber } from '../lib/figure-kind.js';
+
 const TIMEOUT_MS = 4000;
 let request;
 
@@ -22,10 +24,16 @@ export function loadDatapoints() {
   return request;
 }
 
-const usable = (d) => d && d.verified === true && typeof d.value === 'number';
+// Verified, proxy or estimate, with a number.
+const usable = (d) => isShownNumber(d);
 export const isUnsourcedPlaceholder = (d) => d?.verified === false && d.year == null && !d.source?.url;
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const badge = '<span class="badge-ph">Placeholder data</span>';
+const estBadge = '<span class="badge-est">Estimate</span>';
+// The build marks each row and tile with its kind. If the database disagrees
+// about whether a figure is an estimate (an older or newer seed), the build
+// version stays, so a badge and its sentence never go out of step.
+const estimateMismatch = (el, d) => (el.dataset.kind === 'estimate') !== isEstimate(d);
 const sourceLabel = (d) => `${esc(d.source?.publisher ?? 'Source')}${d.year ? `, ${esc(d.year)}` : ', year pending'}`;
 
 function hydrateBarChart(figure, byId) {
@@ -35,6 +43,7 @@ function hydrateBarChart(figure, byId) {
   if (!docs.some(Boolean)) return;
   // A published build can precede the next database seed.
   if (docs.some((d, i) => d && !usable(d) && !rows[i].classList.contains('is-pending'))) return;
+  if (docs.some((d, i) => d && estimateMismatch(rows[i], d))) return;
   const showDataYear = figure.hasAttribute('data-show-data-year');
   if (showDataYear && docs.some((d) => !d || isUnsourcedPlaceholder(d))) return;
 
@@ -61,12 +70,14 @@ function hydrateBarChart(figure, byId) {
   const seen = new Map();
   docs.filter(Boolean).forEach((d) => seen.set(`${d.source?.publisher}|${d.year}`, d));
   const parts = [...seen.values()].map((d) => (d.source?.url ? `<a href="${esc(d.source.url)}" rel="noopener" target="_blank">${sourceLabel(d)}</a>` : sourceLabel(d)));
-  const pending = docs.some((d) => !usable(d));
+  const pending = docs.some((d, i) => (d ? !usable(d) : rows[i].classList.contains('is-pending')));
   const line = figure.querySelector('.chart-src');
   if (line && parts.length) line.innerHTML = `<span>Source${parts.length > 1 ? 's' : ''}: ${parts.join('; ')}</span>${pending ? ` ${badge}` : ''}`;
 }
 
 function hydrateStat(li, d) {
+  if (estimateMismatch(li, d)) return;
+  if (li.dataset.kind && li.dataset.kind !== 'placeholder' && !usable(d)) return;
   const v = li.querySelector('.v');
   const v2 = li.querySelector('.v2');
   const src = li.querySelector('.src');
@@ -78,7 +89,8 @@ function hydrateStat(li, d) {
   }
   if (src) {
     const label = sourceLabel(d);
-    src.innerHTML = `<span>Source: ${d.source?.url ? `<a href="${esc(d.source.url)}" rel="noopener" target="_blank">${label}</a>` : label}</span>${usable(d) ? '' : ` ${badge}`}`;
+    const status = !usable(d) ? ` ${badge}` : isEstimate(d) ? ` ${estBadge}` : '';
+    src.innerHTML = `<span>Source: ${d.source?.url ? `<a href="${esc(d.source.url)}" rel="noopener" target="_blank">${label}</a>` : label}</span>${status}`;
   }
 }
 

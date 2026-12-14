@@ -5,7 +5,7 @@
 // panel itself only cites the stage's source.
 import { esc } from '../../lib/render.js';
 import { comparableDimensions, baselineRecords, scaleMax } from '../pipeline/representation.js';
-import { renderStagePanel, findStage } from '../pipeline/stage-panel.js';
+import { renderStagePanel, findStage, estimateLegendItem } from '../pipeline/stage-panel.js';
 
 function baselineSource(pipeline, dimensionId) {
   const base = [...new Map(baselineRecords(pipeline, dimensionId).map((r) => [`${r.url}|${r.data_year}`, r])).values()];
@@ -20,16 +20,18 @@ const legend = `<ul class="gv-legend" aria-label="How to read each panel">
     <li><i class="k-dot k-below" aria-hidden="true"></i>Below its high school share</li>
     <li><i class="k-dot k-hollow" aria-hidden="true"></i>Derived from more than one published figure</li>
     <li><span class="gv-flag gv-flag-proxy">Proxy</span><span>Measures something close instead. The note says what.</span></li>
+    ${estimateLegendItem}
   </ul>`;
 
-export function gapPanels(pipeline, n) {
+// options.idPrefix keeps element ids unique when a page holds the same stage twice (the guided tour).
+export function gapPanels(pipeline, n, { idPrefix = `wt${n}` } = {}) {
   const stage = findStage(pipeline, n);
   if (!stage) return '';
   const parts = comparableDimensions(pipeline).map((d, i) => {
     const panel = renderStagePanel(pipeline, stage, d.id, {
       max: scaleMax(pipeline, d.id),
       headingLevel: 3,
-      idPrefix: `wt${n}`,
+      idPrefix,
     });
     const base = baselineSource(pipeline, d.id);
     return `<details class="wt-gap-dim"${i === 0 ? ' open' : ''}>

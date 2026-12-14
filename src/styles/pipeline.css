@@ -59,6 +59,9 @@
   padding:1px 5px;border:1px solid var(--t3);color:var(--t1);line-height:1.4}
 .gv-flag-proxy{border-style:dashed}
 .gv-proxy .gv-flag{margin-right:4px}
+.gv-val .badge-est{font-size:9.5px;padding:1px 5px;gap:5px}
+.gv-est{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--t1)}
+.gv-est a{color:var(--st-est-text);border-bottom:1px solid currentColor}
 
 /* the track: 0 at the left, the shared scale maximum at the right */
 .gv-track{position:relative;height:16px;margin:6px 6px 0}
@@ -68,6 +71,7 @@
 .gv-dot{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;
   background:var(--cat-1);box-shadow:0 0 0 2px var(--bg)}
 .gv-dot.is-derived{background:var(--bg);border:2px solid var(--cat-1);box-sizing:border-box}
+.gv-dot.is-estimate{background:var(--bg);border:2px dashed var(--st-est);box-sizing:border-box}
 .is-below .gv-gap{background:var(--cat-2)}
 .is-below .gv-dot{background:var(--cat-2)}
 .is-below .gv-dot.is-derived{background:var(--bg);border-color:var(--cat-2)}

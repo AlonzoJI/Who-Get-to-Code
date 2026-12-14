@@ -6,10 +6,14 @@
 // all public high school students (the baseline). Nothing is multiplied or
 // carried from one stage to the next, and stages are never connected.
 
+import { isEstimate, isShownNumber, isVerified } from '../../lib/figure-kind.js';
+
 export const groupKey = (dimensionId, groupId) => `${dimensionId}:${groupId}`;
 
-export const isUsable = (record) =>
-  record != null && record.verified === true && typeof record.value === 'number';
+// A record the panel can show: verified, proxy or estimate, with a number.
+export const isUsable = (record) => isShownNumber(record);
+// Only a verified, non-proxy, non-estimate share is set against the baseline.
+const isComparable = (record) => isUsable(record) && isVerified(record) && typeof record.proxy !== 'string';
 
 // The baseline column, then the six stages.
 export const columns = (pipeline) => [pipeline.baseline, ...pipeline.stages];
@@ -60,6 +64,13 @@ export function proxyCompareText(baseDisplay) {
     : `Not compared with the high school share of ${baseDisplay}, because that counts something different. No gap is shown.`;
 }
 
+// An estimate row says why it is not set against the high school share.
+export function estimateCompareText(baseDisplay) {
+  return baseDisplay == null
+    ? 'Not compared with a high school share, because this figure is an estimate.'
+    : `Not compared with the high school share of ${baseDisplay}, because this figure is an estimate, not a published count. No gap is shown.`;
+}
+
 // One row per group for one period of one stage.
 export function stageRows(pipeline, stage, dimensionId, period) {
   const dimension = pipeline.dimensions.find((d) => d.id === dimensionId);
@@ -72,8 +83,11 @@ export function stageRows(pipeline, stage, dimensionId, period) {
     const baseUsable = isUsable(base);
     const value = usable ? record.value : null;
     const proxy = usable && typeof record.proxy === 'string' ? record.proxy : null;
-    // A proxy measures something other than the baseline, so no gap is computed.
-    const baseValue = baseUsable && !proxy ? base.value : null;
+    const estimate = usable && isEstimate(record) ? record.estimate : null;
+    // A proxy measures something else and an estimate is not a published count,
+    // so neither is set against the baseline. Nor is anything set against an
+    // estimated or proxy baseline.
+    const baseValue = usable && isComparable(record) && isComparable(base) ? base.value : null;
     const diff = pointsDiff(value, baseValue);
     const baseDisplay = baseUsable ? (base.display ?? `${base.value}%`) : null;
     return {
@@ -87,9 +101,14 @@ export function stageRows(pipeline, stage, dimensionId, period) {
       baseDisplay,
       diff,
       direction: diff === null ? null : diff < 0 ? 'below' : diff > 0 ? 'above' : 'same',
-      compare: !usable ? null : proxy ? proxyCompareText(baseDisplay) : compareText(diff, baseDisplay),
+      compare: !usable ? null
+        : estimate ? estimateCompareText(baseDisplay)
+          : proxy ? proxyCompareText(baseDisplay)
+            : compareText(diff, baseDisplay),
       derived: usable && record.derived === true,
       proxy,
+      estimate,
+      estimateInputs: estimate && Array.isArray(record.estimate_inputs) ? record.estimate_inputs : [],
       missing: !usable,
       gap: usable ? null : gapSentence(stage, key),
     };
@@ -123,10 +142,11 @@ export function stageModel(pipeline, stage, dimensionId) {
     hasMissing: rows.some((r) => r.missing),
     hasDerived: rows.some((r) => r.derived),
     hasProxy: rows.some((r) => r.proxy),
+    hasEstimate: rows.some((r) => r.estimate),
   };
 }
 
-// Verified baseline records for one dimension (the high school comparison).
+// Baseline records for one dimension (the high school comparison).
 export const baselineRecords = (pipeline, dimensionId) =>
   ofDimension(pipeline.baseline.values.current, dimensionId).filter(isUsable);
 

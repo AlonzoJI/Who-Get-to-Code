@@ -15,6 +15,14 @@ if (table && summary && origin) {
       return;
     }
     const rows = rowsFromDatapoints(byId.all);
+    // A database seeded before this build may not know a figure is now an
+    // estimate. Keep the build copy rather than show it as a placeholder.
+    const built = summary.querySelector('[data-placeholders]');
+    const count = (kind) => rows.filter((r) => r.kind === kind).length;
+    if (built && (count('placeholder') > Number(built.dataset.placeholders) || count('estimate') < Number(built.dataset.estimates))) {
+      origin.textContent = 'Showing the copy built from the /data files, which is newer than the database.';
+      return;
+    }
     summary.innerHTML = figureSummary(rows);
     table.innerHTML = figureTable(rows);
     const seeded = byId.all.map((d) => d.seededAt).filter(Boolean).sort().at(-1);

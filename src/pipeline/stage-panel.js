@@ -15,7 +15,11 @@ import { stageModel, scaleMax, trackPos } from './representation.js';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const badge = '<span class="badge-ph">Placeholder data</span>';
+const estBadge = '<span class="badge-est">Estimate</span>';
 const pct = (n) => `${n.toFixed(2)}%`;
+
+// Legend line for the Estimate badge, shared by the home page and the walkthrough.
+export const estimateLegendItem = `<li>${estBadge}<span>Calculated from published numbers with a stated assumption. Never compared with the high school share.</span></li>`;
 
 export function findStage(pipeline, stage) {
   if (typeof stage === 'object' && stage) return stage;
@@ -28,7 +32,7 @@ function track(row, max) {
   const gap = base === null ? '' : `<span class="gv-gap" style="left:${pct(Math.min(dot, base))};width:${pct(Math.abs(dot - base))}"></span>`;
   return `<div class="gv-track" aria-hidden="true">${gap}${
     base === null ? '' : `<span class="gv-base" style="left:${pct(base)}"></span>`
-  }<span class="gv-dot${row.derived ? ' is-derived' : ''}" style="left:${pct(dot)}"></span></div>`;
+  }<span class="gv-dot${row.derived ? ' is-derived' : ''}${row.estimate ? ' is-estimate' : ''}" style="left:${pct(dot)}"></span></div>`;
 }
 
 function rowHtml(row, max) {
@@ -42,12 +46,14 @@ function rowHtml(row, max) {
   const flags = [
     row.derived ? '<span class="gv-flag">Derived</span>' : '',
     row.proxy ? '<span class="gv-flag gv-flag-proxy">Proxy</span>' : '',
+    row.estimate ? estBadge : '',
   ].join('');
-  return `<li class="gv-row is-${row.direction ?? 'none'}">
+  return `<li class="gv-row is-${row.direction ?? 'none'}${row.estimate ? ' is-estimate' : ''}">
       <div class="gv-line"><span class="gv-name">${esc(row.group.label)}</span><span class="gv-val">${flags}<b>${esc(row.display)}</b></span></div>
       ${track(row, max)}
       <p class="gv-cmp">${esc(row.compare)}</p>
       ${row.proxy ? `<p class="gv-proxy"><span class="gv-flag gv-flag-proxy" aria-hidden="true">Proxy</span> ${esc(row.proxy)}</p>` : ''}
+      ${row.estimate ? `<p class="gv-est"><span class="visually-hidden">How it was estimated: </span>${esc(row.estimate)} <a href="sources.html#est-${esc(row.record.id)}">See the inputs</a></p>` : ''}
     </li>`;
 }
 

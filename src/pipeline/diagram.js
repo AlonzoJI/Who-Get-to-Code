@@ -5,8 +5,8 @@
 // Model in representation.js, one panel's markup in stage-panel.js.
 import '../styles/pipeline.css';
 import pipeline from '../../data/pipeline.json';
-import { columns, comparableDimensions, baselineRecords, scaleMax } from './representation.js';
-import { renderStagePanel } from './stage-panel.js';
+import { columns, comparableDimensions, baselineRecords, scaleMax, isUsable } from './representation.js';
+import { renderStagePanel, estimateLegendItem } from './stage-panel.js';
 import { isUnsourcedPlaceholder, loadDatapoints } from '../data-client.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
@@ -43,6 +43,7 @@ export function mountPipeline(root) {
         <li><i class="k-dot k-below" aria-hidden="true"></i>Below its high school share</li>
         <li><i class="k-dot k-hollow" aria-hidden="true"></i>Derived from more than one published figure</li>
         <li><span class="gv-flag gv-flag-proxy">Proxy</span><span>Measures something close instead. The note says what.</span></li>
+        ${estimateLegendItem}
       </ul>`;
   }
 
@@ -75,7 +76,14 @@ export function mergeApiRates(byId) {
         const d = byId.get(r.id);
         if (!d) continue;
         if (r.verified && isUnsourcedPlaceholder(d)) continue;
-        const next = { value: d.value, year: d.year, verified: d.verified, source: d.source?.title ?? r.source, url: d.source?.url ?? r.url };
+        // A database seeded before this build can lag behind it; keep the build's figure.
+        if (isUsable(r) && !isUsable(d)) continue;
+        const next = {
+          value: d.value, year: d.year, verified: d.verified, source: d.source?.title ?? r.source, url: d.source?.url ?? r.url,
+          estimate: typeof d.estimate === 'string' ? d.estimate : undefined,
+          estimate_inputs: Array.isArray(d.estimateInputs) ? d.estimateInputs : undefined,
+          proxy: typeof d.proxy === 'string' ? d.proxy : undefined,
+        };
         if (typeof d.value === 'number') next.display = d.display ?? `${d.value}%`;
         for (const [k, v] of Object.entries(next)) {
           if (r[k] !== v) { r[k] = v; changed = true; }
