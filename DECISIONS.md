@@ -106,3 +106,13 @@ Calls made while running the "no placeholders + guided tour" job on Dec 13, 2026
 62. **A dot grid is drawn only when every group at that stage has a figure and none is "no difference assumed".** Estimate dots are dashed.
 63. **The category and group choice is saved in localStorage (`wgc-pipeline-view`)**, not the URL hash, because the hash already serves `#pipeline` and the tour. Defaults are Black, female and low-income. Without JS the cards show Black students, the page says so, and the table lists every group.
 64. **Stage 4 shows one figure and one dot grid per period** (fall 2023 and fall 2024), side by side on its card.
+
+## Class readings (outside the repo)
+
+65. **Readings and notes live only in `~/Documents/ESPHE-3206-readings`**: 31 course PDFs from Carmen course 219427 and the author's Downloads, 26 notes files, `index.md` and `barriers-evidence.md`. Nothing from that folder is committed or uploaded.
+66. **The syllabus corrected the reading list.** Brown v. Board and "The Problem We All Live With" are watch or listen items, not readings. Burbules (1990), "The Tragic Sense of Education", is its own reading. Warnick, Goodman and Hudson were a pick-one set. Pugach is the 3rd edition.
+67. **Pugach was not read.** The CarmenBooks e-reader loaded blank twice, and no terms were accepted on the author's behalf. No barrier cites a Pugach page.
+68. **Runyan is a public web article,** so only notes and the URL were saved, not its text.
+69. **Of the two Mills copies, the full Oxford 2000 scan with printed pages 3 to 24 was kept.** The retyped copy had no page numbers and edited wording. The "Darder" file in Downloads turned out to be a student slide deck, not the reading.
+70. **Page numbers are the printed ones**, except Eck (PDF pages), Eisner (reader pages) and Friedman (printout pages), which the notes label.
+71. **Gender evidence in the readings is thin and none of the readings is about CS.** Barrier cards say how a reading bears on schools generally instead of claiming more than it shows.
