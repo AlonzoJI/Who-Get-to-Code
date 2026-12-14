@@ -255,7 +255,6 @@
 @media (min-width:760px){ .stat-row.two .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
 /* about page */
-.about-ph{display:grid;gap:12px;margin-top:40px}
 .law-box{margin-top:24px;border:1px solid var(--line);background:var(--fill);padding:22px 24px}
 .law-box .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--t2);font-weight:400;margin:0 0 12px}
 .law-box ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-soft)}

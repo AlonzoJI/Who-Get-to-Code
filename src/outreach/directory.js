@@ -153,7 +153,7 @@ function fundingChart(summary) {
       summary?.asOf ? ` as of ${longDate(summary.asOf)}` : '',
       '. Not independently verified.'
     ),
-    anyShown ? badge('Self-reported, unverified') : badge('Placeholder data')
+    badge('Self-reported, unverified')
   );
 
   return el(

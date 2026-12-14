@@ -9,7 +9,7 @@ import {
   statGrid, statTile, barChart, debateCard, representationTable, collectFigures, figureTable,
   figureSummary, estimatesList, rowsFromDatapoints, chartCitations, pipelineSource, pipelineHeadline, rollbackTimeline,
 } from '../lib/render.js';
-import { classifyData, pagePlaceholders, placeholderReport } from '../lib/placeholders.js';
+import { authorWritingSpots, classifyData, pagePlaceholders, placeholderReport } from '../lib/placeholders.js';
 import { buildDatapoints } from '../lib/seed-data.js';
 
 const INPUTS = [
@@ -249,11 +249,39 @@ test('placeholders lists only real gaps, hidden records apart and estimates for 
   ]);
 
   const report = placeholderReport(files, pages);
-  assert.match(report, /^# Placeholders still on the site \(4\)/);
+  assert.match(report, /^# Placeholders visible on the site \(4\)/);
   assert.match(report, /## Hidden until the author supplies them \(1\)/);
-  assert.match(report, /# For information only \(not placeholders\)/);
-  assert.match(report, /## Estimates, each with an Estimate badge \(2\)/);
-  assert.match(report, /## Proxies, each with a Proxy note \(1\)/);
+  assert.doesNotMatch(report, /Estimate badge/);
+  const full = placeholderReport(files, pages, { all: true });
+  assert.match(full, /# For information only \(not placeholders\)/);
+  assert.match(full, /## Estimates, each with an Estimate badge \(2\)/);
+  assert.match(full, /## Proxies, each with a Proxy note \(1\)/);
+});
+
+test('author writing spots are hidden comments, listed apart and never counted as visible', () => {
+  const pages = [
+    ['index.html', '<section><!-- AUTHOR-WRITING id="home-story" : the author\'s story --></section>'],
+    ['about.html', '<!-- AUTHOR-WRITING id="a1" : one\n   two -->\n<!-- @fromclass x -->'],
+  ];
+  assert.deepEqual(authorWritingSpots(pages), [
+    "- index.html: home-story: the author's story",
+    '- about.html: a1: one two',
+  ]);
+  assert.deepEqual(pagePlaceholders(pages, [{ id: 'x' }]), []);
+  const report = placeholderReport([['readings.json', [{ id: 'x' }]]], pages);
+  assert.match(report, /^# Placeholders visible on the site \(0\)\nNone\./);
+  assert.match(report, /## Author writing spots \(hidden from visitors\) \(2\)/);
+});
+
+test('the real pages show no visible placeholder and hide every author writing spot', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const root = new URL('../', import.meta.url);
+  const pages = readdirSync(root).filter((f) => f.endsWith('.html')).map((f) => [f, readFileSync(new URL(f, root), 'utf8')]);
+  const visible = pages.filter(([f]) => f !== 'styleguide.html');
+  assert.deepEqual(pagePlaceholders(visible, JSON.parse(readFileSync(new URL('data/readings.json', root), 'utf8'))), []);
+  for (const [f, html] of visible) assert.doesNotMatch(html, /coming soon|class="ph-copy"|badge-ph/i, f);
+  const ids = authorWritingSpots(pages).map((l) => l.split(': ')[1]);
+  assert.deepEqual(ids.sort(), ['about-eboard', 'about-missing', 'about-sponsors', 'home-story', 'walkthrough-note']);
 });
 
 test('a debate outcome can cite its own sources, and an unverified one is a placeholder', async () => {
