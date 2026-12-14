@@ -16,24 +16,27 @@ const data = {
   walkthrough: json('next-steps').walkthrough,
   rollback: json('rollback'),
   homeStats: json('home-stats'),
+  barriers: json('barriers'),
+  readingPages: { 'tracked-banaji': 'who-gets-tracked-in.html' },
 };
 
-test('screen order: opening, six stages in data order, rollback, actions, community, open site', () => {
+test('screen order: opening, barriers, six stages in data order, rollback, actions, community, open site', () => {
   assert.deepEqual(SCREENS, [
-    'welcome', 'stage-1', 'stage-2', 'stage-3', 'stage-4', 'stage-5', 'stage-6',
+    'welcome', 'barriers', 'stage-1', 'stage-2', 'stage-3', 'stage-4', 'stage-5', 'stage-6',
     'rollback', 'act', 'community', 'open',
   ]);
   assert.equal(data.pages.length, 6);
 });
 
 test('progress label, neighbors and clamping', () => {
-  assert.equal(progressLabel(3, SCREENS.length), '3 of 11');
-  assert.deepEqual(tourNeighbors(1, 11), { back: null, next: 2 });
-  assert.deepEqual(tourNeighbors(5, 11), { back: 4, next: 6 });
-  assert.deepEqual(tourNeighbors(11, 11), { back: 10, next: null });
-  assert.equal(clampScreen(0, 11), 1);
-  assert.equal(clampScreen(12, 11), 11);
-  assert.equal(clampScreen('x', 11), 1);
+  assert.equal(SCREENS.length, 12);
+  assert.equal(progressLabel(3, SCREENS.length), '3 of 12');
+  assert.deepEqual(tourNeighbors(1, 12), { back: null, next: 2 });
+  assert.deepEqual(tourNeighbors(5, 12), { back: 4, next: 6 });
+  assert.deepEqual(tourNeighbors(12, 12), { back: 11, next: null });
+  assert.equal(clampScreen(0, 12), 1);
+  assert.equal(clampScreen(13, 12), 12);
+  assert.equal(clampScreen('x', 12), 1);
 });
 
 test('storage state: only finished or skipped count', () => {
@@ -84,6 +87,17 @@ test('the template holds every screen in order, one h2 each and no h1', () => {
   for (const page of ['rollback.html', 'share.html', 'from-the-classroom.html', 'outreach.html']) {
     assert.ok(html.includes(`href="${page}"`), page);
   }
+});
+
+test('the barriers screen follows the opening and holds one slide card per category', () => {
+  const html = tourTemplate(data);
+  const start = html.indexOf('data-screen="barriers"');
+  const end = html.indexOf('data-screen="stage-1"');
+  assert.ok(start > html.indexOf('data-screen="welcome"') && start < end);
+  const screen = html.slice(start, end);
+  assert.match(screen, /class="slides barrier-deck tour-barriers" data-slides/);
+  assert.equal((screen.match(/class="slide"/g) ?? []).length, data.barriers.categories.length);
+  assert.match(screen, /href="who-gets-tracked-in\.html">Banaji and Greenwald \(2013\) From class card/);
 });
 
 test('the tour and the walkthrough share one role key', () => {

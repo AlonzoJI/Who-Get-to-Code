@@ -1,0 +1,276 @@
+{
+  "_about": "Systemic barriers behind the gaps on the pipeline, by race and ethnicity, gender and family income. Each barrier pairs a class reading (pages from the author's reading notes) with a peer-reviewed study whose claim was checked against its abstract. None of the class readings is about CS, so each reading's `shows` sentence says what it shows in schools generally. Pugach is not cited because it could not be opened. Rendered by src/barriers/render.js (home page marker <!-- @barriers --> and the tour) and by the home pipeline stage cards (src/pipeline/cards.js barriersFor).",
+  "intro": "The gaps on this site do not start with one student's choice. They come from how schools sort students, decide who is ready and spend their money.",
+  "categories": [
+    {
+      "id": "race",
+      "label": "Race and ethnicity",
+      "dimension": "race",
+      "summary": "Which school a student attends and who decides a student is ready both shape who takes CS.",
+      "barriers": [
+        {
+          "id": "which-schools",
+          "title": "Which schools offer CS",
+          "sentence": "Many Black and Latino students attend schools that are segregated by race, and CS enrollment gaps come both from which school a student attends and from what happens inside it.",
+          "in_school": "A district offers AP CS at one high school but not at the one most of its Black and Latino students attend.",
+          "stages": ["01", "02"],
+          "readings": [
+            {
+              "reading_id": "rollback-common-good",
+              "cite": "Kober et al. (2020)",
+              "pages": "p. 6",
+              "shows": "The report shows public schools resegregating by race. It is about public schools in general, not CS.",
+              "apa": "Kober, N., Rentner, D. S., & Ferguson, M. (2020). *For the common good: Recommitting to public education in a time of crisis*. Center on Education Policy, The George Washington University."
+            }
+          ],
+          "studies": [
+            {
+              "cite": "Kim (2025)",
+              "finding": "Fourteen years of North Carolina records show CS enrollment gaps explained both by differences between schools and by factors within schools.",
+              "apa": "Kim, H. (2025). Who takes computer science in high school? Intersectional and longitudinal evidence. *Policy Futures in Education, 23*(7), 1382–1408.",
+              "url": "https://doi.org/10.1177/14782103251341396"
+            }
+          ]
+        },
+        {
+          "id": "ap-gatekeeping",
+          "title": "Grade cutoffs for AP",
+          "sentence": "When schools set grade or test cutoffs for AP, fewer Black and Hispanic students take AP than white students with similar records. The same rules later steer Black students away from highly selective colleges.",
+          "in_school": "A student needs a B in algebra and a teacher's signature to sign up for AP CS.",
+          "stages": ["03", "04"],
+          "readings": [
+            {
+              "reading_id": "rollback-common-good",
+              "cite": "Kober et al. (2020)",
+              "pages": "p. 5",
+              "shows": "The report names student tracking as one way schools have kept students of different races apart. It does not discuss CS.",
+              "apa": "Kober, N., Rentner, D. S., & Ferguson, M. (2020). *For the common good: Recommitting to public education in a time of crisis*. Center on Education Policy, The George Washington University."
+            }
+          ],
+          "studies": [
+            {
+              "cite": "Hirschl and Smith (2023)",
+              "finding": "In Wisconsin, performance-based AP entry rules produced Black-white and Hispanic-white gaps in AP participation even among students with similar prior achievement.",
+              "apa": "Hirschl, N., & Smith, C. M. (2023). Advanced Placement gatekeeping and racialized tracking. *Sociology of Education, 96*(3), 190–210. https://doi.org/10.1177/00380407231161334",
+              "url": "https://doi.org/10.1177/00380407231161334"
+            }
+          ]
+        },
+        {
+          "id": "recommendations",
+          "title": "Bias in who gets recommended",
+          "sentence": "School counselors who rated transcripts that were the same except for the name were least likely to recommend Black girls for AP Calculus.",
+          "in_school": "A counselor fills the AP CS section with the students who seem ready.",
+          "stages": ["03", "02"],
+          "readings": [
+            {
+              "reading_id": "tracked-banaji",
+              "cite": "Banaji and Greenwald (2013)",
+              "pages": "pp. 15–16",
+              "shows": "When people are unsure, they predict a person's success from the person's social group. The chapter is about judgment in general, not schools.",
+              "apa": "Banaji, M. R., & Greenwald, A. G. (2013). Mindbugs. In *Blindspot: Hidden biases of good people* (pp. 3–20). Delacorte Press."
+            }
+          ],
+          "studies": [
+            {
+              "cite": "Francis et al. (2019)",
+              "finding": "In an audit study, counselors saw identical transcripts with names suggesting race and gender, and Black female students were least likely to be recommended for AP Calculus.",
+              "apa": "Francis, D. V., de Oliveira, A. C. M., & Dimmitt, C. (2019). Do school counselors exhibit bias in recommending students for advanced coursework? *The B.E. Journal of Economic Analysis & Policy, 19*(4), Article 20180189. https://doi.org/10.1515/bejeap-2018-0189",
+              "url": "https://doi.org/10.1515/bejeap-2018-0189"
+            }
+          ]
+        },
+        {
+          "id": "expectations",
+          "title": "Teacher expectations",
+          "sentence": "Teachers can read the way a student talks as a sign of ability, and many CS teachers steer away from talking about race in their teaching.",
+          "in_school": "A student who explains code in the way they talk at home gets corrected instead of heard.",
+          "stages": ["02", "03"],
+          "readings": [
+            {
+              "reading_id": "classroom",
+              "cite": "Delpit (2006)",
+              "pages": "pp. 55–58",
+              "shows": "Adults judged the same Black child's story in opposite ways by race, and teachers who expect less teach less. Her evidence is from early grades and reading, not CS.",
+              "apa": "Delpit, L. (2006). Language diversity and learning. In *Other people’s children: Cultural conflict in the classroom* (Updated ed., pp. 48–69). The New Press. (Original work published 1990)"
+            }
+          ],
+          "studies": [
+            {
+              "cite": "Goode et al. (2020)",
+              "finding": "In a week-long CS teacher workshop, teachers evaded, deflected, centered and reflected on talk about race.",
+              "apa": "Goode, J., RunningHawk Johnson, S., & Sundstrom, K. (2020). Disrupting colorblind teacher education in computer science. *Professional Development in Education, 46*(2), 354–367.",
+              "url": "https://doi.org/10.1080/19415257.2018.1550102"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gender",
+      "label": "Gender",
+      "dimension": "gender",
+      "summary": "Stereotypes about who fits in CS and few early chances to code keep many girls out. The class readings say little about gender and none studies girls in CS, so the research studies carry most of the weight here.",
+      "barriers": [
+        {
+          "id": "belonging",
+          "title": "Stereotypes about who belongs",
+          "sentence": "Girls were less interested in a CS class when the room matched the stereotype of a computer scientist, and the gap traced to a lower sense of belonging.",
+          "in_school": "The CS room is full of video game posters and science fiction, and most of the students are boys.",
+          "stages": ["02", "03"],
+          "readings": [
+            {
+              "reading_id": "about-takacs",
+              "cite": "Takacs (2003)",
+              "pages": "p. 37",
+              "shows": "Takacs found his male science students had the most trouble seeing how who they are shapes what they know. He calls it \"an admittedly unscientific sample\" from his college classes.",
+              "apa": "Takacs, D. (2003). How does your positionality bias your epistemology? *Thought & Action, 19*(1), 27–38."
+            }
+          ],
+          "studies": [
+            {
+              "cite": "Master et al. (2016)",
+              "finding": "In two experiments with high school students, a CS classroom that did not look stereotypical raised girls' interest in taking CS, with no change for boys.",
+              "apa": "Master, A., Cheryan, S., & Meltzoff, A. N. (2016). Computing whether she belongs: Stereotypes undermine girls’ interest and sense of belonging in computer science. *Journal of Educational Psychology, 108*(3), 424–437.",
+              "url": "https://doi.org/10.1037/edu0000061"
+            }
+          ]
+        },
+        {
+          "id": "early-experience",
+          "title": "Fewer early chances to code",
+          "sentence": "For young women surveyed in high school, programming and taking the AP CS exam best predicted still being in a computing major three years later.",
+          "in_school": "AP CS is the first coding class the school offers, so students who never coded before start behind.",
+          "stages": ["05", "03"],
+          "readings": [
+            {
+              "reading_id": "tracked-eisner",
+              "cite": "Eisner (2003)",
+              "pages": "course reader pp. 1–2",
+              "shows": "Moving every student to the same place at the same pace favors students who start ahead. Eisner writes about schools in general, not gender or CS.",
+              "apa": "Eisner, E. W. (2003). Questionable assumptions about schooling. *Phi Delta Kappan, 84*(9), 648–657."
+            }
+          ],
+          "studies": [
+            {
+              "cite": "Weston et al. (2019)",
+              "finding": "Programming in high school, taking the AP CS exam and an awards program best predicted young women's persistence in computing and tech majors three years later.",
+              "apa": "Weston, T. J., Dubow, W. M., & Kaminsky, A. (2019). Predicting women’s persistence in computer science- and technology-related majors from high school to college. *ACM Transactions on Computing Education, 20*(1), 1–16.",
+              "url": "https://doi.org/10.1145/3343195"
+            }
+          ]
+        },
+        {
+          "id": "overlapping",
+          "title": "Overlapping barriers for girls of color",
+          "sentence": "Girls who are also in certain racial groups, learning English or living with a disability face CS gaps that overlap, so a program aimed only at girls can miss them.",
+          "in_school": "A coding club for girls recruits only from honors classes.",
+          "stages": ["02", "03"],
+          "readings": [
+            {
+              "reading_id": "pipeline-love",
+              "cite": "Love (2019)",
+              "pages": "pp. 85–86",
+              "shows": "Black and Latinx girls are suspended and expelled at high rates, which pushes them out before CS is a choice. The chapter is about schools broadly, not CS.",
+              "apa": "Love, B. L. (2019). Grit, zest, and racism (The Hunger Games). In *We want to do more than survive: Abolitionist teaching and the pursuit of educational freedom* (pp. 68–87). Beacon Press."
+            }
+          ],
+          "studies": [
+            {
+              "cite": "Kim (2025)",
+              "finding": "Students who are female and also in specific racial groups, have a disability or are learning English are likely to face overlapping gaps in high school CS enrollment.",
+              "apa": "Kim, H. (2025). Who takes computer science in high school? Intersectional and longitudinal evidence. *Policy Futures in Education, 23*(7), 1382–1408.",
+              "url": "https://doi.org/10.1177/14782103251341396"
+            },
+            {
+              "cite": "Francis et al. (2019)",
+              "finding": "Counselors were least likely to recommend Black female students for AP Calculus when transcripts were otherwise identical.",
+              "apa": "Francis, D. V., de Oliveira, A. C. M., & Dimmitt, C. (2019). Do school counselors exhibit bias in recommending students for advanced coursework? *The B.E. Journal of Economic Analysis & Policy, 19*(4), Article 20180189. https://doi.org/10.1515/bejeap-2018-0189",
+              "url": "https://doi.org/10.1515/bejeap-2018-0189"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income",
+      "label": "Family income",
+      "dimension": "income",
+      "summary": "Money decides which schools can keep a CS teacher, what students are assumed to have at home and how much help they get choosing classes.",
+      "barriers": [
+        {
+          "id": "funding",
+          "title": "School funding and access",
+          "sentence": "Low-income students report less access to CS in school, and high-poverty schools get less money per student and lose teachers more often.",
+          "in_school": "The school cannot keep a trained CS teacher, so the course is offered one year and gone the next.",
+          "stages": ["01", "02"],
+          "readings": [
+            {
+              "reading_id": "rollback-common-good",
+              "cite": "Kober et al. (2020)",
+              "pages": "pp. 6–7",
+              "shows": "High-poverty schools with many students of color get less per-pupil funding and have higher teacher turnover. The report is about public schools in general.",
+              "apa": "Kober, N., Rentner, D. S., & Ferguson, M. (2020). *For the common good: Recommitting to public education in a time of crisis*. Center on Education Policy, The George Washington University."
+            }
+          ],
+          "studies": [
+            {
+              "cite": "Wang et al. (2016)",
+              "finding": "In national surveys of students, parents, teachers, principals and superintendents, Black students and low-income students reported less access to CS learning in school.",
+              "apa": "Wang, J., Hong, H., Ravitz, J., & Hejazi Moghadam, S. (2016). Landscape of K-12 computer science education in the U.S.: Perceptions, access, and barriers. In *Proceedings of the 47th ACM Technical Symposium on Computing Science Education* (pp. 645–650). Association for Computing Machinery. https://doi.org/10.1145/2839509.2844628",
+              "url": "https://doi.org/10.1145/2839509.2844628"
+            }
+          ]
+        },
+        {
+          "id": "middle-class-norms",
+          "title": "Middle-class assumptions",
+          "sentence": "Schools treat the classroom as if class did not exist, so a CS class can quietly assume a computer at home and coding before high school.",
+          "in_school": "Homework needs a laptop and home internet, and the first lesson assumes students have coded before.",
+          "stages": ["02", "03"],
+          "readings": [
+            {
+              "reading_id": "before-hooks",
+              "cite": "hooks (1994)",
+              "pages": "pp. 177–179",
+              "shows": "Schools stay silent about class and reward middle-class behavior. hooks writes about college teaching, not CS.",
+              "apa": "hooks, b. (1994). Confronting class in the classroom. In *Teaching to transgress: Education as the practice of freedom* (pp. 177–189). Routledge."
+            }
+          ],
+          "studies": [
+            {
+              "cite": "Ryoo et al. (2013)",
+              "finding": "The authors argue that high school CS too often leaves out the concerns of low-income students of color, and describe a course built to change that.",
+              "apa": "Ryoo, J. J., Margolis, J., Lee, C. H., Sandoval, C. D. M., & Goode, J. (2013). Democratizing computer science knowledge: Transforming the face of computer science through public high school education. *Learning, Media and Technology, 38*(2), 161–181.",
+              "url": "https://doi.org/10.1080/17439884.2013.756514"
+            }
+          ]
+        },
+        {
+          "id": "counselors",
+          "title": "Too few counselors",
+          "sentence": "In most states counselors carry more students than their national association recommends, and a good counselor matters most for low-income students.",
+          "in_school": "A counselor with hundreds of students has a few minutes to set each schedule and talk about college.",
+          "stages": ["04", "03"],
+          "readings": [
+            {
+              "reading_id": "pipeline-love",
+              "cite": "Love (2019)",
+              "pages": "pp. 74–75",
+              "shows": "In 2014 to 2015 only three states met the recommended counselor caseload. Love writes about schools broadly, not CS.",
+              "apa": "Love, B. L. (2019). Grit, zest, and racism (The Hunger Games). In *We want to do more than survive: Abolitionist teaching and the pursuit of educational freedom* (pp. 68–87). Beacon Press."
+            }
+          ],
+          "studies": [
+            {
+              "cite": "Mulhern (2023)",
+              "finding": "In Massachusetts, counselors varied widely in how much they raised graduation and college going, and counselor quality mattered most for low-income and low-achieving students.",
+              "apa": "Mulhern, C. (2023). Beyond teachers: Estimating individual school counselors’ effects on educational attainment. *American Economic Review, 113*(11), 2846–2893. https://doi.org/10.1257/aer.20200847",
+              "url": "https://doi.org/10.1257/aer.20200847"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

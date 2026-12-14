@@ -6,9 +6,11 @@
 export const TOUR_KEY = 'wgc-tour';
 export const TOUR_STATES = ['finished', 'skipped'];
 
-// Screen order. Stage screens follow data/pages.json (stage-1 ... stage-6).
+// Screen order. The barriers screen follows the opening question, so readers see
+// why gaps start before the numbers. Stage screens follow data/pages.json (stage-1 ... stage-6).
 export const SCREENS = [
   'welcome',
+  'barriers',
   'stage-1',
   'stage-2',
   'stage-3',

@@ -21,7 +21,7 @@
     },
     {
       "kind": "reading",
-      "apa": "Banaji, M. R., & Greenwald, A. G. (2013). Mindbugs. In *Blindspot: Hidden biases of good people*. Delacorte Press.",
+      "apa": "Banaji, M. R., & Greenwald, A. G. (2013). Mindbugs. In *Blindspot: Hidden biases of good people* (pp. 3–20). Delacorte Press.",
       "url": "https://www.npr.org/2013/04/16/177455360/excerpt-blindspot",
       "type": "primary"
     },
@@ -69,7 +69,7 @@
     },
     {
       "kind": "reading",
-      "apa": "Center on Education Policy. (2020). *For the common good: Recommitting to public education in a time of crisis*. George Washington University.",
+      "apa": "Kober, N., Rentner, D. S., & Ferguson, M. (2020). *For the common good: Recommitting to public education in a time of crisis*. Center on Education Policy, The George Washington University.",
       "url": "https://eric.ed.gov/?id=ED606967",
       "type": "primary"
     },
@@ -201,7 +201,7 @@
     },
     {
       "kind": "reading",
-      "apa": "hooks, b. (1994). Confronting class in the classroom. In *Teaching to transgress: Education as the practice of freedom*. Routledge.",
+      "apa": "hooks, b. (1994). Confronting class in the classroom. In *Teaching to transgress: Education as the practice of freedom* (pp. 177–189). Routledge.",
       "url": "https://www.routledge.com/products/9780415908085",
       "type": "primary"
     },
@@ -261,7 +261,7 @@
     },
     {
       "kind": "reading",
-      "apa": "Love, B. L. (2019). Grit, zest, and racism. In *We want to do more than survive: Abolitionist teaching and the pursuit of educational freedom*. Beacon Press.",
+      "apa": "Love, B. L. (2019). Grit, zest, and racism (The Hunger Games). In *We want to do more than survive: Abolitionist teaching and the pursuit of educational freedom* (pp. 68–87). Beacon Press.",
       "url": "https://www.penguinrandomhouse.com/books/598479/we-want-to-do-more-than-survive-by-bettina-love/",
       "type": "primary"
     },
@@ -417,7 +417,7 @@
     },
     {
       "kind": "reading",
-      "apa": "Takacs, D. (2003). How does your positionality bias your epistemology? *Thought & Action*, Summer 2003. National Education Association.",
+      "apa": "Takacs, D. (2003). How does your positionality bias your epistemology? *Thought & Action, 19*(1), 27–38.",
       "url": null,
       "type": "primary"
     },
@@ -471,7 +471,7 @@
     },
     {
       "kind": "reading",
-      "apa": "Delpit, L. (2006). Language diversity and learning. In *Other people’s children: Cultural conflict in the classroom* (Updated ed.). The New Press.",
+      "apa": "Delpit, L. (2006). Language diversity and learning. In *Other people’s children: Cultural conflict in the classroom* (Updated ed., pp. 48–69). The New Press. (Original work published 1990)",
       "url": "https://openlibrary.org/books/OL8882608M",
       "type": "primary"
     },
@@ -629,6 +629,18 @@
       "kind": "reading",
       "apa": "Darder, A. (2012). *Culture and power in the classroom: Educational foundations for the schooling of bicultural students* (2nd ed.). Routledge.",
       "url": "https://www.routledge.com/Culture-and-Power-in-the-Classroom-Educational-Foundations-for-the-Schooling-of-Bicultural-Students/Darder/p/book/9781612050706",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Wang, J., Hong, H., Ravitz, J., & Hejazi Moghadam, S. (2016). Landscape of K-12 computer science education in the U.S.: Perceptions, access, and barriers. In *Proceedings of the 47th ACM Technical Symposium on Computing Science Education* (pp. 645–650). Association for Computing Machinery. https://doi.org/10.1145/2839509.2844628",
+      "url": "https://doi.org/10.1145/2839509.2844628",
+      "type": "primary"
+    },
+    {
+      "kind": "source",
+      "apa": "Mulhern, C. (2023). Beyond teachers: Estimating individual school counselors’ effects on educational attainment. *American Economic Review, 113*(11), 2846–2893. https://doi.org/10.1257/aer.20200847",
+      "url": "https://doi.org/10.1257/aer.20200847",
       "type": "primary"
     }
   ]

@@ -8,6 +8,7 @@ import { esc, statGrid, placeholderBadge } from '../../lib/render.js';
 import { gapPanels } from '../walkthrough/gap-panels.js';
 import { walkthroughMeaning } from '../walkthrough/render.js';
 import { SCREENS, keyRollbackEvents } from './model.js';
+import { barrierDeck } from '../barriers/render.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 const arrow = '<span class="arr" aria-hidden="true">→</span>';
@@ -34,6 +35,19 @@ function welcome(homeStats) {
       with it still mostly look the same. This tour walks through six stages from a class on the schedule to a
       first job. Then it shows what you can do. You can skip it at any time.</p>
     <div class="tour-stats">${statGrid(stats, 'Key figures')}</div>`
+  );
+}
+
+// Right after the opening question: the systemic barriers by race, gender and
+// income (data/barriers.json), in the same slide card deck as the home page.
+function barriersScreen(barriers, readingPages) {
+  return screen(
+    'barriers',
+    'Why the gaps start',
+    'What gets in the way, by race, gender and family income',
+    `<p class="tour-lede">${esc(barriers?.intro ?? '')} Each card below is one group. Move through the cards, then
+      go on to the six stages.</p>
+    ${barrierDeck(barriers, { readingPages, label: 'Barriers by group, in the tour', className: 'tour-barriers' })}`
   );
 }
 
@@ -150,9 +164,10 @@ function openScreen() {
   );
 }
 
-export function tourTemplate({ pages, pipeline, walkthrough, rollback, homeStats }) {
+export function tourTemplate({ pages, pipeline, walkthrough, rollback, homeStats, barriers = null, readingPages = {} }) {
   const html = {
     welcome: () => welcome(homeStats),
+    barriers: () => barriersScreen(barriers, readingPages),
     rollback: () => rollbackScreen(rollback),
     act: () => actScreen({ pages, walkthrough }),
     community: communityScreen,

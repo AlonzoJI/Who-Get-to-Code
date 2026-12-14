@@ -1,0 +1,18 @@
+/* ── systemic barriers deck (src/barriers/render.js) ── */
+.barrier-deck .slide{padding:26px 24px}
+.bar-cat{font-size:20px;line-height:1.3;color:var(--t0);margin:0}
+.bar-sum{margin:8px 0 0;max-width:68ch;color:var(--t1);font-size:15px;line-height:1.55}
+.bar-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.bar-item{padding:16px 18px 16px 0;border-top:1px dashed var(--line);min-width:0}
+.bar-t{font-size:16px;line-height:1.35;font-weight:500;color:var(--t0);margin:0}
+.bar-s{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:var(--t1)}
+.bar-school,.bar-read,.bar-more{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--t2)}
+.bar-k{display:inline-block;margin-right:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--t1)}
+.bar-more a,.bar-read a{color:var(--t1);border-bottom:1px solid var(--t4)}
+.bar-more a:hover{color:var(--t0)}
+.bar-src{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);line-height:1.6}
+.bar-src > span{margin-right:6px}
+@media (max-width:560px){
+  .barrier-deck .slide{padding:20px 16px}
+  .bar-item{padding-right:0}
+}

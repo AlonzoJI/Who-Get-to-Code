@@ -7,6 +7,8 @@ import { walkthroughMarker } from './src/walkthrough/render.js';
 import { gapPanels } from './src/walkthrough/gap-panels.js';
 import { pipelineView } from './src/pipeline/stage-card.js';
 import { tourTemplate, guidedPathLink } from './src/tour/render.js';
+import { barriersSection } from './src/barriers/render.js';
+import { fromClassPages } from './src/barriers/pages.js';
 import { buildDatapoints } from './lib/seed-data.js';
 import { expectedFingerprints } from './lib/seed-match.js';
 
@@ -41,6 +43,7 @@ const pages = Object.fromEntries(
 //   <!-- @outreach-form -->  (lib/outreach-form.js, choices from lib/outreach-options.js)
 //   <!-- @walkthrough toc -->  <!-- @walkthrough intro <n> -->  <!-- @walkthrough step <n> -->  (src/walkthrough/render.js)
 //   <!-- @tour -->  <!-- @guided-path <n> -->  (src/tour/render.js)
+//   <!-- @barriers -->  (src/barriers/render.js, data/barriers.json)
 function sitePartials() {
   return {
     name: 'site-partials',
@@ -64,6 +67,7 @@ function sitePartials() {
           .replace('<!-- @pipeline -->', () => render.pipelineCards(readJson('pages')))
           .replace('<!-- @pipeline-source -->', () => render.pipelineSource(readJson('pipeline')))
           .replace('<!-- @pipeline-table -->', () => render.representationTable(readJson('pipeline')))
+          .replace('<!-- @barriers -->', () => barriersSection(readJson('barriers'), { readingPages: fromClassPages(root) }))
           .replace('<!-- @pipeline-cards -->', () => pipelineView(readJson('pipeline'), readOptionalJson('barriers')))
           .replace('<!-- @pipeline-headline -->', () => render.pipelineHeadline(readJson('pipeline')))
           .replace('<!-- @datasets -->', () => render.datasetsByStage(readJson('pipeline')))
@@ -109,6 +113,8 @@ function sitePartials() {
               walkthrough: readJson('next-steps').walkthrough,
               rollback: readJson('rollback'),
               homeStats: readJson('home-stats'),
+              barriers: readOptionalJson('barriers'),
+              readingPages: fromClassPages(root),
             })
           )
           .replace(/<!-- @guided-path (\d) -->/g, (_, n) => guidedPathLink(readJson('pages'), Number(n)))
