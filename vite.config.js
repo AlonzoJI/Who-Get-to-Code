@@ -5,6 +5,7 @@ import * as render from './lib/render.js';
 import { outreachForm } from './lib/outreach-form.js';
 import { walkthroughMarker } from './src/walkthrough/render.js';
 import { gapPanels } from './src/walkthrough/gap-panels.js';
+import { tourTemplate, guidedPathLink } from './src/tour/render.js';
 
 const root = import.meta.dirname;
 const readJson = (name) => JSON.parse(readFileSync(resolve(root, 'data', `${name}.json`), 'utf8'));
@@ -34,6 +35,7 @@ const pages = Object.fromEntries(
 //   <!-- @chart <data-file> <chart-id> -->  <!-- @chart-citations <data-file> -->  <!-- @fromclass <reading-id> -->
 //   <!-- @outreach-form -->  (lib/outreach-form.js, choices from lib/outreach-options.js)
 //   <!-- @walkthrough toc -->  <!-- @walkthrough intro <n> -->  <!-- @walkthrough step <n> -->  (src/walkthrough/render.js)
+//   <!-- @tour -->  <!-- @guided-path <n> -->  (src/tour/render.js)
 function sitePartials() {
   return {
     name: 'site-partials',
@@ -88,6 +90,16 @@ function sitePartials() {
           .replace(/<!-- @walkthrough (toc|intro|step) ?(\d*) -->/g, (_, kind, n) =>
             walkthroughMarker(kind, Number(n), { pages: readJson('pages'), walkthrough: readJson('next-steps').walkthrough })
           )
+          .replace('<!-- @tour -->', () =>
+            tourTemplate({
+              pages: readJson('pages'),
+              pipeline: readJson('pipeline'),
+              walkthrough: readJson('next-steps').walkthrough,
+              rollback: readJson('rollback'),
+              homeStats: readJson('home-stats'),
+            })
+          )
+          .replace(/<!-- @guided-path (\d) -->/g, (_, n) => guidedPathLink(readJson('pages'), Number(n)))
           .replace(/<!-- @fromclass ([\w-]+) -->/g, (_, id) =>
             render.fromClassCard(readJson('readings').find((r) => r.id === id))
           );

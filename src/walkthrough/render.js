@@ -34,9 +34,15 @@ function actionCard(n, role, action) {
           </article>`;
 }
 
-export function walkthroughStep(walkthrough, n) {
+export function findWalkthroughStep(walkthrough, n) {
   const step = walkthrough.steps.find((s) => s.stage === n);
   if (!step) throw new Error(`walkthrough: no step ${n} in data/next-steps.json`);
+  return step;
+}
+
+// "What this means for a classroom" for one stage. Also used by the guided tour (src/tour/render.js).
+export function walkthroughMeaning(walkthrough, n) {
+  const step = findWalkthroughStep(walkthrough, n);
   const sources = step.sources.length
     ? `<p class="wt-src">Source${step.sources.length > 1 ? 's' : ''}: ${step.sources.map(sourceLink).join('; ')}</p>`
     : '';
@@ -44,7 +50,12 @@ export function walkthroughStep(walkthrough, n) {
           <h3>What this means for a classroom</h3>
           ${step.meaning.map((p) => `<p>${esc(p)}</p>`).join('')}
           ${sources}
-        </div>
+        </div>`;
+}
+
+export function walkthroughStep(walkthrough, n) {
+  const step = findWalkthroughStep(walkthrough, n);
+  return `${walkthroughMeaning(walkthrough, n)}
         <div class="wt-do">
           <h3>What you can do</h3>
           <div class="wt-actions">${walkthrough.roles.map((r) => actionCard(n, r, step.actions[r.id])).join('')}
