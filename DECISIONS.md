@@ -116,3 +116,23 @@ Calls made while running the "no placeholders + guided tour" job on Dec 13, 2026
 69. **Of the two Mills copies, the full Oxford 2000 scan with printed pages 3 to 24 was kept.** The retyped copy had no page numbers and edited wording. The "Darder" file in Downloads turned out to be a student slide deck, not the reading.
 70. **Page numbers are the printed ones**, except Eck (PDF pages), Eisner (reader pages) and Friedman (printout pages), which the notes label.
 71. **Gender evidence in the readings is thin and none of the readings is about CS.** Barrier cards say how a reading bears on schools generally instead of claiming more than it shows.
+
+## Systemic barriers
+
+72. **Barriers live in `data/barriers.json`, three categories with three or four barriers each.** Race has four (which schools offer CS, grade cutoffs for AP, bias in recommendations, teacher expectations). Gender and income have three each, because the readings did not support a fourth without stretching.
+73. **Each barrier cites a class reading with printed pages and a peer-reviewed study with a DOI or publisher URL.** Every source is in `bibliography.json`. Wang (2016) and Mulhern (2023) were added.
+74. **Six existing bibliography entries were corrected from the readings notes.** Page ranges for Banaji, hooks, Love and Delpit, Love's chapter title, Delpit's original year, Takacs volume and pages, and CEP credited to its authors (Kober, Rentner and Ferguson).
+75. **Barrier copy holds no statistics.** The only number is Love's "three states", taken from the reading. Outcome numbers stay in the pipeline data.
+76. **Each barrier links to the stage it affects most**, and each pipeline stage card shows its one or two tied barriers.
+77. **Barriers show as slide cards, one category per card,** on the home page right before the pipeline and on a tour screen right after the welcome. The tour now has 12 screens.
+
+## Review fixes
+
+78. **A fresh reviewer checked the merged work** against the readings notes, the sources, axe (every page, dark, light and 375px, every slide and all 12 tour screens) and the keyboard. It found no must-fix issues. Every should-fix item below was fixed.
+79. **Focus no longer drops to the page when an arrow key reaches the first or last slide.** If focus is on Back or Next and that button is about to be disabled, focus moves to the new slide's heading.
+80. **"No difference assumed" records never show their number.** The two stage 1 gender estimate sentences no longer quote 48.52% and 51.48% (the numbers stay in `notes`). The stage panels, walkthrough and pipeline table now say "No difference assumed", as the Methods page already said. A test covers it.
+81. **Eisner stays on the gender barrier "Fewer early chances to code", but only for the mechanism.** Eisner shows that a same-pace system favors students who start ahead and names no group. Wang et al. (2016) was added as the study showing female students were less likely to have learned CS. The barrier sentence now says both.
+82. **Three study summaries were narrowed to their abstracts.** Francis et al. (2019): "less likely to be recommended and rated least prepared", not "least likely". Hirschl and Smith (2023): "similar, relatively low prior achievement", and both Black and Asian or Pacific Islander students for the selective-college effect. Goode et al. (2020): one CS teacher workshop, not "many CS teachers".
+83. **Stage 6 low-income says it reuses the stage 5 Taulbee figure.** Stage 6 matches stage 5 by construction and can't show change, and its 2023–24 year is the year of the input. It stays an estimate.
+84. **Small copy fixes.** The card's "From class" is a label, not "From class:". "No verified figure yet" and "no verified source yet" became "No published figure" and "no published source". The table's "Pending" became "No figure". Proxy dot grids say they come from a proxy. The styleguide's placeholder tile is labelled retired.
+85. **Left as is.** The Love chapter title keeps APA title case ("The Hunger Games"). `admin.html` throws under `vite preview` because `/api` is not served there. That code was not changed in this job.
