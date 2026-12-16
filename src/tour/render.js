@@ -1,14 +1,19 @@
 // Build-time HTML for the guided tour. vite.config.js swaps
-//   <!-- @tour -->             every tour screen inside a <template> (index.html)
+//   <!-- @tour -->             every tour screen inside a <template>, then the closed
+//                              tour dialog rendered from tour-dialog.js (React) for tour.js
+//                              to hydrate (index.html)
 //   <!-- @guided-path <n> -->  the "follow this stage" link on each stage page
 // The screens sit in a <template>, so without JS nothing shows and no heading or id
-// is added to the page. src/tour/tour.js clones them into a modal dialog.
+// is added to the page. The React tour (tour-dialog.js) shows them in a modal dialog.
 // Every number comes from /data through the existing renderers; none is typed here.
 import { esc, statGrid, placeholderBadge } from '../../lib/render.js';
 import { gapPanels } from '../walkthrough/gap-panels.js';
 import { walkthroughMeaning } from '../walkthrough/render.js';
 import { SCREENS, keyRollbackEvents } from './model.js';
 import { barrierDeck } from '../barriers/render.js';
+import { createElement } from 'react';
+import { renderToString } from 'react-dom/server';
+import { TourDialog } from './tour-dialog.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 const arrow = '<span class="arr" aria-hidden="true">→</span>';
@@ -179,6 +184,11 @@ export function tourTemplate({ pages, pipeline, walkthrough, rollback, homeStats
   });
   return `<template id="tour-template">${screens.join('')}
 </template>`;
+}
+
+// The closed tour dialog, ready to hydrate. A closed <dialog> is never shown.
+export function tourIsland() {
+  return `<div data-island="tour">${renderToString(createElement(TourDialog))}</div>`;
 }
 
 // A small link block near the top of each stage page.
