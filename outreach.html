@@ -27,43 +27,13 @@
         </div>
 
         <h2 class="sub-h" id="find-title">Find a program</h2>
-        <form class="od-filters" id="od-filters" aria-labelledby="find-title" role="search">
-          <div class="od-field od-search">
-            <label for="f-q">Search</label>
-            <input id="f-q" name="q" type="search" placeholder="Name, organization, city" autocomplete="off">
-          </div>
-          <div class="od-field">
-            <label for="f-state">State</label>
-            <select id="f-state" name="state"><option value="">Any state</option></select>
-          </div>
-          <div class="od-field">
-            <label for="f-grade">Grade band</label>
-            <select id="f-grade" name="grade"><option value="">Any grade</option></select>
-          </div>
-          <div class="od-field">
-            <label for="f-format">Format</label>
-            <select id="f-format" name="format"><option value="">Any format</option></select>
-          </div>
-          <div class="od-field">
-            <label for="f-cost">Cost</label>
-            <select id="f-cost" name="cost"><option value="">Any cost</option></select>
-          </div>
-          <button class="btn sm" type="reset" id="f-reset">Clear filters</button>
-        </form>
-        <p class="od-note">Choosing a state also shows programs that serve students nationwide online. The filters
-          sort by place, grade, format and cost only. Who a program serves is described on each card in the
-          program's own words.</p>
-
-        <p class="od-count" id="od-count" aria-live="polite">Loading programs…</p>
-        <ul class="grid g3 od-cards" id="od-cards" aria-labelledby="find-title"></ul>
+        <!-- @outreach-directory -->
         <noscript><p class="od-empty">Turn on JavaScript to load the directory.</p></noscript>
 
         <h2 class="sub-h" id="funding-title">Funding and partnership changes since 2025</h2>
         <p class="od-note od-note-lead">Each listed program answers one question in private. Has your funding or
           partnerships changed since 2025? Only the totals below are public, and only when a total is 10 or more.</p>
-        <div id="od-funding" class="od-funding">
-          <!-- filled by src/outreach/directory.js -->
-        </div>
+        <div id="od-funding" class="od-funding"><!-- @outreach-funding --></div>
 
         <h2 class="sub-h" id="list-your-program">List your program</h2>
         <!-- @outreach-form -->

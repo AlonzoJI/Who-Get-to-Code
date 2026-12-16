@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react';
 import * as render from './lib/render.js';
 import { rollbackTimeline, studyDeck } from './lib/render-decks.js';
 import { outreachForm } from './lib/outreach-form.js';
+import { outreachDirectory, outreachFunding } from './src/outreach/render.js';
 import { walkthroughMarker } from './src/walkthrough/render.js';
 import { gapPanels } from './src/walkthrough/gap-panels.js';
 import { pipelineView } from './src/pipeline/stage-card.js';
@@ -44,6 +45,7 @@ const pages = Object.fromEntries(
 //   <!-- @law-box <data-file> -->  <!-- @data-note <data-file> -->  <!-- @debate <data-file> -->  <!-- @cascade-intro <data-file> -->  <!-- @cascade-foot <data-file> -->
 //   <!-- @chart <data-file> <chart-id> -->  <!-- @chart-citations <data-file> -->  <!-- @fromclass <reading-id> -->
 //   <!-- @outreach-form -->  (lib/outreach-form.js, choices from lib/outreach-options.js)
+//   <!-- @outreach-directory -->  <!-- @outreach-funding -->  (React, src/outreach/render.js, hydrated by directory.js)
 //   <!-- @walkthrough toc -->  <!-- @walkthrough intro <n> -->  <!-- @walkthrough step <n> -->  (src/walkthrough/render.js)
 //   <!-- @tour -->  <!-- @guided-path <n> -->  (src/tour/render.js)
 //   <!-- @barriers -->  (src/barriers/render.js, data/barriers.json)
@@ -106,6 +108,8 @@ function sitePartials() {
           .replace(/<!-- @study-notes ([\w-]+) -->/g, (_, file) => render.studyNotes(readJson(file)))
           .replace('<!-- @timeline -->', () => rollbackTimeline(readJson('rollback'), readJson('pipeline')))
           .replace('<!-- @outreach-form -->', () => outreachForm())
+          .replace('<!-- @outreach-directory -->', () => outreachDirectory())
+          .replace('<!-- @outreach-funding -->', () => outreachFunding())
           .replace(/<!-- @gap-panel (\d) -->/g, (_, n) => gapPanels(readJson('pipeline'), n))
           .replace(/<!-- @walkthrough (toc|intro|step) ?(\d*) -->/g, (_, kind, n) =>
             walkthroughMarker(kind, Number(n), { pages: readJson('pages'), walkthrough: readJson('next-steps').walkthrough })

@@ -90,3 +90,14 @@ test('clean URLs: page links drop .html, and no source page or partial links to 
     assert.doesNotMatch(readFileSync(new URL(`data/${file}`, root), 'utf8'), new RegExp(`"href": "(?:${names.join('|')})\\.html`), file);
   }
 });
+
+test('the outreach directory pre-renders its loading state and every filter choice', async () => {
+  const { outreachDirectory, outreachFunding } = await import('../src/outreach/render.js');
+  const { REGIONS, GRADE_BANDS, FORMATS, COST_FILTERS } = await import('../lib/outreach-options.js');
+  const html = outreachDirectory();
+  assert.match(html, /^<div data-island="outreach-directory"><form class="od-filters" id="od-filters"/);
+  assert.match(html, /<p class="od-count" id="od-count" aria-live="polite">Loading programs…<\/p>/);
+  assert.match(html, /<ul class="grid g3 od-cards" id="od-cards" aria-labelledby="find-title"><\/ul><\/div>$/);
+  for (const o of [...REGIONS, ...GRADE_BANDS, ...FORMATS, ...COST_FILTERS]) assert.ok(html.includes(`<option value="${o.id}">`), o.id);
+  assert.equal(outreachFunding(), '', 'the chart waits for the API');
+});
