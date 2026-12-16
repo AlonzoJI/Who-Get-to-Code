@@ -34,7 +34,7 @@
 .wt-js .wt-toc a.done{border-top-color:var(--t2)}
 .wt-toc a[aria-current="step"]{border-top-color:var(--t0);color:var(--t0)}
 .wt-more{margin:22px 0 0;font-size:14px}
-.wt-more a,.wt-stage-link a,.wt-link a{color:var(--t1);border-bottom:1px solid var(--t4)}
+.wt-more a,.wt-stage-link a,.wt-link a{color:var(--t1);border-bottom:1px solid var(--link-line)}
 .wt-more a:hover,.wt-stage-link a:hover,.wt-link a:hover{color:var(--t0);border-color:var(--t1)}
 
 /* one step */
@@ -53,7 +53,7 @@
 .wt-meaning h3,.wt-do h3{font-size:18px;font-weight:400;margin:0 0 12px}
 .wt-meaning p{font-size:16px;line-height:1.65;color:var(--t1);margin:0 0 10px}
 .wt-src{font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--t2);margin:10px 0 0}
-.wt-src a{border-bottom:1px solid var(--t4)}
+.wt-src a{border-bottom:1px solid var(--link-line)}
 .wt-src a:hover{color:var(--t0);border-color:var(--t2)}
 
 .wt-do{margin-top:40px}
@@ -77,7 +77,7 @@
 .wt-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
 .wt-nav[hidden]{display:none}
 .wt-nav .wt-nav-count{font-family:var(--mono);font-size:11.5px;color:var(--t2);margin:0 auto 0 0}
-.wt-nav .btn[disabled]{opacity:.35;cursor:default}
+.wt-nav .btn[disabled]{opacity:.5;cursor:default}
 .wt-all{margin-top:14px}
 
 .wt-end{margin-top:56px;padding-top:48px;border-top:1px solid var(--line-soft)}

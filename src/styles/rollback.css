@@ -80,7 +80,7 @@
 .ev-sources{margin-top:24px}
 .ev-sources ol{margin:0;padding-left:18px;color:var(--t2);font-size:13px}
 .ev-sources li{margin-bottom:6px}
-.ev-card a:not(.pill){border-bottom:1px solid var(--t4)}
+.ev-card a:not(.pill){border-bottom:1px solid var(--link-line)}
 .ev-card a:not(.pill):hover{color:var(--t0);border-color:var(--t1)}
 .ev-card .more{margin-top:14px}
 
@@ -104,5 +104,5 @@
 .data-note h2{font-size:20px;margin-bottom:10px}
 .data-note p{color:var(--t2);font-size:14.5px;max-width:78ch;margin:0 0 8px}
 .data-note .chart-src{margin-top:12px}
-.data-note a{border-bottom:1px solid var(--t4)}
+.data-note a{border-bottom:1px solid var(--link-line)}
 .data-note a:hover{color:var(--t0);border-color:var(--t1)}
