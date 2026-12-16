@@ -10,10 +10,10 @@
 // Body parsing, the honeypot, size and rate limits are shared with the educator
 // route through lib/submissions.js and lib/rate-limit.js.
 import { ipAddress } from '@vercel/functions';
-import { getDb } from '../../lib/mongodb.js';
-import { submissionDocument, validateSubmission } from '../../lib/outreach.js';
-import { BODY_ERRORS, MAX_ATTEMPTS_PER_HOUR, isBot, readSubmissionBody } from '../../lib/submissions.js';
-import { checkRateLimit } from '../../lib/rate-limit.js';
+import { getDb } from '../../../lib/mongodb.js';
+import { submissionDocument, validateSubmission } from '../../../lib/outreach.js';
+import { BODY_ERRORS, MAX_ATTEMPTS_PER_HOUR, isBot, readSubmissionBody } from '../../../lib/submissions.js';
+import { checkRateLimit } from '../../../lib/rate-limit.js';
 
 const PAGE = '/outreach.html';
 

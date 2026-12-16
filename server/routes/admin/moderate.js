@@ -3,9 +3,9 @@
 //   edits?: { field: text }, quoteField?: "whatWorked" | "changeDetails" | null }
 // Edits are applied first, then the action. Every step is logged in moderationLog.
 import { z } from 'zod';
-import { getDb } from '../../lib/mongodb.js';
-import { adminJson, requireAdmin } from '../../lib/admin-auth.js';
-import { COLLECTIONS, ModerationError, QUOTE_FIELDS, moderate } from '../../lib/moderation.js';
+import { getDb } from '../../../lib/mongodb.js';
+import { adminJson, requireAdmin } from '../../../lib/admin-auth.js';
+import { COLLECTIONS, ModerationError, QUOTE_FIELDS, moderate } from '../../../lib/moderation.js';
 
 const input = z.object({
   collection: z.enum(Object.keys(COLLECTIONS)),

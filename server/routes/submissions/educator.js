@@ -8,11 +8,11 @@
 // Body parsing, the honeypot, size and rate limits are shared with the outreach
 // route through lib/submissions.js and lib/rate-limit.js.
 import { ipAddress } from '@vercel/functions';
-import { getDb } from '../../lib/mongodb.js';
-import { json, withDb } from '../../lib/api.js';
-import { buildSubmission, PUBLIC_FIELDS, summarize, validateSubmission } from '../../lib/educator.js';
-import { BODY_ERRORS, MAX_ATTEMPTS_PER_HOUR, isBot, readSubmissionBody } from '../../lib/submissions.js';
-import { checkRateLimit } from '../../lib/rate-limit.js';
+import { getDb } from '../../../lib/mongodb.js';
+import { json, withDb } from '../../../lib/api.js';
+import { buildSubmission, PUBLIC_FIELDS, summarize, validateSubmission } from '../../../lib/educator.js';
+import { BODY_ERRORS, MAX_ATTEMPTS_PER_HOUR, isBot, readSubmissionBody } from '../../../lib/submissions.js';
+import { checkRateLimit } from '../../../lib/rate-limit.js';
 
 export const RATE_LIMIT_MAX = MAX_ATTEMPTS_PER_HOUR;
 

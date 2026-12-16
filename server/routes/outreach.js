@@ -4,10 +4,10 @@
 // how many listed programs report funding or partnership changes since 2025.
 // Counts under 10 in that summary come back as null. All filters are optional.
 import { z } from 'zod';
-import { getDb } from '../lib/mongodb.js';
-import { json, parseQuery, withDb } from '../lib/api.js';
-import { publicListing, PUBLIC_FIELDS } from '../lib/outreach.js';
-import { COST_FILTERS, FORMATS, GRADE_BANDS, REGIONS, fundingSummary, ids, matchesFilters } from '../lib/outreach-options.js';
+import { getDb } from '../../lib/mongodb.js';
+import { json, parseQuery, withDb } from '../../lib/api.js';
+import { publicListing, PUBLIC_FIELDS } from '../../lib/outreach.js';
+import { COST_FILTERS, FORMATS, GRADE_BANDS, REGIONS, fundingSummary, ids, matchesFilters } from '../../lib/outreach-options.js';
 
 export const outreachQuery = z.object({
   state: z.string().trim().transform((s) => s.toUpperCase()).pipe(z.enum(ids(REGIONS))).optional(),

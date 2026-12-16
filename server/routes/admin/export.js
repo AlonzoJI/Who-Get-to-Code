@@ -1,8 +1,8 @@
 // GET /api/admin/export  (signed in only)
 // Downloads every approved educator submission and outreach program as JSON, all
 // fields included, so the author keeps a backup. Never cached.
-import { getDb } from '../../lib/mongodb.js';
-import { adminJson, requireAdmin } from '../../lib/admin-auth.js';
+import { getDb } from '../../../lib/mongodb.js';
+import { adminJson, requireAdmin } from '../../../lib/admin-auth.js';
 
 export async function GET(request) {
   const denied = requireAdmin(request);

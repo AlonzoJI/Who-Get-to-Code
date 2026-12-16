@@ -1,8 +1,8 @@
 // GET /api/sources?type=primary&page=rollback.html
 // Read-only bibliography: APA citation, primary or secondary, url, and the
 // pages that use each source. Sorted alphabetically like the Methods page.
-import { getDb } from '../lib/mongodb.js';
-import { json, parseQuery, sourceQuery, withDb } from '../lib/api.js';
+import { getDb } from '../../lib/mongodb.js';
+import { json, parseQuery, sourceQuery, withDb } from '../../lib/api.js';
 
 const sortKey = (apa) => apa.replace(/[*“”"'‘’]/g, '').replace(/^the /i, '').toLowerCase();
 

@@ -1,8 +1,8 @@
 // GET /api/admin/pending  (signed in only)
 // Pending educator submissions and outreach programs, newest first, with every
 // field including contact details. This is the only route that returns them.
-import { getDb } from '../../lib/mongodb.js';
-import { adminJson, requireAdmin } from '../../lib/admin-auth.js';
+import { getDb } from '../../../lib/mongodb.js';
+import { adminJson, requireAdmin } from '../../../lib/admin-auth.js';
 
 const forPage = (doc) => ({ ...doc, _id: String(doc._id) });
 

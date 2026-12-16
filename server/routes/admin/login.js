@@ -3,9 +3,9 @@
 // Five tries per hour per connection. The reply never says whether a password
 // was close, and the password is never logged or echoed.
 import { ipAddress } from '@vercel/functions';
-import { getDb } from '../../lib/mongodb.js';
-import { checkRateLimit } from '../../lib/rate-limit.js';
-import { adminEnabled, adminJson, checkPassword, clearCookie, createSession, sameOrigin, sessionCookie } from '../../lib/admin-auth.js';
+import { getDb } from '../../../lib/mongodb.js';
+import { checkRateLimit } from '../../../lib/rate-limit.js';
+import { adminEnabled, adminJson, checkPassword, clearCookie, createSession, sameOrigin, sessionCookie } from '../../../lib/admin-auth.js';
 
 const MAX_TRIES_PER_HOUR = 5;
 

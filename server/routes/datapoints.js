@@ -1,8 +1,8 @@
 // GET /api/datapoints?stage=4&group=black&state=OH&year=2025
 // Read-only. Returns published statistics with their source, year, url and
 // verified flag. All filters are optional.
-import { getDb } from '../lib/mongodb.js';
-import { datapointFilter, datapointQuery, json, parseQuery, withDb } from '../lib/api.js';
+import { getDb } from '../../lib/mongodb.js';
+import { datapointFilter, datapointQuery, json, parseQuery, withDb } from '../../lib/api.js';
 
 // seededAt is kept so the Methods page can say when the database was last loaded.
 const PROJECTION = { _id: 0, createdAt: 0 };
