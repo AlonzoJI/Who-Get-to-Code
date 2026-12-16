@@ -103,7 +103,7 @@ Every page is written for teachers and counselors. Charts are plain tables first
 
 ## 4. Final product is a resource website
 
-Vite multi-page site deployed on Vercel. Pages in nav order:
+Built with MongoDB, Express, React and Node, and deployed on Vercel. Pages stay fast. Vite builds each page as plain HTML, and the interactive parts (the slide card decks, the home pipeline cards, the guided tour and the outreach directory) are React components rendered into that HTML at build time and brought to life in the browser. Without JavaScript every page still reads in full. The API is one Express app that reads MongoDB Atlas and takes the two contribution forms and the admin page. Addresses have no `.html`, so `about.html` is at `/about`. Pages in nav order:
 
 - `index.html` Overview, the argument and the six-stage pipeline
 - `before-the-classroom.html` Class before the CS classroom
