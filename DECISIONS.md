@@ -225,3 +225,23 @@ Calls made while running the "no placeholders + guided tour" job on Dec 13, 2026
 145. **Clean URLs come from `cleanUrls: true` and `trailingSlash: false` in `vercel.json`.** `/about` serves `about.html`, and `/about.html` and `/about/` redirect to `/about`. Links stay relative (`about`, `sources#estimates`, `./` for home). Data files still name pages by file, and `pageHref` in `lib/urls.js` turns them into links. A test fails if any page, partial or data link still ends in `.html`. The lead fixed the one left in the styleguide.
 146. **The `/admin` rewrite is gone**, because clean URLs serve `admin.html` at `/admin`. Its noindex and no-store headers stay.
 147. **Checked before review.** The build passes and all 173 tests pass. The frozen-lockfile install passes. Axe found 0 violations on all 19 pages at their clean URLs in dark, light and 375px. There were no hydration warnings. The API worked end to end under `pnpm dev` against an in-memory database only, never Atlas. Four things can only be confirmed on Vercel after a push: the Express function gets the original path, the forwarded headers, clean URL redirects and the frozen-lockfile install on Vercel.
+
+## Job 5 review fixes
+
+148. **A fresh reviewer found no must-fix issues.**
+    - Every security check in the Express API matched the old functions: same-origin, cookie flags, rate limits, body limits, honeypot, pending status, hidden contact emails and counts under 10.
+    - Its crawl of 161 links at the clean URLs, including tour screens and links added after hydration, found no 404s or loops.
+    - It saw no hydration warnings. With JS off, 17 of 19 pages showed exactly the same text as before.
+    - Axe found 0 violations everywhere.
+149. **The API now reads the public host from a single forwarded value only.** Express's own proxy trust is off. If a client sends a list in `x-forwarded-host` or `x-forwarded-proto`, the server ignores it and uses the Host header. Before, a non-browser client could pass the same-origin check with a list starting with its own host. Browsers could not exploit this, but this closes it anyway. A test covers it.
+150. **The outreach form's no-JS redirect is now a relative `Location` (`/outreach#...`)**, so it never names a host taken from a request header.
+151. **Left as is.**
+    - The React chunk adds about 68 KB gzipped on 11 pages. That is the cost of the MERN choice, and the Methods page does not load it.
+    - Local preview shows the home page for unknown paths, and Vercel will 404 them.
+    - The theme button and outreach filters show without JS, as they did before this job.
+152. **Four things can only be confirmed after a push.**
+    - API calls reach Express at their original path (`/api/datapoints?stage=1` should return 200 JSON).
+    - `/admin` carries the noindex and no-store headers.
+    - `/about.html` redirects to `/about`.
+    - The frozen-lockfile install passes on Vercel.
+    These get checked on the live deploy right after the author approves the push.
