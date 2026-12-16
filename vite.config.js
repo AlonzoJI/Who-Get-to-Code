@@ -13,6 +13,7 @@ import { barriersSection } from './src/barriers/render.js';
 import { fromClassPages } from './src/barriers/pages.js';
 import { buildDatapoints } from './lib/seed-data.js';
 import { expectedFingerprints } from './lib/seed-match.js';
+import { cleanPageLinks } from './lib/urls.js';
 
 const root = import.meta.dirname;
 const readJson = (name) => JSON.parse(readFileSync(resolve(root, 'data', `${name}.json`), 'utf8'));
@@ -123,7 +124,9 @@ function sitePartials() {
           .replace(/<!-- @guided-path (\d) -->/g, (_, n) => guidedPathLink(readJson('pages'), Number(n)))
           .replace(/<!-- @fromclass ([\w-]+) -->/g, (_, id) =>
             render.fromClassCard(readJson('readings').find((r) => r.id === id))
-          );
+          )
+          // Clean URLs: any "<page>.html" link left in a page becomes "<page>".
+          .replace(/^[\s\S]*$/, (all) => cleanPageLinks(all, Object.keys(pages)));
       },
     },
     // Data and partials aren't imported by JS, so reload the page when they change.
@@ -138,7 +141,7 @@ function sitePartials() {
 // admin and API-backed charts work locally. MONGODB_*, RATE_LIMIT_SALT and
 // ADMIN_PASSWORD come from .env unless the shell already sets them.
 // Also maps clean URLs to pages the way vercel.json's cleanUrls does:
-// /about serves about.html and /about.html redirects to /about.
+// /about serves about.html, and /about.html and /about/ redirect to /about.
 function apiAndCleanUrls() {
   const pageNames = new Set(Object.keys(pages));
   const loadEnvInto = (mode) => {
@@ -162,8 +165,15 @@ function apiAndCleanUrls() {
       res.setHeader('Location', `${html[1] === 'index' ? '/' : `/${html[1]}`}${url.search}`);
       return res.end();
     }
+    // /about/ → 308 /about, like trailingSlash: false.
+    const slash = /^\/([\w-]+)\/$/.exec(pathname);
+    if (slash && pageNames.has(slash[1]) && req.method === 'GET') {
+      res.statusCode = 308;
+      res.setHeader('Location', `/${slash[1]}${url.search}`);
+      return res.end();
+    }
     // /about → about.html
-    const clean = /^\/([\w-]+)\/?$/.exec(pathname);
+    const clean = /^\/([\w-]+)$/.exec(pathname);
     if (clean && clean[1] !== 'index' && pageNames.has(clean[1])) {
       req.url = `/${clean[1]}.html${url.search}`;
     }
