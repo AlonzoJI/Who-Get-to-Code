@@ -23,7 +23,7 @@
 .gv-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;
   font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--t2)}
 .gv-legend li{display:inline-flex;align-items:center;gap:8px}
-.gv-legend a{color:var(--t1);border-bottom:1px solid var(--t4)}
+.gv-legend a{color:var(--t1);border-bottom:1px solid var(--link-line)}
 .gv-legend a:hover{color:var(--t0)}
 .gv-legend i{display:inline-block;flex:0 0 auto}
 .gv-legend .k-dot{width:10px;height:10px;border-radius:50%;background:var(--cat-1)}
@@ -53,11 +53,11 @@
 .gv-val b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--t0)}
 .gv-cmp{margin:2px 0 0;font-size:12px;line-height:1.45;color:var(--t2)}
 .gv-proxy{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--t1)}
-.gv-flag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+.gv-flag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
   padding:1px 5px;border:1px solid var(--t3);color:var(--t1);line-height:1.4}
 .gv-flag-proxy{border-style:dashed}
 .gv-proxy .gv-flag{margin-right:4px}
-.gv-val .badge-est{font-size:9.5px;padding:1px 5px;gap:5px}
+.gv-val .badge-est{font-size:10px;padding:1px 5px;gap:5px}
 .gv-est{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--t1)}
 .gv-est a{color:var(--st-est-text);border-bottom:1px solid currentColor}
 
@@ -93,7 +93,7 @@
 .ds-stage b{font-weight:500;color:var(--t0);font-size:14px}
 .ds-metric{color:var(--t2);font-size:13.5px;margin:0}
 .ds-sets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.ds-sets a{font-size:13.5px;color:var(--t1);border-bottom:1px solid var(--t4)}
+.ds-sets a{font-size:13.5px;color:var(--t1);border-bottom:1px solid var(--link-line)}
 .ds-sets a:hover{color:var(--t0);border-color:var(--t1)}
 .ds-sets .pub{display:block;font-family:var(--mono);font-size:11px;color:var(--t2)}
 @media (max-width:840px){ .ds-row{grid-template-columns:1fr} }
@@ -115,7 +115,7 @@
 .pc-controls .label,.pc-legend,.pc-card .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--t2);font-weight:400;margin:0}
 .pc-pick{display:flex;flex-direction:column;gap:7px}
-.pc-select{font:inherit;font-size:14px;color:var(--t0);background:var(--bg);border:1px solid var(--t4);
+.pc-select{font:inherit;font-size:14px;color:var(--t0);background:var(--bg);border:1px solid var(--ctl);
   padding:6px 30px 6px 10px;min-height:36px;min-width:min(100%,260px)}
 .pc-select:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
 .pc-nojs{margin:0 0 12px;color:var(--t2);font-size:14px}
@@ -149,7 +149,7 @@
 .pc-big b{font-size:clamp(40px,6vw,60px);font-weight:400;color:var(--t0);letter-spacing:-.02em;margin-right:4px}
 .pc-fig:not(.pc-fig-base) .pc-big b{color:var(--cat-1)}
 .pc-exact{margin:4px 0 0;font-family:var(--mono);font-size:12px;color:var(--t2);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.pc-exact .badge-est,.pc-exact .gv-flag{font-size:9.5px}
+.pc-exact .badge-est,.pc-exact .gv-flag{font-size:10px}
 .pc-gap,.pc-why,.pc-none{margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--t1)}
 .pc-gap.is-below{color:var(--t0)}
 .pc-why{color:var(--t2);font-size:14px}
@@ -161,6 +161,8 @@
 .pc-dots i,.pc-dots-cap i{display:block;aspect-ratio:1;border-radius:50%}
 .pc-dots .g0{background:var(--t4)}
 .pc-dots .g1{background:var(--t3)}
+/* other groups draw smaller, so the picked group reads by size as well as color */
+.pc-dots .g0,.pc-dots .g1,.pc-dots-cap i.g0,.pc-dots-cap i.g1{transform:scale(.7)}
 .pc-dots .is-sel{background:var(--cat-1)}
 .pc-dots.is-estimate .is-sel{background:none;border:2px dashed var(--st-est);box-sizing:border-box}
 .pc-dots-cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:var(--t2)}
@@ -175,7 +177,7 @@
 .pc-barriers li{font-size:14.5px;line-height:1.55;color:var(--t1)}
 .pc-barriers b{color:var(--t0);font-weight:500}
 .pc-cite{display:block;margin-top:2px;font-family:var(--mono);font-size:11.5px;color:var(--t2)}
-.pc-cite a{color:var(--t1);border-bottom:1px solid var(--t4)}
+.pc-cite a{color:var(--t1);border-bottom:1px solid var(--link-line)}
 .pc-src{margin-top:18px}
 
 @media (max-width:640px){

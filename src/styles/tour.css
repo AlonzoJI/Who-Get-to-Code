@@ -26,7 +26,7 @@ dialog.tour::backdrop{background:var(--bg)}
 .tour-nav [hidden]{display:none}
 
 .tour-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin:28px 0 0;font-size:14px}
-.tour-links a{color:var(--t1);border-bottom:1px solid var(--t4)}
+.tour-links a{color:var(--t1);border-bottom:1px solid var(--link-line)}
 .tour-links a:hover{color:var(--t0);border-color:var(--t1)}
 
 /* stage screens reuse the walkthrough gap panels and meaning block */
