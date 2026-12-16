@@ -15,7 +15,7 @@ import { submissionDocument, validateSubmission } from '../../../lib/outreach.js
 import { BODY_ERRORS, MAX_ATTEMPTS_PER_HOUR, isBot, readSubmissionBody } from '../../../lib/submissions.js';
 import { checkRateLimit } from '../../../lib/rate-limit.js';
 
-const PAGE = '/outreach.html';
+const PAGE = '/outreach';
 
 const reply = (body, status, headers = {}) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });

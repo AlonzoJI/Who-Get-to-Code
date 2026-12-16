@@ -46,7 +46,7 @@ export function GET(request) {
         selfReported: true,
         verified: false,
         source: 'Self-reported by program leaders through this directory’s form; approved listings only',
-        url: '/outreach.html#list-your-program',
+        url: '/outreach#list-your-program',
       },
     });
   });
