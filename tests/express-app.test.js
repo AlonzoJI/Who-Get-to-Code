@@ -78,3 +78,19 @@ test('the forwarded public origin drives the same-origin check and the Secure co
   assert.equal(local.status, 200);
   assert.ok(!local.headers.get('set-cookie').includes('Secure'), 'no Secure flag on http://localhost');
 });
+
+test('a client-supplied list of forwarded hosts is ignored, and the form redirect never names a host', async () => {
+  const body = JSON.stringify({ password: 'express-test-password-1' });
+  const headers = { 'content-type': 'application/json', 'x-real-ip': '10.77.0.9', origin: 'https://evil.example' };
+  // Fetch can't set Host, so post straight to the app with a forged list.
+  const res = await fetch(`http://127.0.0.1:${app.port}/api/admin/login`, {
+    method: 'POST', body, headers: { ...headers, 'x-forwarded-host': 'evil.example, site.example', 'x-forwarded-proto': 'https' },
+  });
+  assert.equal(res.status, 403, 'the list falls back to the real Host, so the evil origin does not match');
+  const form = await fetch(`http://127.0.0.1:${app.port}/api/submissions/outreach`, {
+    method: 'POST', redirect: 'manual', body: 'programName=x',
+    headers: { 'content-type': 'application/x-www-form-urlencoded', 'x-forwarded-host': 'evil.example', 'x-real-ip': '10.77.0.10' },
+  });
+  assert.equal(form.status, 303);
+  assert.equal(form.headers.get('location'), '/outreach#submit-error');
+});
