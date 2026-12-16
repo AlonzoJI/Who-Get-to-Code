@@ -7,13 +7,13 @@
 .od-field label{font-family:var(--mono);font-size:11px;color:var(--t2);letter-spacing:.02em}
 .of-field > label,.of-group > legend{font-size:14px;color:var(--t1);font-weight:500}
 .od-filters input,.od-filters select,.of input[type="text"],.of input[type="url"],.of input[type="email"],.of select,.of textarea{
-  width:100%;font:inherit;font-size:14px;color:var(--t1);background:var(--bg);border:1px solid var(--line);
+  width:100%;font:inherit;font-size:14px;color:var(--t1);background:var(--bg);border:1px solid var(--ctl);
   padding:9px 11px;min-height:40px;transition:border-color .13s}
 .od-filters select,.of select{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer;
   background-image:linear-gradient(45deg,transparent 50%,var(--t2) 50%),linear-gradient(135deg,var(--t2) 50%,transparent 50%);
   background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .od-filters select option,.of select option{background:var(--bg);color:var(--t1)}
-.od-filters input:hover,.od-filters select:hover,.of input:hover,.of select:hover,.of textarea:hover{border-color:var(--t4)}
+.od-filters input:hover,.od-filters select:hover,.of input:hover,.of select:hover,.of textarea:hover{border-color:var(--t2)}
 .od-filters :focus-visible,.of :focus-visible{outline:1px solid var(--focus);outline-offset:2px}
 .od-filters .btn{min-height:40px}
 .od-note{margin:10px 0 0;max-width:78ch;color:var(--t2);font-size:13.5px}

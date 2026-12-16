@@ -2,7 +2,7 @@
 .ad-login{display:grid;gap:10px;max-width:360px}
 .ad-login label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--t2)}
 .ad-login input,.ad-edit input,.ad-edit textarea{font:inherit;font-size:14.5px;color:var(--t0);background:var(--fill);
-  border:1px solid var(--line);padding:10px 12px;width:100%}
+  border:1px solid var(--ctl);padding:10px 12px;width:100%}
 .ad-login input:focus-visible,.ad-edit input:focus-visible,.ad-edit textarea:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
 .ad-login .btn{justify-self:start}
 .ad-status{font-size:14px;color:var(--t1);min-height:1.4em;margin:0}
@@ -19,7 +19,7 @@
 .ad-facts{display:grid;grid-template-columns:minmax(140px,max-content) minmax(0,1fr);gap:6px 18px;margin:0 0 16px;font-size:14px}
 .ad-facts dt{color:var(--t2)}
 .ad-facts dd{margin:0;color:var(--t1);overflow-wrap:anywhere}
-.ad-facts a{border-bottom:1px solid var(--t4)}
+.ad-facts a{border-bottom:1px solid var(--link-line)}
 .ad-edits{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin-bottom:16px}
 .ad-edit{display:grid;gap:6px}
 .ad-edit label{font-family:var(--mono);font-size:11px;color:var(--t2)}

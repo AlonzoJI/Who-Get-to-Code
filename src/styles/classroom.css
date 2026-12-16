@@ -17,7 +17,7 @@
 .cf-label{display:block;margin:20px 0 8px;font-family:var(--mono);font-size:11px;color:var(--t2)}
 .cf-label .opt{color:var(--t2)}
 .cf-input,.cf-select{width:100%;max-width:420px;font:inherit;font-size:14.5px;color:var(--t1);
-  background:var(--fill);border:1px solid var(--line);padding:10px 12px}
+  background:var(--fill);border:1px solid var(--ctl);padding:10px 12px}
 .cf-select{appearance:none;-webkit-appearance:none;cursor:pointer;
   background-image:linear-gradient(45deg,transparent 50%,var(--t2) 50%),linear-gradient(135deg,var(--t2) 50%,transparent 50%);
   background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
@@ -93,7 +93,7 @@
 #classroom-form:not(.sc){border:1px solid var(--line)}
 #classroom-form > .pl-nojs{margin:0;padding:20px 16px;color:var(--t2);font-size:14px}
 .cr-status .pl-nojs{color:var(--t2)}
-.lede a,.cf-use a{color:var(--t0);border-bottom:1px solid var(--t4)}
+.lede a,.cf-use a{color:var(--t0);border-bottom:1px solid var(--link-line)}
 .lede a:hover,.cf-use a:hover{border-color:var(--t0)}
 [aria-invalid="true"] .sc-option,[aria-invalid="true"] > .sc-options .sc-option{border-color:var(--st-warn)}
 /* step headings take focus; keep them clear of the sticky nav (two rows below 1260px) */
