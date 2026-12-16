@@ -204,9 +204,9 @@ test('real data: estimates and proxies are never compared, and every card cites 
 
 test('the home block is six slides in a carousel with hidden controls for no-JS readers', () => {
   const html = pipelineView(load('pipeline'), null);
-  assert.match(html, /data-slides aria-roledescription="carousel"/);
+  assert.match(html, /data-slides="" aria-roledescription="carousel"/);
   assert.equal(html.match(/aria-roledescription="slide"/g).length, 6);
-  assert.match(html, /data-pc-controls hidden/);
+  assert.match(html, /data-pc-controls="" hidden=""/);
   assert.equal(html.match(/<h3 /g).length, 6, 'one h3 per card under the section h2');
 });
 

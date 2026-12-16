@@ -82,7 +82,7 @@ test('the hero holds a hidden "Replay the intro" button right under the h1', () 
   const inline = hero.slice(hero.indexOf('<script>'), hero.indexOf('</script>'));
   assert.ok(inline.includes(`'${TOUR_KEY}'`));
   for (const state of TOUR_STATES) assert.ok(inline.includes(`'${state}'`), state);
-  assert.match(read('../src/tour/tour.js'), /data-tour-replay/);
+  assert.match(read('../src/tour/tour-dialog.js'), /data-tour-replay/);
 });
 
 test('rollback screen: one event per arena, each with a supporters quote', () => {
@@ -127,7 +127,7 @@ test('the barriers screen follows the opening and holds one slide card per categ
 
 test('the tour and the walkthrough share one role key', () => {
   assert.equal(ROLE_KEY, 'wgc-role');
-  assert.match(read('../src/tour/tour.js'), /ROLE_KEY/);
+  assert.match(read('../src/tour/tour-dialog.js'), /ROLE_KEY/);
 });
 
 test('every stage page links to its step in the guided path', () => {

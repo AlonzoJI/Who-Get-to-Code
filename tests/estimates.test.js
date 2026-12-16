@@ -7,8 +7,9 @@ import { stageRows, stageModel, isUsable } from '../src/pipeline/representation.
 import { renderStagePanel } from '../src/pipeline/stage-panel.js';
 import {
   statGrid, statTile, barChart, debateCard, representationTable, collectFigures, figureTable,
-  figureSummary, estimatesList, rowsFromDatapoints, chartCitations, pipelineSource, pipelineHeadline, rollbackTimeline,
+  figureSummary, estimatesList, rowsFromDatapoints, chartCitations, pipelineSource, pipelineHeadline,
 } from '../lib/render.js';
+import { rollbackTimeline } from '../lib/render-decks.js';
 import { authorWritingSpots, classifyData, pagePlaceholders, placeholderReport } from '../lib/placeholders.js';
 import { buildDatapoints } from '../lib/seed-data.js';
 
