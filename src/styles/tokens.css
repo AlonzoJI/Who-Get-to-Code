@@ -4,12 +4,14 @@
   --bg:#000;
   --t0:#fff;
   --t1:rgba(255,255,255,.92);
-  --t2:rgba(255,255,255,.50);   /* smallest size allowed for readable text: 5.3:1 */
+  --t2:rgba(255,255,255,.58);   /* smallest size allowed for readable text: 6.9:1 */
   --t-dim:rgba(255,255,255,.42);/* dimmed large text only (hero line 2): 3.9:1 */
   --t3:rgba(255,255,255,.30);   /* decorative only: numbers, dividers, icons */
   --t4:rgba(255,255,255,.18);   /* decorative only */
-  --line:rgba(255,255,255,.08);
-  --line-soft:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.11);
+  --line-soft:rgba(255,255,255,.075);
+  --ctl:rgba(255,255,255,.40);  /* form control borders: 3.7:1 (WCAG 1.4.11) */
+  --link-line:rgba(255,255,255,.36);/* link underlines: 3.1:1 */
   --fill:rgba(255,255,255,.03);
   --fill-2:rgba(255,255,255,.06);
   --nav-bg:rgba(0,0,0,.82);
@@ -37,24 +39,26 @@
   --bg:#fbfbfa;
   --t0:#08090a;
   --t1:rgba(8,9,10,.88);
-  --t2:rgba(8,9,10,.62);
+  --t2:rgba(8,9,10,.66);        /* 6.5:1 */
   --t-dim:rgba(8,9,10,.50);
   --t3:rgba(8,9,10,.36);
   --t4:rgba(8,9,10,.18);
-  --line:rgba(8,9,10,.11);
-  --line-soft:rgba(8,9,10,.08);
+  --line:rgba(8,9,10,.14);
+  --line-soft:rgba(8,9,10,.10);
+  --ctl:rgba(8,9,10,.46);       /* 3.3:1 */
+  --link-line:rgba(8,9,10,.44); /* 3.1:1 */
   --fill:rgba(8,9,10,.025);
   --fill-2:rgba(8,9,10,.05);
   --nav-bg:rgba(251,251,250,.82);
   --sel:rgba(8,9,10,.12);
   --focus:#08090a;
 
-  --st-warn:#fab219;
+  --st-warn:#b07800;            /* darker amber so error borders reach 3:1 on the light page */
   --st-warn-text:#8a5a00;
   --st-est:#0e7c8f;
   --st-est-text:#0a6474;
 
-  --cat-1:#1f6fd0; --cat-2:#c04a1c; --cat-3:#0f7d56;
+  --cat-1:#1f6fd0; --cat-2:#c04a1c; --cat-3:#0c7550;
   --lv-0:#9cc2f0; --lv-1:#5d9ae4; --lv-2:#2a6fc4; --lv-3:#1b4a8a;
   --grid:rgba(8,9,10,.07); --axis:rgba(8,9,10,.18);
 }
