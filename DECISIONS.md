@@ -192,3 +192,10 @@ Calls made while running the "no placeholders + guided tour" job on Dec 13, 2026
 121. **The "The Ohio State chapter" heading is back on About**, as an h2 above the three chapter sections, right after the stat tiles.
 122. **The e-board and events tiles are shown as the author's chapter records.** E-board members is 8. Events held reads "12 per semester" with "since 2023" in the caption, and no total is calculated. Neither number is published anywhere, so each has `author_record: true` and `verified: false`. They show a "Chapter records" label with the author's chapter records as the source and no year. A new figure kind, `author`, keeps them out of every verified count, chart and comparison. The Methods table labels them "Chapter records", and its summary says how many there are.
 123. **Checked after the change.** The build passes and all 161 tests pass. `pnpm placeholders` shows nothing visible and nothing hidden. Axe found 0 violations on home, About and walkthrough at desktop and 375px in dark and light. The database still has the two tiles as hidden records until the next seed, and the stale-seed guard keeps the built version on screen meanwhile.
+
+## Job 5 setup (MERN stack and a readability pass)
+
+124. **The author chose MERN with pre-rendered pages** over a full React single-page app or clean URLs alone. The site already runs on MongoDB and Node, so MERN is the closer fit than PERN. The API moves to Express and the interactive pieces move to React. Pages stay rendered at build time, so they load fast, work without JS and keep the accessibility baseline.
+125. **URLs drop ".html"**, for example `/about` instead of `/about.html`. Old links redirect to the new ones.
+126. **Two agents run in parallel worktrees from `ba001be`.** Agent A owns the stack change, everything except stylesheets and the styleguide. Agent B owns only `src/styles/**` and `styleguide.html`, for a readability pass in dark and light that keeps the current style. Neither edits DECISIONS.md; the lead copies their logs here.
+127. **This job is committed to main but not pushed** until the author asks. This request did not ask for a push.
