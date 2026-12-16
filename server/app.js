@@ -49,10 +49,10 @@ const noStore = (res) => res.set('Cache-Control', 'no-store');
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
-  // Vercel (and the Vite dev server) sit in front of the app; read the public
-  // protocol and host from the forwarded headers so same-origin checks and the
-  // Secure cookie flag see the URL the browser used.
-  app.set('trust proxy', true);
+  // Vercel (and the Vite dev server) sit in front of the app. The public host
+  // and protocol are read in server/web.js (requestUrl), which accepts only a
+  // single forwarded value, so Express's own proxy trust stays off.
+  app.set('trust proxy', false);
 
   // Bodies arrive as raw bytes. Each route parses its own (JSON or form) with
   // its own limits, exactly as it did as a separate function.

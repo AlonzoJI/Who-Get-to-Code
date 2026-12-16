@@ -5,8 +5,17 @@
 
 // The public URL of the request. app.js sets "trust proxy", so on Vercel this
 // reads x-forwarded-proto and x-forwarded-host and matches what the browser sent.
+// The public URL the browser used. Vercel (and the Vite dev server) forward it
+// as one x-forwarded-host and one x-forwarded-proto value. A list of values
+// means a client added its own, so it is ignored and the Host header is used.
+const single = (value) => {
+  const v = [].concat(value ?? []).join(',').trim();
+  return v && !v.includes(',') ? v : null;
+};
 export function requestUrl(req) {
-  return `${req.protocol}://${req.host}${req.originalUrl}`;
+  const host = single(req.headers['x-forwarded-host']) ?? req.headers.host;
+  const proto = single(req.headers['x-forwarded-proto']) ?? (req.socket?.encrypted ? 'https' : 'http');
+  return `${proto === 'https' ? 'https' : 'http'}://${host}${req.originalUrl}`;
 }
 
 export function toRequest(req) {
