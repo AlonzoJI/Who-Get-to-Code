@@ -175,7 +175,7 @@
               "url": "https://doi.org/10.1515/bejeap-2018-0189"
             },
             "link": {
-              "href": "who-gets-tracked-in.html#self-check",
+              "href": "who-gets-tracked-in#self-check",
               "text": "Open the self-check"
             }
           }
@@ -268,7 +268,7 @@
             "title": "Connect students to a program before they graduate",
             "text": "Use the STEM outreach directory on this site to find a mentorship, camp or club near your students. Pass one listing to each student who is interested.",
             "link": {
-              "href": "outreach.html",
+              "href": "outreach",
               "text": "Open the outreach directory"
             }
           }
