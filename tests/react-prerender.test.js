@@ -68,3 +68,25 @@ test('every deck built from /data keeps its cards and labels', async () => {
     for (let i = 1; i <= total; i++) assert.match(html, new RegExp(`aria-label="[^"]*${i} of ${total}"`));
   }
 });
+
+test('clean URLs: page links drop .html, and no source page or partial links to a .html page', async () => {
+  const { pageHref, cleanPageLinks } = await import('../lib/urls.js');
+  assert.equal(pageHref('stage-1-offers.html'), 'stage-1-offers');
+  assert.equal(pageHref('index.html'), './');
+  assert.equal(pageHref('index.html#pipeline'), './#pipeline');
+  assert.equal(pageHref('walkthrough.html#step-2'), 'walkthrough#step-2');
+  assert.equal(pageHref('https://example.org/report.html'), 'https://example.org/report.html');
+  assert.equal(cleanPageLinks('<a href="about.html">A</a> <a href="index.html#tour">T</a> <a href="https://x.org/a.html">X</a>', ['about', 'index']),
+    '<a href="about">A</a> <a href="./#tour">T</a> <a href="https://x.org/a.html">X</a>');
+  const { readdirSync } = await import('node:fs');
+  const root = new URL('../', import.meta.url);
+  const pages = readdirSync(root).filter((f) => f.endsWith('.html'));
+  const names = pages.map((f) => f.replace(/\.html$/, ''));
+  const linkRe = new RegExp(`href="(?:${names.join('|')})\\.html`);
+  // styleguide.html belongs to the design pass; the build cleans its links.
+  const sources = [...pages.filter((f) => f !== 'styleguide.html'), ...readdirSync(new URL('partials/', root)).map((f) => `partials/${f}`)];
+  for (const file of sources) assert.doesNotMatch(readFileSync(new URL(file, root), 'utf8'), linkRe, file);
+  for (const file of readdirSync(new URL('data/', root)).filter((f) => f.endsWith('.json'))) {
+    assert.doesNotMatch(readFileSync(new URL(`data/${file}`, root), 'utf8'), new RegExp(`"href": "(?:${names.join('|')})\\.html`), file);
+  }
+});

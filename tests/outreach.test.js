@@ -175,7 +175,7 @@ test('a regular form post redirects back to the page', async () => {
   body.append('formats', 'mentorship');
   const res = await post(Object.fromEntries([]), { type: 'form' }); // empty form: invalid
   assert.equal(res.status, 303);
-  assert.match(res.headers.get('location'), /outreach\.html#submit-error$/);
+  assert.match(res.headers.get('location'), /\/outreach#submit-error$/);
   const ok = await postOutreach(
     new Request('http://localhost/api/submissions/outreach', {
       method: 'POST',

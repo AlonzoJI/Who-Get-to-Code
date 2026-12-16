@@ -73,7 +73,7 @@ test('the page has every step, its markers and its gap panel marker', () => {
     assert.match(section, /<!-- @fromclass [\w-]+ -->/);
   }
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
-  assert.match(html, /href="for-schools\.html"/);
+  assert.match(html, /href="for-schools"/);
 });
 
 import { readFileSync as readGapData } from 'node:fs';

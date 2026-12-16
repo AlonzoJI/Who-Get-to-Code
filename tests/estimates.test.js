@@ -80,7 +80,7 @@ test('an estimate row is usable, shows its value and badge, and gets no gap', ()
   assert.match(rowA, /<b>20%<\/b>/);
   assert.match(rowA, /class="gv-est"/);
   assert.ok(rowA.includes(SENTENCE));
-  assert.match(rowA, /href="sources\.html#est-est-sex-a"/);
+  assert.match(rowA, /href="sources#est-est-sex-a"/);
   assert.doesNotMatch(rowA, /gv-gap|gv-base|points below|Placeholder data/);
   // and the panel leaves it out instead of showing a placeholder
   assert.doesNotMatch(html, /Group C|Placeholder data/);
@@ -155,7 +155,7 @@ test('a rollback outcome that is an estimate shows the Estimate badge, not the p
   };
   const html = rollbackTimeline(data, { stages: [{ n: '01', short: 'One', file: 'stage-1-offers.html' }] });
   assert.match(html, /badge-est/);
-  assert.match(html, /href="sources\.html#est-ev1-outcome"/);
+  assert.match(html, /href="sources#est-ev1-outcome"/);
   assert.doesNotMatch(html, /Placeholder data/);
 });
 

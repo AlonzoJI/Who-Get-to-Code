@@ -108,8 +108,8 @@ test('the template holds every screen in order, one h2 each and no h1', () => {
   assert.ok(!ids.some((id) => id.startsWith('wt')));
   // the role picker and every action link into the step-by-step guide
   assert.match(html, /name="tour-role" value="teach"/);
-  for (let n = 1; n <= 6; n++) assert.ok(html.includes(`walkthrough.html#step-${n}`));
-  for (const page of ['rollback.html', 'share.html', 'from-the-classroom.html', 'outreach.html']) {
+  for (let n = 1; n <= 6; n++) assert.ok(html.includes(`walkthrough#step-${n}`));
+  for (const page of ['rollback', 'share', 'from-the-classroom', 'outreach']) {
     assert.ok(html.includes(`href="${page}"`), page);
   }
 });
@@ -122,7 +122,7 @@ test('the barriers screen follows the opening and holds one slide card per categ
   const screen = html.slice(start, end);
   assert.match(screen, /class="slides barrier-deck tour-barriers" data-slides/);
   assert.equal((screen.match(/class="slide"/g) ?? []).length, data.barriers.categories.length);
-  assert.match(screen, /href="who-gets-tracked-in\.html">Banaji and Greenwald \(2013\) From class card/);
+  assert.match(screen, /href="who-gets-tracked-in">Banaji and Greenwald \(2013\) From class card/);
 });
 
 test('the tour and the walkthrough share one role key', () => {
@@ -134,7 +134,7 @@ test('every stage page links to its step in the guided path', () => {
   for (const page of data.pages) {
     const n = Number(page.n);
     assert.ok(read(`../${page.file}`).includes(`<!-- @guided-path ${n} -->`), page.file);
-    assert.match(guidedPathLink(data.pages, n), new RegExp(`walkthrough\\.html#step-${n}`));
+    assert.match(guidedPathLink(data.pages, n), new RegExp(`walkthrough#step-${n}"`));
   }
   assert.throws(() => guidedPathLink(data.pages, 7));
 });
@@ -142,7 +142,7 @@ test('every stage page links to its step in the guided path', () => {
 test('only the home page loads the tour, and the footer links back to it', () => {
   assert.match(read('../index.html'), /<!-- @tour -->/);
   assert.match(read('../index.html'), /src\/tour\/tour\.js/);
-  assert.match(read('../partials/foot.html'), /href="index\.html#tour"/);
+  assert.match(read('../partials/foot.html'), /href="\.\/#tour"/);
   for (const page of data.pages) assert.doesNotMatch(read(`../${page.file}`), /tour\.js|@tour -->/);
 });
 

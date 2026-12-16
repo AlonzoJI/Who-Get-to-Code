@@ -79,7 +79,7 @@ test('the deck emits the slide card contract markup, one card per category', () 
   assert.equal((html.match(/<h4 /g) ?? []).length, allBarriers.length);
   assert.doesNotMatch(html, /<h[12][ >]/);
   // read more links to the From class card page and every study
-  assert.match(html, /<a href="who-gets-tracked-in\.html">Banaji and Greenwald \(2013\) From class card<\/a>/);
+  assert.match(html, /<a href="who-gets-tracked-in">Banaji and Greenwald \(2013\) From class card<\/a>/);
   for (const { b } of allBarriers) for (const s of b.studies) assert.ok(html.includes(`href="${s.url}"`), s.url);
   // a cited source line under each card
   assert.equal((html.match(/class="chart-src bar-src"/g) ?? []).length, 3);
