@@ -348,7 +348,7 @@ export function mountClassroomForm(root) {
     wrap.append(el('p', null, 'If it is approved, your answers are added to the summary counts, and a short quote may appear as a card. Your name and school appear only if you said they could. Your email is never shown.'));
     const group = el('div', 'btn-group');
     const see = el('a', 'btn', 'See what educators have shared');
-    see.href = 'from-the-classroom.html';
+    see.href = 'from-the-classroom';
     const again = el('button', 'btn text', 'Send another response');
     again.type = 'button';
     again.addEventListener('click', () => { step = 0; render(); });

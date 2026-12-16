@@ -48,7 +48,7 @@ function rowHtml(row, max) {
       ${track(row, max)}
       <p class="gv-cmp">${esc(row.compare)}</p>
       ${row.proxy ? `<p class="gv-proxy"><span class="gv-flag gv-flag-proxy" aria-hidden="true">Proxy</span> ${esc(row.proxy)}</p>` : ''}
-      ${row.estimate ? `<p class="gv-est"><span class="visually-hidden">How it was estimated: </span>${esc(row.estimate)} <a href="sources.html#est-${esc(row.record.id)}">See the inputs</a></p>` : ''}
+      ${row.estimate ? `<p class="gv-est"><span class="visually-hidden">How it was estimated: </span>${esc(row.estimate)} <a href="sources#est-${esc(row.record.id)}">See the inputs</a></p>` : ''}
     </li>`;
 }
 

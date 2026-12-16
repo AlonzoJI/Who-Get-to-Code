@@ -8,6 +8,7 @@
 // From class card (src/barriers/pages.js builds it from the pages at build time).
 // Without JS the deck is a plain list of three cards; src/slides/slides.js shows one at a time.
 import { slideDeck } from '../../lib/slides.js';
+import { pageHref } from '../../lib/urls.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -18,7 +19,7 @@ const citeWithPages = (r) => `${esc(r.cite)}, ${esc(r.pages)}`;
 function readMore(barrier, readingPages) {
   const links = [
     ...(barrier.readings ?? []).map((r) => {
-      const href = r.reading_id ? readingPages[r.reading_id] : null;
+      const href = r.reading_id && readingPages[r.reading_id] ? pageHref(readingPages[r.reading_id]) : null;
       return href ? `<a href="${esc(href)}">${esc(r.cite)} From class card</a>` : '';
     }),
     ...(barrier.studies ?? []).map((s) => (s.url ? ext(s.url, `${esc(s.cite)} study`) : '')),
@@ -46,7 +47,7 @@ export function sourceLine(category) {
   const unique = (list) => [...new Set(list)];
   const readings = unique(category.barriers.flatMap((b) => (b.readings ?? []).map(citeWithPages)));
   const studies = unique(category.barriers.flatMap((b) => (b.studies ?? []).map((s) => (s.url ? ext(s.url, esc(s.cite)) : esc(s.cite)))));
-  return `<p class="chart-src bar-src"><span><span class="bar-k">Class readings</span> ${readings.join('; ')}.</span> <span><span class="bar-k">Studies</span> ${studies.join('; ')}.</span> <span>Full references are on the <a href="sources.html#bib-title">Methods and sources page</a>.</span></p>`;
+  return `<p class="chart-src bar-src"><span><span class="bar-k">Class readings</span> ${readings.join('; ')}.</span> <span><span class="bar-k">Studies</span> ${studies.join('; ')}.</span> <span>Full references are on the <a href="sources#bib-title">Methods and sources page</a>.</span></p>`;
 }
 
 function categoryCard(category, h, readingPages) {

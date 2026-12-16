@@ -7,6 +7,7 @@
 // is added to the page. The React tour (tour-dialog.js) shows them in a modal dialog.
 // Every number comes from /data through the existing renderers; none is typed here.
 import { esc, statGrid, placeholderBadge } from '../../lib/render.js';
+import { pageHref } from '../../lib/urls.js';
 import { gapPanels } from '../walkthrough/gap-panels.js';
 import { walkthroughMeaning } from '../walkthrough/render.js';
 import { SCREENS, keyRollbackEvents } from './model.js';
@@ -64,7 +65,7 @@ function stageScreen(n, { pages, pipeline, walkthrough }) {
     esc(page.question),
     `${gapPanels(pipeline, n, { idPrefix: `tour${n}` })}
     ${walkthroughMeaning(walkthrough, n)}
-    <p class="tour-links"><a href="${esc(page.file)}">Full stage page ${arrow}</a><a href="walkthrough.html#step-${n}">This stage in the step-by-step guide ${arrow}</a></p>`
+    <p class="tour-links"><a href="${esc(pageHref(page.file))}">Full stage page ${arrow}</a><a href="walkthrough#step-${n}">This stage in the step-by-step guide ${arrow}</a></p>`
   );
 }
 
@@ -105,7 +106,7 @@ function rollbackScreen(rollback) {
       Here is one event from each. Each shows what supporters of the change argue next to what the data shows.</p>
     <div class="tour-evs">${events.map((ev) => rollbackCard(ev, arenaLabel[ev.arena])).join('')}
     </div>
-    <p class="tour-links"><a href="rollback.html">See the full timeline ${arrow}</a></p>`
+    <p class="tour-links"><a href="rollback">See the full timeline ${arrow}</a></p>`
   );
 }
 
@@ -121,7 +122,7 @@ function actScreen({ pages, walkthrough }) {
         <ol>${walkthrough.steps
           .map((step) => {
             const page = pages[step.stage - 1];
-            return `<li><a href="walkthrough.html#step-${step.stage}"><span class="tour-n">${esc(page.n)}</span> ${esc(step.actions[r.id].title)}</a></li>`;
+            return `<li><a href="walkthrough#step-${step.stage}"><span class="tour-n">${esc(page.n)}</span> ${esc(step.actions[r.id].title)}</a></li>`;
           })
           .join('')}</ol>
       </div>`
@@ -138,15 +139,15 @@ function actScreen({ pages, walkthrough }) {
     </fieldset>
     <div class="tour-role-lists">${lists}
     </div>
-    <p class="tour-links"><a href="walkthrough.html">Open the step-by-step guide ${arrow}</a></p>`
+    <p class="tour-links"><a href="walkthrough">Open the step-by-step guide ${arrow}</a></p>`
   );
 }
 
 function communityScreen() {
   const cards = [
-    ['share.html', 'Share what you see', 'Tell us what has worked in your school and what has changed. Nothing is posted until it is reviewed. The form never asks for student names.'],
-    ['from-the-classroom.html', 'Read what other educators see', 'A summary of what teachers and counselors have shared. Small counts are hidden so no school can be identified.'],
-    ['outreach.html', 'Find or list a program', 'A directory of STEM outreach programs. Filter by state or list your own.'],
+    ['share', 'Share what you see', 'Tell us what has worked in your school and what has changed. Nothing is posted until it is reviewed. The form never asks for student names.'],
+    ['from-the-classroom', 'Read what other educators see', 'A summary of what teachers and counselors have shared. Small counts are hidden so no school can be identified.'],
+    ['outreach', 'Find or list a program', 'A directory of STEM outreach programs. Filter by state or list your own.'],
   ];
   return screen(
     'community',
@@ -195,5 +196,5 @@ export function tourIsland() {
 export function guidedPathLink(pages, n) {
   const page = pages[n - 1];
   if (!page) throw new Error(`guided-path: no stage ${n} in data/pages.json`);
-  return `<p class="guided-path"><a class="btn sm" href="walkthrough.html#step-${n}">Follow this stage in the guided path ${arrow}</a></p>`;
+  return `<p class="guided-path"><a class="btn sm" href="walkthrough#step-${n}">Follow this stage in the guided path ${arrow}</a></p>`;
 }

@@ -62,7 +62,7 @@ function barChart(chart, summary) {
 
   const src = el('p', 'chart-src');
   const link = el('a', null, 'Educator responses to this site');
-  link.href = 'share.html';
+  link.href = 'share';
   src.append(el('span'));
   src.firstChild.append('Source: ', link, `, ${yearText(summary.years)}. ${summary.label}.`);
   figure.append(caption, table, axis, src);

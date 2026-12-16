@@ -50,7 +50,7 @@ function init(root) {
       <p class="wt-nav-count">${progressLabel(n, total)}</p>
       ${next
         ? `<a class="btn primary" href="${stepHash(next)}">Next<span class="visually-hidden">: ${escapeText(titleOf(next))}</span> <span aria-hidden="true">→</span></a>`
-        : `<a class="btn primary" href="for-schools.html">More resources for schools <span aria-hidden="true">→</span></a>`}`;
+        : `<a class="btn primary" href="for-schools">More resources for schools <span aria-hidden="true">→</span></a>`}`;
   });
 
   // ── one step at a time or the whole page ──

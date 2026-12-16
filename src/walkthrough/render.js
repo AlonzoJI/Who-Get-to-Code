@@ -4,6 +4,7 @@
 //   <!-- @walkthrough step <n> -->   what it means, then one action per role
 // Questions come from data/pages.json; step text from data/next-steps.json → walkthrough.
 import { esc } from '../../lib/render.js';
+import { pageHref } from '../../lib/urls.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 const sourceLink = (s) => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.cite)}</a>`;
@@ -19,7 +20,7 @@ export function walkthroughIntro(pages, n) {
   if (!page) throw new Error(`walkthrough: no stage ${n} in data/pages.json`);
   return `<p class="eyebrow wt-eyebrow">Stage ${pad(n)} of ${pad(pages.length)}</p>
         <h2 class="wt-q" id="step-${n}-title" tabindex="-1">${esc(page.question)}</h2>
-        <p class="wt-stage-link"><a href="${esc(page.file)}">Full stage page: ${esc(page.title)} <span aria-hidden="true">→</span></a></p>`;
+        <p class="wt-stage-link"><a href="${esc(pageHref(page.file))}">Full stage page: ${esc(page.title)} <span aria-hidden="true">→</span></a></p>`;
 }
 
 function actionCard(n, role, action) {
