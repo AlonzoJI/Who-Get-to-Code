@@ -1,12 +1,14 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
+import react from '@vitejs/plugin-react';
 import * as render from './lib/render.js';
+import { rollbackTimeline, studyDeck } from './lib/render-decks.js';
 import { outreachForm } from './lib/outreach-form.js';
 import { walkthroughMarker } from './src/walkthrough/render.js';
 import { gapPanels } from './src/walkthrough/gap-panels.js';
 import { pipelineView } from './src/pipeline/stage-card.js';
-import { tourTemplate, guidedPathLink } from './src/tour/render.js';
+import { tourTemplate, tourIsland, guidedPathLink } from './src/tour/render.js';
 import { barriersSection } from './src/barriers/render.js';
 import { fromClassPages } from './src/barriers/pages.js';
 import { buildDatapoints } from './lib/seed-data.js';
@@ -84,7 +86,7 @@ function sitePartials() {
             render.studyCards({ studies: readJson(file)[key] }, readJson('pipeline'))
           )
           .replace(/<!-- @card-deck ([\w-]+) ([\w-]+) ([\w-]+) -->/g, (_, file, key, prefix) =>
-            render.studyDeck({ studies: readJson(file)[key] }, readJson('pipeline'), {
+            studyDeck({ studies: readJson(file)[key] }, readJson('pipeline'), {
               label: { actions: 'Practices for teachers and counselors', companies: 'Changes at tech companies' }[key] ?? key,
               labelPrefix: prefix.replaceAll('-', ' '),
             })
@@ -101,7 +103,7 @@ function sitePartials() {
           .replace(/<!-- @chart-citations ([\w-]+) -->/g, (_, file) => render.chartCitations(readJson(file)))
           .replace(/<!-- @studies ([\w-]+) -->/g, (_, file) => render.studyCards(readJson(file), readJson('pipeline')))
           .replace(/<!-- @study-notes ([\w-]+) -->/g, (_, file) => render.studyNotes(readJson(file)))
-          .replace('<!-- @timeline -->', () => render.rollbackTimeline(readJson('rollback'), readJson('pipeline')))
+          .replace('<!-- @timeline -->', () => rollbackTimeline(readJson('rollback'), readJson('pipeline')))
           .replace('<!-- @outreach-form -->', () => outreachForm())
           .replace(/<!-- @gap-panel (\d) -->/g, (_, n) => gapPanels(readJson('pipeline'), n))
           .replace(/<!-- @walkthrough (toc|intro|step) ?(\d*) -->/g, (_, kind, n) =>
@@ -116,7 +118,7 @@ function sitePartials() {
               homeStats: readJson('home-stats'),
               barriers: readOptionalJson('barriers'),
               readingPages: fromClassPages(root),
-            })
+            }) + tourIsland()
           )
           .replace(/<!-- @guided-path (\d) -->/g, (_, n) => guidedPathLink(readJson('pages'), Number(n)))
           .replace(/<!-- @fromclass ([\w-]+) -->/g, (_, id) =>
@@ -192,6 +194,6 @@ export default defineConfig({
   base: './',
   // What the database must match before live updates may replace the build's numbers (lib/seed-match.js).
   define: { __EXPECTED_DATAPOINTS__: JSON.stringify(expectedFingerprints(buildDatapoints(readAllData()))) },
-  plugins: [sitePartials(), apiAndCleanUrls()],
+  plugins: [react(), sitePartials(), apiAndCleanUrls()],
   build: { rollupOptions: { input: pages } },
 });
