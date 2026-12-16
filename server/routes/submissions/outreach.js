@@ -21,7 +21,7 @@ const reply = (body, status, headers = {}) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
 
 const redirect = (request, hash) =>
-  new Response(null, { status: 303, headers: { Location: new URL(`${PAGE}${hash}`, request.url).href, 'Cache-Control': 'no-store' } });
+  new Response(null, { status: 303, headers: { Location: `${PAGE}${hash}`, 'Cache-Control': 'no-store' } });
 
 export async function POST(request) {
   const { body, isForm, error } = await readSubmissionBody(request, { allowForm: true, multiValue: ['gradeBands', 'formats'] });
