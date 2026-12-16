@@ -8,8 +8,9 @@ A resource website for high school computer science teachers and school counselo
 
 ```sh
 corepack pnpm install
-corepack pnpm dev        # local site, /api routes work through a dev middleware
-corepack pnpm build      # static build in dist/
+corepack pnpm dev        # local site; the Express API (server/app.js) serves /api
+corepack pnpm build      # pre-rendered pages in dist/
+corepack pnpm preview    # serve dist/ with clean URLs and the same API
 ```
 
 Copy `.env.example` to `.env` and fill in `MONGODB_URI` to use the forms and the database locally. Never commit `.env`.
