@@ -199,3 +199,14 @@ Calls made while running the "no placeholders + guided tour" job on Dec 13, 2026
 125. **URLs drop ".html"**, for example `/about` instead of `/about.html`. Old links redirect to the new ones.
 126. **Two agents run in parallel worktrees from `ba001be`.** Agent A owns the stack change, everything except stylesheets and the styleguide. Agent B owns only `src/styles/**` and `styleguide.html`, for a readability pass in dark and light that keeps the current style. Neither edits DECISIONS.md; the lead copies their logs here.
 127. **This job is committed to main but not pushed** until the author asks. This request did not ask for a push.
+
+## Readability pass (Agent B)
+
+128. **The pass used design-review in drift mode**, because the author asked for readability in both themes and to keep the format. Layout, fonts, the hairline style and the dark-default theme are unchanged. Only stylesheets and the styleguide changed.
+129. **Secondary text is brighter and matches across themes.** `--t2` went from .50 to .58 in dark (6.91:1) and from .62 to .66 in light (6.54:1).
+130. **Form control borders and link underlines now pass WCAG 1.4.11.** The new `--ctl` token is 3.66:1 dark and 3.27:1 light, replacing borders as low as 1.14:1. The new `--link-line` token replaces all 28 faint `--t4` underlines at about 3.1:1.
+131. **Card edges are visible in light mode.** `--line` and `--line-soft` went up slightly in both themes.
+132. **Light-mode warning amber went from #fab219 to #b07800 (3.67:1)**, and the verified green went from #0f7d56 to #0c7550, so it passes on the Methods table's gray fill.
+133. **Pipeline dots no longer rely on color alone.** Other groups' dots draw at 70% size, so the picked group reads by size as well as color.
+134. **Smaller fixes.** Disabled buttons use opacity .5 instead of .35, placeholders use `--t2`, the smallest badges go from 9.5px to 10px, and chart row labels and Methods table cells get tighter line heights.
+135. **Checked.** Axe found 0 violations on every page in dark, light and 375px, including every slide and all 12 tour screens. No page overflows at 375px. `--t3`, `--t4` and the chart axis stay faint on purpose, because they are decorative and every chart prints its values as text.
