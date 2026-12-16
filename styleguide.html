@@ -31,12 +31,16 @@
         <div class="sw">
           <div><i style="background:var(--t0)"></i>--t0 · headings</div>
           <div><i style="background:var(--t1)"></i>--t1 · body .92</div>
-          <div><i style="background:var(--t2)"></i>--t2 · secondary .50</div>
+          <div><i style="background:var(--t2)"></i>--t2 · secondary, 6.5:1 or more</div>
           <div><i style="background:var(--t-dim)"></i>--t-dim · large dim only</div>
           <div><i style="background:var(--t3)"></i>--t3 · decorative .30</div>
           <div><i style="background:var(--t4)"></i>--t4 · decorative .18</div>
           <div><i style="background:var(--fill)"></i>--fill · card .03</div>
-          <div><i style="background:var(--line)"></i>--line · hairline .08</div>
+          <div><i style="background:var(--line)"></i>--line · hairline</div>
+          <div><i style="background:var(--ctl)"></i>--ctl · form borders, 3:1 or more</div>
+          <div><i style="background:var(--link-line)"></i>--link-line · underlines, 3:1</div>
+          <div><i style="background:var(--st-warn)"></i>--st-warn · error borders</div>
+          <div><i style="background:var(--st-est)"></i>--st-est · estimate marks</div>
         </div>
       </section>
 
@@ -75,6 +79,20 @@
         <div class="row">
           <span class="pill">Pill</span>
           <span class="badge-est">Estimate</span>
+          <span class="gv-flag gv-flag-proxy">Proxy</span>
+          <span class="badge-illus">Illustrative, not data</span>
+          <button class="btn sm" type="button" disabled style="opacity:.5;cursor:default">Disabled</button>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2 class="eyebrow">Links and form controls</h2>
+        <p class="lede">A link in body copy has a <a href="#">visible underline</a> in both themes.</p>
+        <div class="row">
+          <label class="cf-label" for="sg-input" style="margin:0">Text field</label>
+          <input class="cf-input" id="sg-input" type="text" placeholder="Placeholder text" style="max-width:260px">
+          <label class="cf-label" for="sg-select" style="margin:0">Select</label>
+          <select class="pc-select" id="sg-select"><option>Black</option><option>Hispanic or Latino</option></select>
         </div>
       </section>
 
