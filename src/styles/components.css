@@ -101,7 +101,7 @@
 .stat .cap{color:var(--t2);font-size:14px;margin:16px 0 0;max-width:34ch}
 .stat .src{margin-top:auto;padding-top:22px;font-family:var(--mono);font-size:11px;
   color:var(--t2);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
-.stat .src a{border-bottom:1px solid var(--t4)}
+.stat .src a{border-bottom:1px solid var(--link-line)}
 .stat .src a:hover{color:var(--t0);border-color:var(--t2)}
 @media (max-width:640px){ .stat .v{font-size:44px} }
 
@@ -128,7 +128,7 @@
 
 /* ── source line under every chart ─────────────────────── */
 .chart-src{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--t2)}
-.chart-src a{border-bottom:1px solid var(--t4)}
+.chart-src a{border-bottom:1px solid var(--link-line)}
 
 /* ── technical version (details/summary) ───────────────── */
 .more{margin-top:28px;border-top:1px solid var(--line);max-width:80ch}
@@ -143,7 +143,7 @@
 .more-in p{margin:0 0 12px}
 .more-in p:last-child{margin:0}
 .more-in b{color:var(--t1);font-weight:500}
-.more-in a{color:var(--t1);border-bottom:1px solid var(--t4)}
+.more-in a{color:var(--t1);border-bottom:1px solid var(--link-line)}
 .more-in a:hover{border-color:var(--t1)}
 .more-in ol{margin:0;padding-left:20px}
 .more-in li{margin-bottom:10px}
@@ -161,7 +161,7 @@
 .fromclass .cite .idea{margin:10px 0 0;font-size:14px;color:var(--t1)}
 .fromclass .works{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;
   font-family:var(--mono);font-size:11.5px;line-height:1.55;color:var(--t2)}
-.fromclass .works a{border-bottom:1px solid var(--t4)}
+.fromclass .works a{border-bottom:1px solid var(--link-line)}
 .fromclass .works a:hover{color:var(--t0);border-color:var(--t2)}
 .fromclass .tie p{color:var(--t2);font-size:14.5px;margin:0 0 12px}
 .fromclass .tie p:last-child{margin:0}
@@ -199,7 +199,7 @@
 .study > p:not(.apa){font-size:15px;color:var(--t1);max-width:56ch}
 .study .apa{margin-top:auto;padding-top:18px;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--t2)}
 .study .apa i{font-style:italic}
-.study .apa a{border-bottom:1px solid var(--t4);word-break:break-all}
+.study .apa a{border-bottom:1px solid var(--link-line);word-break:break-all}
 .study .apa a:hover{color:var(--t0);border-color:var(--t1)}
 
 /* sub-heading inside a section */
@@ -216,7 +216,7 @@
 .debate p{color:var(--t1);font-size:14.5px;margin:0 0 10px}
 .debate p.debate-who{font-family:var(--mono);font-size:11.5px;color:var(--t2)}
 .debate p.chart-src{margin-top:14px;font-size:11px;color:var(--t2)}
-.debate .chart-src a{border-bottom:1px solid var(--t4)}
+.debate .chart-src a{border-bottom:1px solid var(--link-line)}
 @media (max-width:760px){
   .debate{grid-template-columns:1fr}
   .debate-side + .debate-side{border-left:0;border-top:1px solid var(--line)}
@@ -239,7 +239,7 @@
 .os-pos li{margin-bottom:6px}
 .os-figure{font-family:var(--mono);font-size:12px;color:var(--t1);border-left:2px solid var(--line);padding-left:10px;margin:4px 0 10px}
 .os-pos .chart-src{margin-top:auto;padding-top:10px}
-.os-pos .chart-src a{border-bottom:1px solid var(--t4)}
+.os-pos .chart-src a{border-bottom:1px solid var(--link-line)}
 .os-synthesis{margin:0;padding:16px 24px;border-top:1px solid var(--line);font-size:14.5px;color:var(--t1)}
 .ohio-section{margin-top:8px}
 .ohio-chart{margin-top:24px;max-width:760px}
@@ -254,7 +254,7 @@
 .data-note h3{font-size:19px;font-weight:400;margin:0 0 10px}
 .data-note p{color:var(--t2);font-size:14.5px;max-width:78ch;margin:0 0 8px}
 .data-note .chart-src{margin-top:12px;font-size:11px}
-.data-note a{border-bottom:1px solid var(--t4)}
+.data-note a{border-bottom:1px solid var(--link-line)}
 .data-note a:hover{color:var(--t0);border-color:var(--t1)}
 .stat-row.two .grid{max-width:none}
 @media (min-width:760px){ .stat-row.two .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -267,7 +267,7 @@
 .law-box li p{margin:0;font-size:14.5px;color:var(--t1)}
 .law-sec{font-family:var(--mono);font-size:11px;color:var(--t2);white-space:nowrap}
 .law-note{margin:14px 0 0;font-size:14.5px;color:var(--t0)}
-.law-box .chart-src a{border-bottom:1px solid var(--t4)}
+.law-box .chart-src a{border-bottom:1px solid var(--link-line)}
 @media (max-width:640px){ .law-box li{grid-template-columns:1fr} }
 .card-list{margin:12px 0 0;padding-left:18px;color:var(--t1);font-size:13.5px}
 .card-list li{margin-bottom:4px}
@@ -291,20 +291,20 @@
 .fig-scroll{overflow-x:auto;border-top:1px solid var(--line)}
 .fig-table{width:100%;border-collapse:collapse;min-width:720px}
 .fig-table th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t2);font-weight:400;padding:10px 14px;border-bottom:1px solid var(--line)}
-.fig-table td{padding:10px 14px;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--t1);vertical-align:top}
+.fig-table td{padding:10px 14px;border-bottom:1px solid var(--line-soft);font-size:13px;line-height:1.55;color:var(--t1);vertical-align:top}
 .fig-table td:first-child{max-width:340px}
 .fig-table .fig-v{font-family:var(--mono);font-size:12px;color:var(--t0);max-width:260px}
 .fig-table .fig-y{font-family:var(--mono);font-size:12px;white-space:nowrap}
-.fig-table a{border-bottom:1px solid var(--t4)}
+.fig-table a{border-bottom:1px solid var(--link-line)}
 .fig-table a:hover{color:var(--t0)}
 .fig-ok{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cat-3)}
 .fig-link{margin:0;padding:10px 18px;font-size:13px}
-.fig-link a{border-bottom:1px solid var(--t4);color:var(--t2)}
+.fig-link a{border-bottom:1px solid var(--link-line);color:var(--t2)}
 .fig-link a:hover{color:var(--t0)}
 
 .bib{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .bib li{padding:12px 0 12px 2.2em;text-indent:-2.2em;border-bottom:1px solid var(--line-soft);font-size:14px;color:var(--t1);line-height:1.6}
-.bib li a{border-bottom:1px solid var(--t4);word-break:break-all;color:var(--t2)}
+.bib li a{border-bottom:1px solid var(--link-line);word-break:break-all;color:var(--t2)}
 .bib li a:hover{color:var(--t0)}
 .bib .pill{text-indent:0;margin-left:6px;font-size:10px}
 .bib .badge-ph{text-indent:0}
@@ -316,14 +316,14 @@
 .od-cta p{color:var(--t2);font-size:14.5px;margin:0;max-width:62ch}
 @media (max-width:700px){ .od-cta{grid-template-columns:1fr} }
 .od-cta + .od-cta{margin-top:16px}
-.od-cta p a{color:var(--t1);border-bottom:1px solid var(--t4)}
+.od-cta p a{color:var(--t1);border-bottom:1px solid var(--link-line)}
 .fig-no{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--t2);margin-right:6px}
 .fig-origin{margin:10px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--t2)}
 .kinds-grid,.privacy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
 .kind,.privacy{border:1px solid var(--line);background:var(--fill);padding:20px 22px}
 .kind h3,.privacy h3{font-size:16px;margin:0 0 10px}
 .kind p,.privacy p{color:var(--t1);font-size:14.5px;margin:0 0 10px}
-.kind a,.privacy a{border-bottom:1px solid var(--t4)}
+.kind a,.privacy a{border-bottom:1px solid var(--link-line)}
 .privacy b,.kind b{font-weight:500;color:var(--t0)}
 .privacy-rules{margin-top:24px;max-width:80ch}
 @media (max-width:860px){ .kinds-grid,.privacy-grid{grid-template-columns:1fr} }
@@ -339,13 +339,13 @@
 .est-in-label{margin:12px 0 4px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--t2)}
 .est-inputs{margin:0;padding-left:18px;font-size:13.5px;color:var(--t1)}
 .est-inputs li{margin:3px 0}
-.est-inputs a,.est-note a,.fig-est-link{border-bottom:1px solid var(--t4)}
+.est-inputs a,.est-note a,.fig-est-link{border-bottom:1px solid var(--link-line)}
 .est-list .fig-link{padding:8px 0 0}
 .kinds-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:1000px){ .kinds-grid.three{grid-template-columns:1fr} }
 
 /* inline links inside body copy (research section, stage 2) */
-.inline-links a{border-bottom:1px solid var(--t4)}
+.inline-links a{border-bottom:1px solid var(--link-line)}
 .inline-links a:hover{color:var(--t0);border-color:var(--t1)}
 
 /* The author's own writing (home story, About chapter sections). */
