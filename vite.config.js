@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { resolve, sep } from 'node:path';
+import { resolve } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 import * as render from './lib/render.js';
 import { outreachForm } from './lib/outreach-form.js';
@@ -131,55 +131,59 @@ function sitePartials() {
   };
 }
 
-// Dev only: serves the Vercel functions in /api from `corepack pnpm dev`, so
-// forms and API-backed charts work locally. /api/submissions/educator maps to
-// api/submissions/educator.js and calls its GET or POST export with a standard
-// Request. MONGODB_*, RATE_LIMIT_SALT and ADMIN_PASSWORD come from .env. Vercel does this in production.
-function apiDev() {
-  const apiDir = resolve(root, 'api') + sep;
+// Serves the Express API (server/app.js) from `corepack pnpm dev` and
+// `corepack pnpm preview`, the same app Vercel runs as api/index.js, so forms,
+// admin and API-backed charts work locally. MONGODB_*, RATE_LIMIT_SALT and
+// ADMIN_PASSWORD come from .env unless the shell already sets them.
+// Also maps clean URLs to pages the way vercel.json's cleanUrls does:
+// /about serves about.html and /about.html redirects to /about.
+function apiAndCleanUrls() {
+  const pageNames = new Set(Object.keys(pages));
+  const loadEnvInto = (mode) => {
+    const env = loadEnv(mode, root, ['MONGODB_', 'RATE_LIMIT_', 'ADMIN_']);
+    for (const [key, value] of Object.entries(env)) process.env[key] ??= value;
+  };
+  const middleware = (loadApp) => async (req, res, next) => {
+    const url = new URL(req.url, 'http://localhost');
+    const { pathname } = url;
+    if (pathname.startsWith('/api/') || pathname === '/api') {
+      try {
+        return (await loadApp())(req, res);
+      } catch (err) {
+        return next(err);
+      }
+    }
+    // /about.html → 308 /about, like Vercel. /index.html → /.
+    const html = /^\/([\w-]+)\.html$/.exec(pathname);
+    if (html && pageNames.has(html[1]) && req.method === 'GET') {
+      res.statusCode = 308;
+      res.setHeader('Location', `${html[1] === 'index' ? '/' : `/${html[1]}`}${url.search}`);
+      return res.end();
+    }
+    // /about → about.html
+    const clean = /^\/([\w-]+)\/?$/.exec(pathname);
+    if (clean && clean[1] !== 'index' && pageNames.has(clean[1])) {
+      req.url = `/${clean[1]}.html${url.search}`;
+    }
+    return next();
+  };
   return {
-    name: 'api-dev',
-    apply: 'serve',
+    name: 'api-and-clean-urls',
     configureServer(server) {
-      const env = loadEnv(server.config.mode, root, ['MONGODB_', 'RATE_LIMIT_', 'ADMIN_']);
-      for (const [key, value] of Object.entries(env)) process.env[key] ??= value;
-
-      server.middlewares.use(async (req, res, next) => {
-        const { pathname } = new URL(req.url, 'http://localhost');
-        // Same as the /admin rewrite in vercel.json.
-        if (pathname === '/admin') {
-          req.url = '/admin.html';
-          return next();
-        }
-        if (!pathname.startsWith('/api/')) return next();
-        const file = resolve(root, `.${pathname.replace(/\/$/, '')}.js`);
-        if (!file.startsWith(apiDir) || !existsSync(file)) return next();
-        try {
-          const handler = (await server.ssrLoadModule(file))[req.method];
-          if (typeof handler !== 'function') {
-            res.statusCode = 405;
-            return res.end();
-          }
-          const chunks = [];
-          for await (const chunk of req) chunks.push(chunk);
-          const headers = new Headers();
-          for (const [key, value] of Object.entries(req.headers)) {
-            if (value != null && !key.startsWith(':')) headers.set(key, [].concat(value).join(', '));
-          }
-          const response = await handler(
-            new Request(`http://${req.headers.host}${req.url}`, {
-              method: req.method,
-              headers,
-              body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks),
-            })
-          );
-          res.statusCode = response.status;
-          response.headers.forEach((value, key) => res.setHeader(key, value));
-          res.end(Buffer.from(await response.arrayBuffer()));
-        } catch (err) {
-          next(err);
-        }
-      });
+      loadEnvInto(server.config.mode);
+      // ssrLoadModule picks up edits to server/ and lib/ without a restart; a new
+      // module gets a new app.
+      const apps = new WeakMap();
+      server.middlewares.use(middleware(async () => {
+        const mod = await server.ssrLoadModule('/server/app.js');
+        if (!apps.has(mod)) apps.set(mod, mod.createApp());
+        return apps.get(mod);
+      }));
+    },
+    configurePreviewServer(server) {
+      loadEnvInto(server.config.mode);
+      let app;
+      server.middlewares.use(middleware(async () => (app ??= (await import('./server/app.js')).createApp())));
     },
   };
 }
@@ -188,6 +192,6 @@ export default defineConfig({
   base: './',
   // What the database must match before live updates may replace the build's numbers (lib/seed-match.js).
   define: { __EXPECTED_DATAPOINTS__: JSON.stringify(expectedFingerprints(buildDatapoints(readAllData()))) },
-  plugins: [sitePartials(), apiDev()],
+  plugins: [sitePartials(), apiAndCleanUrls()],
   build: { rollupOptions: { input: pages } },
 });
