@@ -3,12 +3,14 @@
 // dots on the timeline and the list of events open a card too.
 // Without JS every card stays visible, so the page still reads top to bottom.
 import './styles/rollback.css';
-import { enhanceDeck } from './slides/slides.js';
+import { hydrateDeck } from './slides/slides.js';
 
 const root = document.querySelector('[data-timeline]');
 const deckEl = root?.querySelector('[data-slides]');
-const deck = deckEl ? enhanceDeck(deckEl) : null;
-if (root && deck) {
+const ready = deckEl ? hydrateDeck(deckEl) : null;
+if (root && ready) ready.then((deck) => init(root, deck));
+
+function init(root, deck) {
   const cards = deck.slides.map((slide) => slide.querySelector('.ev-card'));
   const order = cards.map((c) => c.id.replace(/^ev-/, ''));
   const triggers = [...root.querySelectorAll('[data-event]')];
