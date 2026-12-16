@@ -4,10 +4,11 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { MongoMemoryServer } from 'mongodb-memory-server-core';
 import { validAnswers } from './educator-fixtures.js';
+import { startApp } from './api-client.js';
 
 const ORIGIN = 'https://site.example';
 const PASSWORD = 'correct horse battery staple';
-let server, db, auth, login, session, pending, moderate, exportRoute, buildSubmission, educatorGet, outreachGet, review;
+let app, server, db, auth, login, session, pending, moderate, exportRoute, buildSubmission, educatorGet, outreachGet, review;
 
 before(async () => {
   server = await MongoMemoryServer.create();
@@ -17,18 +18,17 @@ before(async () => {
   db = await (await import('../lib/mongodb.js')).getDb();
   await (await import('../lib/schema.js')).ensureSchema(db);
   auth = await import('../lib/admin-auth.js');
-  login = await import('../api/admin/login.js');
-  session = await import('../api/admin/session.js');
-  pending = await import('../api/admin/pending.js');
-  moderate = await import('../api/admin/moderate.js');
-  exportRoute = await import('../api/admin/export.js');
+  // Every route is called through the Express app (server/app.js).
+  app = await startApp();
+  login = session = pending = moderate = exportRoute = app.route;
   ({ buildSubmission } = await import('../lib/educator.js'));
-  ({ GET: educatorGet } = await import('../api/submissions/educator.js'));
-  ({ GET: outreachGet } = await import('../api/outreach.js'));
+  educatorGet = (request = new Request(`${ORIGIN}/api/submissions/educator`)) => app.send(request);
+  outreachGet = app.send;
   ({ review } = await import('../scripts/review-outreach.js'));
 });
 
 after(async () => {
+  await app?.close();
   await (await import('../lib/mongodb.js')).closeClient();
   await server?.stop();
 });

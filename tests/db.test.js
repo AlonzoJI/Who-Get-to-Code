@@ -3,12 +3,14 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { MongoMemoryServer } from 'mongodb-memory-server-core';
+import { startApp } from './api-client.js';
 
 let server;
 let db;
 let seed;
 let getDatapoints;
 let getSources;
+let app;
 
 before(async () => {
   server = await MongoMemoryServer.create();
@@ -17,12 +19,15 @@ before(async () => {
   const mongo = await import('../lib/mongodb.js');
   db = await mongo.getDb();
   ({ seed } = await import('../scripts/seed.js'));
-  ({ GET: getDatapoints } = await import('../api/datapoints.js'));
-  ({ GET: getSources } = await import('../api/sources.js'));
+  // Both routes are called through the Express app (server/app.js).
+  app = await startApp();
+  getDatapoints = app.send;
+  getSources = app.send;
 });
 
 after(async () => {
   const mongo = await import('../lib/mongodb.js');
+  await app?.close();
   await mongo.closeClient();
   await server?.stop();
 });

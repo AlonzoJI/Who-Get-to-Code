@@ -3,8 +3,9 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { MongoMemoryServer } from 'mongodb-memory-server-core';
 import { validAnswers } from './educator-fixtures.js';
+import { startApp } from './api-client.js';
 
-let server, db, POST, GET, review;
+let server, db, POST, GET, review, app;
 
 before(async () => {
   server = await MongoMemoryServer.create();
@@ -13,11 +14,14 @@ before(async () => {
   const mongo = await import('../lib/mongodb.js');
   db = await mongo.getDb();
   await (await import('../lib/schema.js')).ensureSchema(db);
-  ({ POST, GET } = await import('../api/submissions/educator.js'));
+  // Through the Express app (server/app.js).
+  app = await startApp();
+  ({ POST, GET } = app.route);
   ({ review } = await import('../scripts/review-educator.js'));
 });
 
 after(async () => {
+  await app?.close();
   await (await import('../lib/mongodb.js')).closeClient();
   await server?.stop();
 });

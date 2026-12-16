@@ -4,10 +4,11 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { MongoMemoryServer } from 'mongodb-memory-server-core';
 import { validAnswers } from './educator-fixtures.js';
+import { startApp } from './api-client.js';
 
 const ORIGIN = 'https://site.example';
 const PASSWORD = 'matrix-test-password-123';
-let server, db, r;
+let server, db, r, app;
 
 before(async () => {
   server = await MongoMemoryServer.create();
@@ -16,21 +17,13 @@ before(async () => {
   process.env.ADMIN_PASSWORD = PASSWORD;
   db = await (await import('../lib/mongodb.js')).getDb();
   await (await import('../scripts/seed.js')).seed(db, { log: () => {} });
-  r = {
-    datapoints: await import('../api/datapoints.js'),
-    sources: await import('../api/sources.js'),
-    outreach: await import('../api/outreach.js'),
-    eduSub: await import('../api/submissions/educator.js'),
-    outSub: await import('../api/submissions/outreach.js'),
-    login: await import('../api/admin/login.js'),
-    session: await import('../api/admin/session.js'),
-    pending: await import('../api/admin/pending.js'),
-    moderate: await import('../api/admin/moderate.js'),
-    exportRoute: await import('../api/admin/export.js'),
-  };
+  // Every route goes through the Express app (server/app.js), routed by path.
+  app = await startApp();
+  r = Object.fromEntries(['datapoints', 'sources', 'outreach', 'eduSub', 'outSub', 'login', 'session', 'pending', 'moderate', 'exportRoute'].map((k) => [k, app.route]));
 });
 
 after(async () => {
+  await app?.close();
   await (await import('../lib/mongodb.js')).closeClient();
   await server?.stop();
 });

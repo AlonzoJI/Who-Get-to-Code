@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { MongoMemoryServer } from 'mongodb-memory-server-core';
 import { stripHtml, validateSubmission, publicListing } from '../lib/outreach.js';
 import { fundingSummary, matchesFilters } from '../lib/outreach-options.js';
+import { startApp } from './api-client.js';
 
 const valid = () => ({
   programName: 'Code Club',
@@ -102,6 +103,7 @@ let db;
 let postOutreach;
 let getOutreach;
 let review;
+let app;
 
 before(async () => {
   server = await MongoMemoryServer.create();
@@ -111,13 +113,16 @@ before(async () => {
   db = await mongo.getDb();
   const { ensureSchema } = await import('../lib/schema.js');
   await ensureSchema(db);
-  ({ POST: postOutreach } = await import('../api/submissions/outreach.js'));
-  ({ GET: getOutreach } = await import('../api/outreach.js'));
+  // Through the Express app (server/app.js).
+  app = await startApp();
+  postOutreach = app.send;
+  getOutreach = app.send;
   ({ review } = await import('../scripts/review-outreach.js'));
 });
 
 after(async () => {
   const mongo = await import('../lib/mongodb.js');
+  await app?.close();
   await mongo.closeClient();
   await server?.stop();
 });
